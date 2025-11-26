@@ -1,0 +1,40 @@
+<svg width="1024" height="1024" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background -->
+  <rect width="1024" height="1024" rx="220" fill="#0B0C0F"/>
+  
+  <!-- Simplified TV Icon -->
+  <g transform="translate(512, 512)">
+    <!-- TV Screen -->
+    <rect x="-280" y="-200" width="560" height="400" rx="30" fill="url(#screenFill)" stroke="url(#borderGradient)" stroke-width="8"/>
+    
+    <!-- Play Triangle -->
+    <path d="M -60 -60 L -60 60 L 60 0 Z" fill="#7621ED"/>
+    
+    <!-- Signal Indicator -->
+    <circle cx="200" cy="-120" r="8" fill="#7621ED"/>
+    <circle cx="220" cy="-120" r="6" fill="#FF6B6B" opacity="0.7"/>
+    <circle cx="238" cy="-120" r="4" fill="#7621ED" opacity="0.5"/>
+    
+    <!-- TV Stand -->
+    <rect x="-60" y="200" width="120" height="30" rx="5" fill="url(#standFill)"/>
+  </g>
+  
+  <!-- Gradient Definitions -->
+  <defs>
+    <linearGradient id="screenFill" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#1C1E22" />
+      <stop offset="100%" style="stop-color:#0B0C0F" />
+    </linearGradient>
+    
+    <linearGradient id="borderGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#7621ED" />
+      <stop offset="100%" style="stop-color:#FF6B6B" />
+    </linearGradient>
+    
+    <linearGradient id="standFill" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#7621ED;stop-opacity:0.8" />
+      <stop offset="100%" style="stop-color:#FF6B6B;stop-opacity:0.6" />
+    </linearGradient>
+  </defs>
+</svg>
+

@@ -1,0 +1,54 @@
+EVOFLIX IPTV PLAYER - LICENSE AGREEMENT
+
+Copyright (c) 2024 [Your Name/Company]
+
+This software is licensed under the CodeCanyon License Agreement.
+
+TERMS AND CONDITIONS:
+
+1. LICENSE GRANT
+   This code is licensed for use in a single end product (Regular License)
+   or multiple end products (Extended License) as per your CodeCanyon purchase.
+
+2. PERMITTED USES
+   You may:
+   - Use this code in your own projects
+   - Modify this code for your needs
+   - Create derivative works for your own use
+
+3. PROHIBITED USES
+   You may NOT:
+   - Redistribute this code as-is
+   - Resell this code
+   - Share this code with others
+   - Publish this code on other platforms (GitHub, GitLab, etc.)
+   - Make this code publicly available
+   - Use this code in products that compete with the original
+
+4. INTELLECTUAL PROPERTY
+   All rights, title, and interest in and to this software remain with
+   the original author. This license does not grant you ownership rights.
+
+5. ENFORCEMENT
+   Violation of these terms may result in:
+   - Legal action
+   - CodeCanyon account termination
+   - DMCA takedown notices
+   - Financial penalties
+
+6. NO WARRANTY
+   This software is provided "as is" without warranty of any kind.
+
+7. LIMITATION OF LIABILITY
+   The author shall not be liable for any damages arising from the use
+   of this software.
+
+For full license terms and conditions, visit:
+https://codecanyon.net/licenses/standard
+
+If you have questions about licensing, contact the author through CodeCanyon.
+
+---
+
+This license agreement is legally binding and enforceable in court.
+

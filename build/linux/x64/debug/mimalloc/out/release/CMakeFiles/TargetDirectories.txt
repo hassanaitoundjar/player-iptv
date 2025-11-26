@@ -1,0 +1,14 @@
+/home/zerobug/dev/iptv_smarters_pro/netiptv/build/linux/x64/debug/mimalloc/out/release/CMakeFiles/mimalloc.dir
+/home/zerobug/dev/iptv_smarters_pro/netiptv/build/linux/x64/debug/mimalloc/out/release/CMakeFiles/mimalloc-static.dir
+/home/zerobug/dev/iptv_smarters_pro/netiptv/build/linux/x64/debug/mimalloc/out/release/CMakeFiles/mimalloc-obj.dir
+/home/zerobug/dev/iptv_smarters_pro/netiptv/build/linux/x64/debug/mimalloc/out/release/CMakeFiles/mimalloc-obj-target.dir
+/home/zerobug/dev/iptv_smarters_pro/netiptv/build/linux/x64/debug/mimalloc/out/release/CMakeFiles/mimalloc-test-api.dir
+/home/zerobug/dev/iptv_smarters_pro/netiptv/build/linux/x64/debug/mimalloc/out/release/CMakeFiles/mimalloc-test-api-fill.dir
+/home/zerobug/dev/iptv_smarters_pro/netiptv/build/linux/x64/debug/mimalloc/out/release/CMakeFiles/mimalloc-test-stress.dir
+/home/zerobug/dev/iptv_smarters_pro/netiptv/build/linux/x64/debug/mimalloc/out/release/CMakeFiles/test.dir
+/home/zerobug/dev/iptv_smarters_pro/netiptv/build/linux/x64/debug/mimalloc/out/release/CMakeFiles/edit_cache.dir
+/home/zerobug/dev/iptv_smarters_pro/netiptv/build/linux/x64/debug/mimalloc/out/release/CMakeFiles/rebuild_cache.dir
+/home/zerobug/dev/iptv_smarters_pro/netiptv/build/linux/x64/debug/mimalloc/out/release/CMakeFiles/list_install_components.dir
+/home/zerobug/dev/iptv_smarters_pro/netiptv/build/linux/x64/debug/mimalloc/out/release/CMakeFiles/install.dir
+/home/zerobug/dev/iptv_smarters_pro/netiptv/build/linux/x64/debug/mimalloc/out/release/CMakeFiles/install/local.dir
+/home/zerobug/dev/iptv_smarters_pro/netiptv/build/linux/x64/debug/mimalloc/out/release/CMakeFiles/install/strip.dir

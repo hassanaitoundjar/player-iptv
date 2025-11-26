@@ -1,0 +1,50 @@
+<svg width="1024" height="1024" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background -->
+  <rect width="1024" height="1024" rx="200" fill="#0B0C0F"/>
+  
+  <!-- Main Circle with Gradient -->
+  <circle cx="512" cy="512" r="400" fill="url(#mainGradient)" opacity="0.2"/>
+  
+  <!-- Central Play Icon -->
+  <circle cx="512" cy="512" r="180" fill="none" stroke="url(#strokeGradient)" stroke-width="12"/>
+  <path d="M 462 442 L 462 582 L 602 512 Z" fill="url(#playGradient)"/>
+  
+  <!-- Streaming Waves Around -->
+  <g opacity="0.7">
+    <path d="M 200 300 Q 300 250, 400 300 T 600 300 T 800 300" stroke="#7621ED" stroke-width="6" fill="none"/>
+    <path d="M 200 350 Q 300 300, 400 350 T 600 350 T 800 350" stroke="#FF6B6B" stroke-width="5" fill="none" opacity="0.8"/>
+    <path d="M 200 400 Q 300 350, 400 400 T 600 400 T 800 400" stroke="#7621ED" stroke-width="4" fill="none" opacity="0.6"/>
+  </g>
+  
+  <!-- Bottom Waves -->
+  <g opacity="0.6">
+    <path d="M 150 700 Q 250 650, 350 700 T 550 700 T 750 700 T 950 700" stroke="#7621ED" stroke-width="5" fill="none"/>
+    <path d="M 150 750 Q 250 700, 350 750 T 550 750 T 750 750 T 950 750" stroke="#FF6B6B" stroke-width="4" fill="none" opacity="0.8"/>
+  </g>
+  
+  <!-- Corner Accents -->
+  <circle cx="200" cy="200" r="30" fill="#7621ED" opacity="0.3"/>
+  <circle cx="824" cy="200" r="30" fill="#7621ED" opacity="0.3"/>
+  <circle cx="200" cy="824" r="30" fill="#FF6B6B" opacity="0.3"/>
+  <circle cx="824" cy="824" r="30" fill="#7621ED" opacity="0.3"/>
+  
+  <!-- Gradient Definitions -->
+  <defs>
+    <radialGradient id="mainGradient" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" style="stop-color:#7621ED;stop-opacity:0.4" />
+      <stop offset="100%" style="stop-color:#FF6B6B;stop-opacity:0.1" />
+    </radialGradient>
+    
+    <linearGradient id="strokeGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#7621ED;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#FF6B6B;stop-opacity:0.9" />
+      <stop offset="100%" style="stop-color:#7621ED;stop-opacity:1" />
+    </linearGradient>
+    
+    <linearGradient id="playGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#7621ED;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#FF6B6B;stop-opacity:0.9" />
+    </linearGradient>
+  </defs>
+</svg>
+

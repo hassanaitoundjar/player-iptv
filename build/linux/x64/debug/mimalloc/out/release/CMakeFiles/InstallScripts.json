@@ -1,0 +1,7 @@
+{
+	"InstallScripts" : 
+	[
+		"/home/zerobug/dev/iptv_smarters_pro/netiptv/build/linux/x64/debug/mimalloc/out/release/cmake_install.cmake"
+	],
+	"Parallel" : false
+}

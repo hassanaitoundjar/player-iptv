@@ -1,0 +1,1 @@
+/usr/bin/cc -O3 -DNDEBUG -Wl,--dependency-file=CMakeFiles/mimalloc-test-stress.dir/link.d "CMakeFiles/mimalloc-test-stress.dir/test/test-stress.c.o" -o mimalloc-test-stress  -Wl,-rpath,/home/zerobug/dev/iptv_smarters_pro/netiptv/build/linux/x64/debug/mimalloc/out/release libmimalloc.so.2.1 /usr/lib/libpthread.a /usr/lib/librt.a /usr/lib/libatomic.so
