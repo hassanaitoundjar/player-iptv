@@ -4,25 +4,28 @@ class CategoryManagementScreen extends StatefulWidget {
   const CategoryManagementScreen({super.key});
 
   @override
-  State<CategoryManagementScreen> createState() => _CategoryManagementScreenState();
+  State<CategoryManagementScreen> createState() =>
+      _CategoryManagementScreenState();
 }
 
-class _CategoryManagementScreenState extends State<CategoryManagementScreen> with SingleTickerProviderStateMixin {
+class _CategoryManagementScreenState extends State<CategoryManagementScreen>
+    with SingleTickerProviderStateMixin {
   final ApiService _apiService = ApiService();
   late TabController _tabController;
-  
+
   List<CategoryModel> _liveCategories = [];
   List<CategoryModel> _vodCategories = [];
   List<CategoryModel> _seriesCategories = [];
-  
+
   bool _isLoading = true;
   String _selectedTab = 'live';
-  
+
   // Remote control navigation
   final FocusNode _keyboardFocusNode = FocusNode();
   final ScrollController _scrollController = ScrollController();
   int _focusedIndex = 0;
   bool _isBackButtonFocused = false;
+  bool _isFirstTimeSetup = false;
 
   @override
   void initState() {
@@ -31,11 +34,21 @@ class _CategoryManagementScreenState extends State<CategoryManagementScreen> wit
     _tabController.addListener(() {
       if (_tabController.indexIsChanging) {
         setState(() {
-          _selectedTab = _tabController.index == 0 ? 'live' : _tabController.index == 1 ? 'vod' : 'series';
+          _selectedTab = _tabController.index == 0
+              ? 'live'
+              : _tabController.index == 1
+                  ? 'vod'
+                  : 'series';
           _focusedIndex = 0;
         });
       }
     });
+
+    final args = Get.arguments as Map<String, dynamic>?;
+    if (args != null && args['isFirstTimeSetup'] == true) {
+      _isFirstTimeSetup = true;
+    }
+
     _loadCategories();
   }
 
@@ -49,42 +62,48 @@ class _CategoryManagementScreenState extends State<CategoryManagementScreen> wit
 
   Future<void> _loadCategories() async {
     setState(() => _isLoading = true);
-    
+
     try {
       final results = await Future.wait([
         _apiService.getLiveCategories(),
         _apiService.getVodCategories(),
         _apiService.getSeriesCategories(),
       ]);
-      
+
       setState(() {
         _liveCategories = results[0];
         _vodCategories = results[1];
         _seriesCategories = results[2];
         _isLoading = false;
       });
-      
+
       // Save to cache
       await Future.wait([
-        StorageHelper.saveLiveCategories(_liveCategories.map((e) => e.toJson()).toList()),
-        StorageHelper.saveVodCategories(_vodCategories.map((e) => e.toJson()).toList()),
-        StorageHelper.saveSeriesCategories(_seriesCategories.map((e) => e.toJson()).toList()),
+        StorageHelper.saveLiveCategories(
+            _liveCategories.map((e) => e.toJson()).toList()),
+        StorageHelper.saveVodCategories(
+            _vodCategories.map((e) => e.toJson()).toList()),
+        StorageHelper.saveSeriesCategories(
+            _seriesCategories.map((e) => e.toJson()).toList()),
       ]);
     } catch (e) {
       // Try to load from cache
       final cachedLive = StorageHelper.getCachedLiveCategories();
       final cachedVod = StorageHelper.getCachedVodCategories();
       final cachedSeries = StorageHelper.getCachedSeriesCategories();
-      
+
       setState(() {
         if (cachedLive != null) {
-          _liveCategories = cachedLive.map((e) => CategoryModel.fromJson(e)).toList();
+          _liveCategories =
+              cachedLive.map((e) => CategoryModel.fromJson(e)).toList();
         }
         if (cachedVod != null) {
-          _vodCategories = cachedVod.map((e) => CategoryModel.fromJson(e)).toList();
+          _vodCategories =
+              cachedVod.map((e) => CategoryModel.fromJson(e)).toList();
         }
         if (cachedSeries != null) {
-          _seriesCategories = cachedSeries.map((e) => CategoryModel.fromJson(e)).toList();
+          _seriesCategories =
+              cachedSeries.map((e) => CategoryModel.fromJson(e)).toList();
         }
         _isLoading = false;
       });
@@ -109,14 +128,20 @@ class _CategoryManagementScreenState extends State<CategoryManagementScreen> wit
   }
 
   Future<void> _toggleCategory(String categoryId, bool hide) async {
-    await StorageHelper.toggleCategoryVisibility(categoryId, _selectedTab, hide);
+    await StorageHelper.toggleCategoryVisibility(
+        categoryId, _selectedTab, hide);
     setState(() {});
+  }
+
+  Future<void> _completeSetup() async {
+    await StorageHelper.setFirstTimeSetupDone(true);
+    Get.offAllNamed('/home');
   }
 
   @override
   Widget build(BuildContext context) {
     final isPhone = MediaQuery.of(context).size.shortestSide < 600;
-    
+
     return RawKeyboardListener(
       focusNode: _keyboardFocusNode,
       autofocus: true,
@@ -143,6 +168,14 @@ class _CategoryManagementScreenState extends State<CategoryManagementScreen> wit
       },
       child: Scaffold(
         backgroundColor: AppTheme.backgroundDark,
+        floatingActionButton: _isFirstTimeSetup
+            ? FloatingActionButton.extended(
+                onPressed: _completeSetup,
+                backgroundColor: AppTheme.primaryGreen,
+                icon: const Icon(FontAwesomeIcons.check),
+                label: const Text('Continue'),
+              )
+            : null,
         body: Container(
           width: double.infinity,
           height: double.infinity,
@@ -163,10 +196,10 @@ class _CategoryManagementScreenState extends State<CategoryManagementScreen> wit
               children: [
                 // App Bar
                 _buildAppBar(isPhone: isPhone),
-                
+
                 // Tabs
                 _buildTabs(isPhone: isPhone),
-                
+
                 // Content
                 Expanded(
                   child: _isLoading
@@ -180,7 +213,7 @@ class _CategoryManagementScreenState extends State<CategoryManagementScreen> wit
                               child: Text(
                                 'No categories available',
                                 style: TextStyle(
-                                  color: Colors.white.withOpacity(0.7),
+                                  color: Colors.white.withValues(alpha: 0.7),
                                   fontSize: isPhone ? 14 : 16,
                                 ),
                               ),
@@ -205,33 +238,44 @@ class _CategoryManagementScreenState extends State<CategoryManagementScreen> wit
         children: [
           Container(
             decoration: BoxDecoration(
-              color: _isBackButtonFocused 
-                  ? AppTheme.primaryGreen.withOpacity(0.3)
-                  : Colors.white.withOpacity(0.1),
+              color: _isBackButtonFocused
+                  ? AppTheme.primaryGreen.withValues(alpha: 0.3)
+                  : Colors.white.withValues(alpha: 0.1),
               borderRadius: BorderRadius.circular(isPhone ? 8 : 10),
               border: Border.all(
-                color: _isBackButtonFocused 
-                    ? AppTheme.primaryGreen 
-                    : Colors.white.withOpacity(0.2),
+                color: _isBackButtonFocused
+                    ? AppTheme.primaryGreen
+                    : Colors.white.withValues(alpha: 0.2),
                 width: _isBackButtonFocused ? 2.0 : 1.0,
               ),
             ),
             child: IconButton(
               icon: Icon(
-                FontAwesomeIcons.arrowLeft,
-                color: _isBackButtonFocused 
-                    ? AppTheme.primaryGreen 
-                    : Colors.white,
+                _isFirstTimeSetup
+                    ? FontAwesomeIcons.rightFromBracket
+                    : FontAwesomeIcons.arrowLeft,
+                color:
+                    _isBackButtonFocused ? AppTheme.primaryGreen : Colors.white,
                 size: isPhone ? 18 : 22,
               ),
-              onPressed: () => Get.back(),
+              onPressed: () {
+                if (_isFirstTimeSetup) {
+                  // If backing out of setup, maybe logout? Or just go home (less safe)
+                  // Better to complete it. But let's allow logout.
+                  Get.back(); // Or custom logout logic
+                } else {
+                  Get.back();
+                }
+              },
               padding: EdgeInsets.all(isPhone ? 8 : 12),
             ),
           ),
           SizedBox(width: isPhone ? 12 : 16),
           Expanded(
             child: Text(
-              'Category Management',
+              _isFirstTimeSetup
+                  ? 'Personalize Your Content'
+                  : 'Category Management',
               style: TextStyle(
                 color: Colors.white,
                 fontWeight: FontWeight.bold,
@@ -249,7 +293,7 @@ class _CategoryManagementScreenState extends State<CategoryManagementScreen> wit
     return Container(
       margin: EdgeInsets.symmetric(horizontal: isPhone ? 12 : 20),
       decoration: BoxDecoration(
-        color: AppTheme.surfaceDark.withOpacity(0.5),
+        color: AppTheme.surfaceDark.withValues(alpha: 0.5),
         borderRadius: BorderRadius.circular(isPhone ? 8 : 12),
       ),
       child: TabBar(
@@ -259,7 +303,7 @@ class _CategoryManagementScreenState extends State<CategoryManagementScreen> wit
           borderRadius: BorderRadius.circular(isPhone ? 8 : 12),
         ),
         labelColor: Colors.white,
-        unselectedLabelColor: Colors.white.withOpacity(0.6),
+        unselectedLabelColor: Colors.white.withValues(alpha: 0.6),
         labelStyle: TextStyle(
           fontSize: isPhone ? 12 : 14,
           fontWeight: FontWeight.bold,
@@ -286,7 +330,7 @@ class _CategoryManagementScreenState extends State<CategoryManagementScreen> wit
         final category = _currentCategories[index];
         final isHidden = _isCategoryHidden(category.categoryId);
         final isFocused = !_isBackButtonFocused && _focusedIndex == index;
-        
+
         return Padding(
           padding: EdgeInsets.only(bottom: isPhone ? 8 : 12),
           child: _buildCategoryCard(
@@ -313,18 +357,18 @@ class _CategoryManagementScreenState extends State<CategoryManagementScreen> wit
         duration: const Duration(milliseconds: 200),
         padding: EdgeInsets.all(isPhone ? 12 : 16),
         decoration: BoxDecoration(
-          color: AppTheme.surfaceDark.withOpacity(0.9),
+          color: AppTheme.surfaceDark.withValues(alpha: 0.9),
           borderRadius: BorderRadius.circular(isPhone ? 10 : 12),
           border: Border.all(
-            color: isFocused 
-                ? AppTheme.primaryGreen 
-                : Colors.white.withOpacity(0.1),
+            color: isFocused
+                ? AppTheme.primaryGreen
+                : Colors.white.withValues(alpha: 0.1),
             width: isFocused ? 2.0 : 1.0,
           ),
           boxShadow: isFocused
               ? [
                   BoxShadow(
-                    color: AppTheme.primaryGreen.withOpacity(0.3),
+                    color: AppTheme.primaryGreen.withValues(alpha: 0.3),
                     blurRadius: 10,
                     spreadRadius: 1,
                   ),
@@ -337,21 +381,19 @@ class _CategoryManagementScreenState extends State<CategoryManagementScreen> wit
             Container(
               padding: EdgeInsets.all(isPhone ? 8 : 10),
               decoration: BoxDecoration(
-                color: isHidden 
-                    ? Colors.red.withOpacity(0.2)
-                    : AppTheme.primaryGreen.withOpacity(0.2),
+                color: isHidden
+                    ? Colors.red.withValues(alpha: 0.2)
+                    : AppTheme.primaryGreen.withValues(alpha: 0.2),
                 borderRadius: BorderRadius.circular(8),
               ),
               child: Icon(
                 isHidden ? FontAwesomeIcons.eyeSlash : FontAwesomeIcons.eye,
-                color: isHidden 
-                    ? Colors.red 
-                    : AppTheme.primaryGreen,
+                color: isHidden ? Colors.red : AppTheme.primaryGreen,
                 size: isPhone ? 16 : 20,
               ),
             ),
             SizedBox(width: isPhone ? 12 : 16),
-            
+
             // Category Name
             Expanded(
               child: Column(
@@ -370,20 +412,21 @@ class _CategoryManagementScreenState extends State<CategoryManagementScreen> wit
                   Text(
                     isHidden ? 'Hidden' : 'Visible',
                     style: TextStyle(
-                      color: isHidden 
-                          ? Colors.red.withOpacity(0.7)
-                          : AppTheme.primaryGreen.withOpacity(0.7),
+                      color: isHidden
+                          ? Colors.red.withValues(alpha: 0.7)
+                          : AppTheme.primaryGreen.withValues(alpha: 0.7),
                       fontSize: isPhone ? 11 : 12,
                     ),
                   ),
                 ],
               ),
             ),
-            
+
             // Toggle Switch
             Switch(
               value: !isHidden,
-              onChanged: (value) => _toggleCategory(category.categoryId, !value),
+              onChanged: (value) =>
+                  _toggleCategory(category.categoryId, !value),
               activeColor: AppTheme.primaryGreen,
             ),
           ],
@@ -392,4 +435,3 @@ class _CategoryManagementScreenState extends State<CategoryManagementScreen> wit
     );
   }
 }
-

@@ -20,49 +20,47 @@ events:
     names:
       - "uname"
     candidate_directories:
-      - "/home/zerobug/.local/bin/"
-      - "/home/zerobug/.config/composer/vendor/bin/"
-      - "/home/zerobug/.flutter/bin/"
-      - "/home/zerobug/.local/share/mise/installs/java/25.0.1/bin/"
-      - "/home/zerobug/.local/share/mise/installs/node/24.11.1/bin/"
-      - "/home/zerobug/.local/share/omarchy/bin/"
+      - "/home/laradev/development/flutter/bin/"
+      - "/home/laradev/.config/composer/vendor/bin/"
+      - "/home/laradev/.local/share/mise/installs/dotnet/10.0.100/"
+      - "/home/laradev/.local/share/mise/installs/dotnet/10.0.100/shared/"
+      - "/home/laradev/.local/share/mise/installs/java/25.0.1/bin/"
+      - "/home/laradev/.local/share/mise/installs/node/24.11.1/bin/"
+      - "/home/laradev/.local/share/omarchy/bin/"
       - "/usr/local/sbin/"
       - "/usr/local/bin/"
       - "/usr/bin/"
-      - "/opt/android-sdk/cmdline-tools/latest/bin/"
-      - "/opt/android-sdk/platform-tools/"
-      - "/opt/android-sdk/tools/"
-      - "/opt/android-sdk/tools/bin/"
       - "/usr/lib/jvm/default/bin/"
       - "/usr/bin/site_perl/"
       - "/usr/bin/vendor_perl/"
       - "/usr/bin/core_perl/"
       - "/bin/"
     searched_directories:
-      - "/home/zerobug/.local/bin/uname"
-      - "/home/zerobug/.config/composer/vendor/bin/uname"
-      - "/home/zerobug/.flutter/bin/uname"
-      - "/home/zerobug/.local/share/mise/installs/java/25.0.1/bin/uname"
-      - "/home/zerobug/.local/share/mise/installs/node/24.11.1/bin/uname"
-      - "/home/zerobug/.local/share/omarchy/bin/uname"
+      - "/home/laradev/development/flutter/bin/uname"
+      - "/home/laradev/.config/composer/vendor/bin/uname"
+      - "/home/laradev/.local/share/mise/installs/dotnet/10.0.100/uname"
+      - "/home/laradev/.local/share/mise/installs/dotnet/10.0.100/shared/uname"
+      - "/home/laradev/.local/share/mise/installs/java/25.0.1/bin/uname"
+      - "/home/laradev/.local/share/mise/installs/node/24.11.1/bin/uname"
+      - "/home/laradev/.local/share/omarchy/bin/uname"
       - "/usr/local/sbin/uname"
       - "/usr/local/bin/uname"
     found: "/usr/bin/uname"
     search_context:
       ENV{PATH}:
-        - "/home/zerobug/.local/bin"
-        - "/home/zerobug/.config/composer/vendor/bin"
-        - "/home/zerobug/.flutter/bin"
-        - "/home/zerobug/.local/share/mise/installs/java/25.0.1/bin"
-        - "/home/zerobug/.local/share/mise/installs/node/24.11.1/bin"
-        - "/home/zerobug/.local/share/omarchy/bin/"
+        - "/home/laradev/development/flutter/bin"
+        - "/home/laradev/.config/composer/vendor/bin"
+        - "/home/laradev/.config/composer/vendor/bin"
+        - "/home/laradev/.config/composer/vendor/bin"
+        - "/home/laradev/.config/composer/vendor/bin"
+        - "/home/laradev/.local/share/mise/installs/dotnet/10.0.100/"
+        - "/home/laradev/.local/share/mise/installs/dotnet/10.0.100/shared"
+        - "/home/laradev/.local/share/mise/installs/java/25.0.1/bin"
+        - "/home/laradev/.local/share/mise/installs/node/24.11.1/bin"
+        - "/home/laradev/.local/share/omarchy/bin"
         - "/usr/local/sbin"
         - "/usr/local/bin"
         - "/usr/bin"
-        - "/opt/android-sdk/cmdline-tools/latest/bin"
-        - "/opt/android-sdk/platform-tools"
-        - "/opt/android-sdk/tools"
-        - "/opt/android-sdk/tools/bin"
         - "/usr/lib/jvm/default/bin"
         - "/usr/bin/site_perl"
         - "/usr/bin/vendor_perl"
@@ -73,7 +71,7 @@ events:
       - "/usr/share/cmake/Modules/CMakeDetermineSystem.cmake:212 (message)"
       - "CMakeLists.txt:2 (project)"
     message: |
-      The system is: Linux - 6.17.7-arch1-1 - x86_64
+      The system is: Linux - 6.17.8-arch1-1 - x86_64
   -
     kind: "find-v1"
     backtrace:
@@ -95,65 +93,60 @@ events:
       - "make"
       - "smake"
     candidate_directories:
-      - "/home/zerobug/.local/bin/"
-      - "/home/zerobug/.config/composer/vendor/bin/"
-      - "/home/zerobug/.flutter/bin/"
-      - "/home/zerobug/.local/share/mise/installs/java/25.0.1/bin/"
-      - "/home/zerobug/.local/share/mise/installs/node/24.11.1/bin/"
-      - "/home/zerobug/.local/share/omarchy/bin/"
+      - "/home/laradev/development/flutter/bin/"
+      - "/home/laradev/.config/composer/vendor/bin/"
+      - "/home/laradev/.local/share/mise/installs/dotnet/10.0.100/"
+      - "/home/laradev/.local/share/mise/installs/dotnet/10.0.100/shared/"
+      - "/home/laradev/.local/share/mise/installs/java/25.0.1/bin/"
+      - "/home/laradev/.local/share/mise/installs/node/24.11.1/bin/"
+      - "/home/laradev/.local/share/omarchy/bin/"
       - "/usr/local/sbin/"
       - "/usr/local/bin/"
       - "/usr/bin/"
-      - "/opt/android-sdk/cmdline-tools/latest/bin/"
-      - "/opt/android-sdk/platform-tools/"
-      - "/opt/android-sdk/tools/"
-      - "/opt/android-sdk/tools/bin/"
       - "/usr/lib/jvm/default/bin/"
       - "/usr/bin/site_perl/"
       - "/usr/bin/vendor_perl/"
       - "/usr/bin/core_perl/"
     searched_directories:
-      - "/home/zerobug/.local/bin/gmake"
-      - "/home/zerobug/.config/composer/vendor/bin/gmake"
-      - "/home/zerobug/.flutter/bin/gmake"
-      - "/home/zerobug/.local/share/mise/installs/java/25.0.1/bin/gmake"
-      - "/home/zerobug/.local/share/mise/installs/node/24.11.1/bin/gmake"
-      - "/home/zerobug/.local/share/omarchy/bin/gmake"
+      - "/home/laradev/development/flutter/bin/gmake"
+      - "/home/laradev/.config/composer/vendor/bin/gmake"
+      - "/home/laradev/.local/share/mise/installs/dotnet/10.0.100/gmake"
+      - "/home/laradev/.local/share/mise/installs/dotnet/10.0.100/shared/gmake"
+      - "/home/laradev/.local/share/mise/installs/java/25.0.1/bin/gmake"
+      - "/home/laradev/.local/share/mise/installs/node/24.11.1/bin/gmake"
+      - "/home/laradev/.local/share/omarchy/bin/gmake"
       - "/usr/local/sbin/gmake"
       - "/usr/local/bin/gmake"
       - "/usr/bin/gmake"
-      - "/opt/android-sdk/cmdline-tools/latest/bin/gmake"
-      - "/opt/android-sdk/platform-tools/gmake"
-      - "/opt/android-sdk/tools/gmake"
-      - "/opt/android-sdk/tools/bin/gmake"
       - "/usr/lib/jvm/default/bin/gmake"
       - "/usr/bin/site_perl/gmake"
       - "/usr/bin/vendor_perl/gmake"
       - "/usr/bin/core_perl/gmake"
-      - "/home/zerobug/.local/bin/make"
-      - "/home/zerobug/.config/composer/vendor/bin/make"
-      - "/home/zerobug/.flutter/bin/make"
-      - "/home/zerobug/.local/share/mise/installs/java/25.0.1/bin/make"
-      - "/home/zerobug/.local/share/mise/installs/node/24.11.1/bin/make"
-      - "/home/zerobug/.local/share/omarchy/bin/make"
+      - "/home/laradev/development/flutter/bin/make"
+      - "/home/laradev/.config/composer/vendor/bin/make"
+      - "/home/laradev/.local/share/mise/installs/dotnet/10.0.100/make"
+      - "/home/laradev/.local/share/mise/installs/dotnet/10.0.100/shared/make"
+      - "/home/laradev/.local/share/mise/installs/java/25.0.1/bin/make"
+      - "/home/laradev/.local/share/mise/installs/node/24.11.1/bin/make"
+      - "/home/laradev/.local/share/omarchy/bin/make"
       - "/usr/local/sbin/make"
       - "/usr/local/bin/make"
     found: "/usr/bin/make"
     search_context:
       ENV{PATH}:
-        - "/home/zerobug/.local/bin"
-        - "/home/zerobug/.config/composer/vendor/bin"
-        - "/home/zerobug/.flutter/bin"
-        - "/home/zerobug/.local/share/mise/installs/java/25.0.1/bin"
-        - "/home/zerobug/.local/share/mise/installs/node/24.11.1/bin"
-        - "/home/zerobug/.local/share/omarchy/bin/"
+        - "/home/laradev/development/flutter/bin"
+        - "/home/laradev/.config/composer/vendor/bin"
+        - "/home/laradev/.config/composer/vendor/bin"
+        - "/home/laradev/.config/composer/vendor/bin"
+        - "/home/laradev/.config/composer/vendor/bin"
+        - "/home/laradev/.local/share/mise/installs/dotnet/10.0.100/"
+        - "/home/laradev/.local/share/mise/installs/dotnet/10.0.100/shared"
+        - "/home/laradev/.local/share/mise/installs/java/25.0.1/bin"
+        - "/home/laradev/.local/share/mise/installs/node/24.11.1/bin"
+        - "/home/laradev/.local/share/omarchy/bin"
         - "/usr/local/sbin"
         - "/usr/local/bin"
         - "/usr/bin"
-        - "/opt/android-sdk/cmdline-tools/latest/bin"
-        - "/opt/android-sdk/platform-tools"
-        - "/opt/android-sdk/tools"
-        - "/opt/android-sdk/tools/bin"
         - "/usr/lib/jvm/default/bin"
         - "/usr/bin/site_perl"
         - "/usr/bin/vendor_perl"
@@ -184,48 +177,46 @@ events:
       - "icx"
       - "clang"
     candidate_directories:
-      - "/home/zerobug/.local/bin/"
-      - "/home/zerobug/.config/composer/vendor/bin/"
-      - "/home/zerobug/.flutter/bin/"
-      - "/home/zerobug/.local/share/mise/installs/java/25.0.1/bin/"
-      - "/home/zerobug/.local/share/mise/installs/node/24.11.1/bin/"
-      - "/home/zerobug/.local/share/omarchy/bin/"
+      - "/home/laradev/development/flutter/bin/"
+      - "/home/laradev/.config/composer/vendor/bin/"
+      - "/home/laradev/.local/share/mise/installs/dotnet/10.0.100/"
+      - "/home/laradev/.local/share/mise/installs/dotnet/10.0.100/shared/"
+      - "/home/laradev/.local/share/mise/installs/java/25.0.1/bin/"
+      - "/home/laradev/.local/share/mise/installs/node/24.11.1/bin/"
+      - "/home/laradev/.local/share/omarchy/bin/"
       - "/usr/local/sbin/"
       - "/usr/local/bin/"
       - "/usr/bin/"
-      - "/opt/android-sdk/cmdline-tools/latest/bin/"
-      - "/opt/android-sdk/platform-tools/"
-      - "/opt/android-sdk/tools/"
-      - "/opt/android-sdk/tools/bin/"
       - "/usr/lib/jvm/default/bin/"
       - "/usr/bin/site_perl/"
       - "/usr/bin/vendor_perl/"
       - "/usr/bin/core_perl/"
     searched_directories:
-      - "/home/zerobug/.local/bin/cc"
-      - "/home/zerobug/.config/composer/vendor/bin/cc"
-      - "/home/zerobug/.flutter/bin/cc"
-      - "/home/zerobug/.local/share/mise/installs/java/25.0.1/bin/cc"
-      - "/home/zerobug/.local/share/mise/installs/node/24.11.1/bin/cc"
-      - "/home/zerobug/.local/share/omarchy/bin/cc"
+      - "/home/laradev/development/flutter/bin/cc"
+      - "/home/laradev/.config/composer/vendor/bin/cc"
+      - "/home/laradev/.local/share/mise/installs/dotnet/10.0.100/cc"
+      - "/home/laradev/.local/share/mise/installs/dotnet/10.0.100/shared/cc"
+      - "/home/laradev/.local/share/mise/installs/java/25.0.1/bin/cc"
+      - "/home/laradev/.local/share/mise/installs/node/24.11.1/bin/cc"
+      - "/home/laradev/.local/share/omarchy/bin/cc"
       - "/usr/local/sbin/cc"
       - "/usr/local/bin/cc"
     found: "/usr/bin/cc"
     search_context:
       ENV{PATH}:
-        - "/home/zerobug/.local/bin"
-        - "/home/zerobug/.config/composer/vendor/bin"
-        - "/home/zerobug/.flutter/bin"
-        - "/home/zerobug/.local/share/mise/installs/java/25.0.1/bin"
-        - "/home/zerobug/.local/share/mise/installs/node/24.11.1/bin"
-        - "/home/zerobug/.local/share/omarchy/bin/"
+        - "/home/laradev/development/flutter/bin"
+        - "/home/laradev/.config/composer/vendor/bin"
+        - "/home/laradev/.config/composer/vendor/bin"
+        - "/home/laradev/.config/composer/vendor/bin"
+        - "/home/laradev/.config/composer/vendor/bin"
+        - "/home/laradev/.local/share/mise/installs/dotnet/10.0.100/"
+        - "/home/laradev/.local/share/mise/installs/dotnet/10.0.100/shared"
+        - "/home/laradev/.local/share/mise/installs/java/25.0.1/bin"
+        - "/home/laradev/.local/share/mise/installs/node/24.11.1/bin"
+        - "/home/laradev/.local/share/omarchy/bin"
         - "/usr/local/sbin"
         - "/usr/local/bin"
         - "/usr/bin"
-        - "/opt/android-sdk/cmdline-tools/latest/bin"
-        - "/opt/android-sdk/platform-tools"
-        - "/opt/android-sdk/tools"
-        - "/opt/android-sdk/tools/bin"
         - "/usr/lib/jvm/default/bin"
         - "/usr/bin/site_perl"
         - "/usr/bin/vendor_perl"
@@ -257,19 +248,19 @@ events:
     found: "/usr/share/cmake/Modules/CMakeCCompilerId.c.in"
     search_context:
       ENV{PATH}:
-        - "/home/zerobug/.local/bin"
-        - "/home/zerobug/.config/composer/vendor/bin"
-        - "/home/zerobug/.flutter/bin"
-        - "/home/zerobug/.local/share/mise/installs/java/25.0.1/bin"
-        - "/home/zerobug/.local/share/mise/installs/node/24.11.1/bin"
-        - "/home/zerobug/.local/share/omarchy/bin/"
+        - "/home/laradev/development/flutter/bin"
+        - "/home/laradev/.config/composer/vendor/bin"
+        - "/home/laradev/.config/composer/vendor/bin"
+        - "/home/laradev/.config/composer/vendor/bin"
+        - "/home/laradev/.config/composer/vendor/bin"
+        - "/home/laradev/.local/share/mise/installs/dotnet/10.0.100/"
+        - "/home/laradev/.local/share/mise/installs/dotnet/10.0.100/shared"
+        - "/home/laradev/.local/share/mise/installs/java/25.0.1/bin"
+        - "/home/laradev/.local/share/mise/installs/node/24.11.1/bin"
+        - "/home/laradev/.local/share/omarchy/bin"
         - "/usr/local/sbin"
         - "/usr/local/bin"
         - "/usr/bin"
-        - "/opt/android-sdk/cmdline-tools/latest/bin"
-        - "/opt/android-sdk/platform-tools"
-        - "/opt/android-sdk/tools"
-        - "/opt/android-sdk/tools/bin"
         - "/usr/lib/jvm/default/bin"
         - "/usr/bin/site_perl"
         - "/usr/bin/vendor_perl"
@@ -294,7 +285,7 @@ events:
       Compilation of the C compiler identification source "CMakeCCompilerId.c" produced "a.out"
       
       The C compiler identification is GNU, found in:
-        /home/zerobug/dev/iptv_smarters_pro/netiptv/build/linux/x64/debug/mimalloc/out/release/CMakeFiles/4.2.0/CompilerIdC/a.out
+        /home/laradev/backup/netiptv/build/linux/x64/debug/mimalloc/out/release/CMakeFiles/4.2.0/CompilerIdC/a.out
       
   -
     kind: "find-v1"
@@ -317,18 +308,15 @@ events:
       - "ar"
     candidate_directories:
       - "/usr/bin/"
-      - "/home/zerobug/.local/bin/"
-      - "/home/zerobug/.config/composer/vendor/bin/"
-      - "/home/zerobug/.flutter/bin/"
-      - "/home/zerobug/.local/share/mise/installs/java/25.0.1/bin/"
-      - "/home/zerobug/.local/share/mise/installs/node/24.11.1/bin/"
-      - "/home/zerobug/.local/share/omarchy/bin/"
+      - "/home/laradev/development/flutter/bin/"
+      - "/home/laradev/.config/composer/vendor/bin/"
+      - "/home/laradev/.local/share/mise/installs/dotnet/10.0.100/"
+      - "/home/laradev/.local/share/mise/installs/dotnet/10.0.100/shared/"
+      - "/home/laradev/.local/share/mise/installs/java/25.0.1/bin/"
+      - "/home/laradev/.local/share/mise/installs/node/24.11.1/bin/"
+      - "/home/laradev/.local/share/omarchy/bin/"
       - "/usr/local/sbin/"
       - "/usr/local/bin/"
-      - "/opt/android-sdk/cmdline-tools/latest/bin/"
-      - "/opt/android-sdk/platform-tools/"
-      - "/opt/android-sdk/tools/"
-      - "/opt/android-sdk/tools/bin/"
       - "/usr/lib/jvm/default/bin/"
       - "/usr/bin/site_perl/"
       - "/usr/bin/vendor_perl/"
@@ -336,19 +324,19 @@ events:
     found: "/usr/bin/ar"
     search_context:
       ENV{PATH}:
-        - "/home/zerobug/.local/bin"
-        - "/home/zerobug/.config/composer/vendor/bin"
-        - "/home/zerobug/.flutter/bin"
-        - "/home/zerobug/.local/share/mise/installs/java/25.0.1/bin"
-        - "/home/zerobug/.local/share/mise/installs/node/24.11.1/bin"
-        - "/home/zerobug/.local/share/omarchy/bin/"
+        - "/home/laradev/development/flutter/bin"
+        - "/home/laradev/.config/composer/vendor/bin"
+        - "/home/laradev/.config/composer/vendor/bin"
+        - "/home/laradev/.config/composer/vendor/bin"
+        - "/home/laradev/.config/composer/vendor/bin"
+        - "/home/laradev/.local/share/mise/installs/dotnet/10.0.100/"
+        - "/home/laradev/.local/share/mise/installs/dotnet/10.0.100/shared"
+        - "/home/laradev/.local/share/mise/installs/java/25.0.1/bin"
+        - "/home/laradev/.local/share/mise/installs/node/24.11.1/bin"
+        - "/home/laradev/.local/share/omarchy/bin"
         - "/usr/local/sbin"
         - "/usr/local/bin"
         - "/usr/bin"
-        - "/opt/android-sdk/cmdline-tools/latest/bin"
-        - "/opt/android-sdk/platform-tools"
-        - "/opt/android-sdk/tools"
-        - "/opt/android-sdk/tools/bin"
         - "/usr/lib/jvm/default/bin"
         - "/usr/bin/site_perl"
         - "/usr/bin/vendor_perl"
@@ -374,18 +362,15 @@ events:
       - "ranlib"
     candidate_directories:
       - "/usr/bin/"
-      - "/home/zerobug/.local/bin/"
-      - "/home/zerobug/.config/composer/vendor/bin/"
-      - "/home/zerobug/.flutter/bin/"
-      - "/home/zerobug/.local/share/mise/installs/java/25.0.1/bin/"
-      - "/home/zerobug/.local/share/mise/installs/node/24.11.1/bin/"
-      - "/home/zerobug/.local/share/omarchy/bin/"
+      - "/home/laradev/development/flutter/bin/"
+      - "/home/laradev/.config/composer/vendor/bin/"
+      - "/home/laradev/.local/share/mise/installs/dotnet/10.0.100/"
+      - "/home/laradev/.local/share/mise/installs/dotnet/10.0.100/shared/"
+      - "/home/laradev/.local/share/mise/installs/java/25.0.1/bin/"
+      - "/home/laradev/.local/share/mise/installs/node/24.11.1/bin/"
+      - "/home/laradev/.local/share/omarchy/bin/"
       - "/usr/local/sbin/"
       - "/usr/local/bin/"
-      - "/opt/android-sdk/cmdline-tools/latest/bin/"
-      - "/opt/android-sdk/platform-tools/"
-      - "/opt/android-sdk/tools/"
-      - "/opt/android-sdk/tools/bin/"
       - "/usr/lib/jvm/default/bin/"
       - "/usr/bin/site_perl/"
       - "/usr/bin/vendor_perl/"
@@ -393,19 +378,19 @@ events:
     found: "/usr/bin/ranlib"
     search_context:
       ENV{PATH}:
-        - "/home/zerobug/.local/bin"
-        - "/home/zerobug/.config/composer/vendor/bin"
-        - "/home/zerobug/.flutter/bin"
-        - "/home/zerobug/.local/share/mise/installs/java/25.0.1/bin"
-        - "/home/zerobug/.local/share/mise/installs/node/24.11.1/bin"
-        - "/home/zerobug/.local/share/omarchy/bin/"
+        - "/home/laradev/development/flutter/bin"
+        - "/home/laradev/.config/composer/vendor/bin"
+        - "/home/laradev/.config/composer/vendor/bin"
+        - "/home/laradev/.config/composer/vendor/bin"
+        - "/home/laradev/.config/composer/vendor/bin"
+        - "/home/laradev/.local/share/mise/installs/dotnet/10.0.100/"
+        - "/home/laradev/.local/share/mise/installs/dotnet/10.0.100/shared"
+        - "/home/laradev/.local/share/mise/installs/java/25.0.1/bin"
+        - "/home/laradev/.local/share/mise/installs/node/24.11.1/bin"
+        - "/home/laradev/.local/share/omarchy/bin"
         - "/usr/local/sbin"
         - "/usr/local/bin"
         - "/usr/bin"
-        - "/opt/android-sdk/cmdline-tools/latest/bin"
-        - "/opt/android-sdk/platform-tools"
-        - "/opt/android-sdk/tools"
-        - "/opt/android-sdk/tools/bin"
         - "/usr/lib/jvm/default/bin"
         - "/usr/bin/site_perl"
         - "/usr/bin/vendor_perl"
@@ -431,18 +416,15 @@ events:
       - "strip"
     candidate_directories:
       - "/usr/bin/"
-      - "/home/zerobug/.local/bin/"
-      - "/home/zerobug/.config/composer/vendor/bin/"
-      - "/home/zerobug/.flutter/bin/"
-      - "/home/zerobug/.local/share/mise/installs/java/25.0.1/bin/"
-      - "/home/zerobug/.local/share/mise/installs/node/24.11.1/bin/"
-      - "/home/zerobug/.local/share/omarchy/bin/"
+      - "/home/laradev/development/flutter/bin/"
+      - "/home/laradev/.config/composer/vendor/bin/"
+      - "/home/laradev/.local/share/mise/installs/dotnet/10.0.100/"
+      - "/home/laradev/.local/share/mise/installs/dotnet/10.0.100/shared/"
+      - "/home/laradev/.local/share/mise/installs/java/25.0.1/bin/"
+      - "/home/laradev/.local/share/mise/installs/node/24.11.1/bin/"
+      - "/home/laradev/.local/share/omarchy/bin/"
       - "/usr/local/sbin/"
       - "/usr/local/bin/"
-      - "/opt/android-sdk/cmdline-tools/latest/bin/"
-      - "/opt/android-sdk/platform-tools/"
-      - "/opt/android-sdk/tools/"
-      - "/opt/android-sdk/tools/bin/"
       - "/usr/lib/jvm/default/bin/"
       - "/usr/bin/site_perl/"
       - "/usr/bin/vendor_perl/"
@@ -450,19 +432,19 @@ events:
     found: "/usr/bin/strip"
     search_context:
       ENV{PATH}:
-        - "/home/zerobug/.local/bin"
-        - "/home/zerobug/.config/composer/vendor/bin"
-        - "/home/zerobug/.flutter/bin"
-        - "/home/zerobug/.local/share/mise/installs/java/25.0.1/bin"
-        - "/home/zerobug/.local/share/mise/installs/node/24.11.1/bin"
-        - "/home/zerobug/.local/share/omarchy/bin/"
+        - "/home/laradev/development/flutter/bin"
+        - "/home/laradev/.config/composer/vendor/bin"
+        - "/home/laradev/.config/composer/vendor/bin"
+        - "/home/laradev/.config/composer/vendor/bin"
+        - "/home/laradev/.config/composer/vendor/bin"
+        - "/home/laradev/.local/share/mise/installs/dotnet/10.0.100/"
+        - "/home/laradev/.local/share/mise/installs/dotnet/10.0.100/shared"
+        - "/home/laradev/.local/share/mise/installs/java/25.0.1/bin"
+        - "/home/laradev/.local/share/mise/installs/node/24.11.1/bin"
+        - "/home/laradev/.local/share/omarchy/bin"
         - "/usr/local/sbin"
         - "/usr/local/bin"
         - "/usr/bin"
-        - "/opt/android-sdk/cmdline-tools/latest/bin"
-        - "/opt/android-sdk/platform-tools"
-        - "/opt/android-sdk/tools"
-        - "/opt/android-sdk/tools/bin"
         - "/usr/lib/jvm/default/bin"
         - "/usr/bin/site_perl"
         - "/usr/bin/vendor_perl"
@@ -488,18 +470,15 @@ events:
       - "ld"
     candidate_directories:
       - "/usr/bin/"
-      - "/home/zerobug/.local/bin/"
-      - "/home/zerobug/.config/composer/vendor/bin/"
-      - "/home/zerobug/.flutter/bin/"
-      - "/home/zerobug/.local/share/mise/installs/java/25.0.1/bin/"
-      - "/home/zerobug/.local/share/mise/installs/node/24.11.1/bin/"
-      - "/home/zerobug/.local/share/omarchy/bin/"
+      - "/home/laradev/development/flutter/bin/"
+      - "/home/laradev/.config/composer/vendor/bin/"
+      - "/home/laradev/.local/share/mise/installs/dotnet/10.0.100/"
+      - "/home/laradev/.local/share/mise/installs/dotnet/10.0.100/shared/"
+      - "/home/laradev/.local/share/mise/installs/java/25.0.1/bin/"
+      - "/home/laradev/.local/share/mise/installs/node/24.11.1/bin/"
+      - "/home/laradev/.local/share/omarchy/bin/"
       - "/usr/local/sbin/"
       - "/usr/local/bin/"
-      - "/opt/android-sdk/cmdline-tools/latest/bin/"
-      - "/opt/android-sdk/platform-tools/"
-      - "/opt/android-sdk/tools/"
-      - "/opt/android-sdk/tools/bin/"
       - "/usr/lib/jvm/default/bin/"
       - "/usr/bin/site_perl/"
       - "/usr/bin/vendor_perl/"
@@ -507,19 +486,19 @@ events:
     found: "/usr/bin/ld"
     search_context:
       ENV{PATH}:
-        - "/home/zerobug/.local/bin"
-        - "/home/zerobug/.config/composer/vendor/bin"
-        - "/home/zerobug/.flutter/bin"
-        - "/home/zerobug/.local/share/mise/installs/java/25.0.1/bin"
-        - "/home/zerobug/.local/share/mise/installs/node/24.11.1/bin"
-        - "/home/zerobug/.local/share/omarchy/bin/"
+        - "/home/laradev/development/flutter/bin"
+        - "/home/laradev/.config/composer/vendor/bin"
+        - "/home/laradev/.config/composer/vendor/bin"
+        - "/home/laradev/.config/composer/vendor/bin"
+        - "/home/laradev/.config/composer/vendor/bin"
+        - "/home/laradev/.local/share/mise/installs/dotnet/10.0.100/"
+        - "/home/laradev/.local/share/mise/installs/dotnet/10.0.100/shared"
+        - "/home/laradev/.local/share/mise/installs/java/25.0.1/bin"
+        - "/home/laradev/.local/share/mise/installs/node/24.11.1/bin"
+        - "/home/laradev/.local/share/omarchy/bin"
         - "/usr/local/sbin"
         - "/usr/local/bin"
         - "/usr/bin"
-        - "/opt/android-sdk/cmdline-tools/latest/bin"
-        - "/opt/android-sdk/platform-tools"
-        - "/opt/android-sdk/tools"
-        - "/opt/android-sdk/tools/bin"
         - "/usr/lib/jvm/default/bin"
         - "/usr/bin/site_perl"
         - "/usr/bin/vendor_perl"
@@ -545,18 +524,15 @@ events:
       - "nm"
     candidate_directories:
       - "/usr/bin/"
-      - "/home/zerobug/.local/bin/"
-      - "/home/zerobug/.config/composer/vendor/bin/"
-      - "/home/zerobug/.flutter/bin/"
-      - "/home/zerobug/.local/share/mise/installs/java/25.0.1/bin/"
-      - "/home/zerobug/.local/share/mise/installs/node/24.11.1/bin/"
-      - "/home/zerobug/.local/share/omarchy/bin/"
+      - "/home/laradev/development/flutter/bin/"
+      - "/home/laradev/.config/composer/vendor/bin/"
+      - "/home/laradev/.local/share/mise/installs/dotnet/10.0.100/"
+      - "/home/laradev/.local/share/mise/installs/dotnet/10.0.100/shared/"
+      - "/home/laradev/.local/share/mise/installs/java/25.0.1/bin/"
+      - "/home/laradev/.local/share/mise/installs/node/24.11.1/bin/"
+      - "/home/laradev/.local/share/omarchy/bin/"
       - "/usr/local/sbin/"
       - "/usr/local/bin/"
-      - "/opt/android-sdk/cmdline-tools/latest/bin/"
-      - "/opt/android-sdk/platform-tools/"
-      - "/opt/android-sdk/tools/"
-      - "/opt/android-sdk/tools/bin/"
       - "/usr/lib/jvm/default/bin/"
       - "/usr/bin/site_perl/"
       - "/usr/bin/vendor_perl/"
@@ -564,19 +540,19 @@ events:
     found: "/usr/bin/nm"
     search_context:
       ENV{PATH}:
-        - "/home/zerobug/.local/bin"
-        - "/home/zerobug/.config/composer/vendor/bin"
-        - "/home/zerobug/.flutter/bin"
-        - "/home/zerobug/.local/share/mise/installs/java/25.0.1/bin"
-        - "/home/zerobug/.local/share/mise/installs/node/24.11.1/bin"
-        - "/home/zerobug/.local/share/omarchy/bin/"
+        - "/home/laradev/development/flutter/bin"
+        - "/home/laradev/.config/composer/vendor/bin"
+        - "/home/laradev/.config/composer/vendor/bin"
+        - "/home/laradev/.config/composer/vendor/bin"
+        - "/home/laradev/.config/composer/vendor/bin"
+        - "/home/laradev/.local/share/mise/installs/dotnet/10.0.100/"
+        - "/home/laradev/.local/share/mise/installs/dotnet/10.0.100/shared"
+        - "/home/laradev/.local/share/mise/installs/java/25.0.1/bin"
+        - "/home/laradev/.local/share/mise/installs/node/24.11.1/bin"
+        - "/home/laradev/.local/share/omarchy/bin"
         - "/usr/local/sbin"
         - "/usr/local/bin"
         - "/usr/bin"
-        - "/opt/android-sdk/cmdline-tools/latest/bin"
-        - "/opt/android-sdk/platform-tools"
-        - "/opt/android-sdk/tools"
-        - "/opt/android-sdk/tools/bin"
         - "/usr/lib/jvm/default/bin"
         - "/usr/bin/site_perl"
         - "/usr/bin/vendor_perl"
@@ -602,18 +578,15 @@ events:
       - "objdump"
     candidate_directories:
       - "/usr/bin/"
-      - "/home/zerobug/.local/bin/"
-      - "/home/zerobug/.config/composer/vendor/bin/"
-      - "/home/zerobug/.flutter/bin/"
-      - "/home/zerobug/.local/share/mise/installs/java/25.0.1/bin/"
-      - "/home/zerobug/.local/share/mise/installs/node/24.11.1/bin/"
-      - "/home/zerobug/.local/share/omarchy/bin/"
+      - "/home/laradev/development/flutter/bin/"
+      - "/home/laradev/.config/composer/vendor/bin/"
+      - "/home/laradev/.local/share/mise/installs/dotnet/10.0.100/"
+      - "/home/laradev/.local/share/mise/installs/dotnet/10.0.100/shared/"
+      - "/home/laradev/.local/share/mise/installs/java/25.0.1/bin/"
+      - "/home/laradev/.local/share/mise/installs/node/24.11.1/bin/"
+      - "/home/laradev/.local/share/omarchy/bin/"
       - "/usr/local/sbin/"
       - "/usr/local/bin/"
-      - "/opt/android-sdk/cmdline-tools/latest/bin/"
-      - "/opt/android-sdk/platform-tools/"
-      - "/opt/android-sdk/tools/"
-      - "/opt/android-sdk/tools/bin/"
       - "/usr/lib/jvm/default/bin/"
       - "/usr/bin/site_perl/"
       - "/usr/bin/vendor_perl/"
@@ -621,19 +594,19 @@ events:
     found: "/usr/bin/objdump"
     search_context:
       ENV{PATH}:
-        - "/home/zerobug/.local/bin"
-        - "/home/zerobug/.config/composer/vendor/bin"
-        - "/home/zerobug/.flutter/bin"
-        - "/home/zerobug/.local/share/mise/installs/java/25.0.1/bin"
-        - "/home/zerobug/.local/share/mise/installs/node/24.11.1/bin"
-        - "/home/zerobug/.local/share/omarchy/bin/"
+        - "/home/laradev/development/flutter/bin"
+        - "/home/laradev/.config/composer/vendor/bin"
+        - "/home/laradev/.config/composer/vendor/bin"
+        - "/home/laradev/.config/composer/vendor/bin"
+        - "/home/laradev/.config/composer/vendor/bin"
+        - "/home/laradev/.local/share/mise/installs/dotnet/10.0.100/"
+        - "/home/laradev/.local/share/mise/installs/dotnet/10.0.100/shared"
+        - "/home/laradev/.local/share/mise/installs/java/25.0.1/bin"
+        - "/home/laradev/.local/share/mise/installs/node/24.11.1/bin"
+        - "/home/laradev/.local/share/omarchy/bin"
         - "/usr/local/sbin"
         - "/usr/local/bin"
         - "/usr/bin"
-        - "/opt/android-sdk/cmdline-tools/latest/bin"
-        - "/opt/android-sdk/platform-tools"
-        - "/opt/android-sdk/tools"
-        - "/opt/android-sdk/tools/bin"
         - "/usr/lib/jvm/default/bin"
         - "/usr/bin/site_perl"
         - "/usr/bin/vendor_perl"
@@ -659,18 +632,15 @@ events:
       - "objcopy"
     candidate_directories:
       - "/usr/bin/"
-      - "/home/zerobug/.local/bin/"
-      - "/home/zerobug/.config/composer/vendor/bin/"
-      - "/home/zerobug/.flutter/bin/"
-      - "/home/zerobug/.local/share/mise/installs/java/25.0.1/bin/"
-      - "/home/zerobug/.local/share/mise/installs/node/24.11.1/bin/"
-      - "/home/zerobug/.local/share/omarchy/bin/"
+      - "/home/laradev/development/flutter/bin/"
+      - "/home/laradev/.config/composer/vendor/bin/"
+      - "/home/laradev/.local/share/mise/installs/dotnet/10.0.100/"
+      - "/home/laradev/.local/share/mise/installs/dotnet/10.0.100/shared/"
+      - "/home/laradev/.local/share/mise/installs/java/25.0.1/bin/"
+      - "/home/laradev/.local/share/mise/installs/node/24.11.1/bin/"
+      - "/home/laradev/.local/share/omarchy/bin/"
       - "/usr/local/sbin/"
       - "/usr/local/bin/"
-      - "/opt/android-sdk/cmdline-tools/latest/bin/"
-      - "/opt/android-sdk/platform-tools/"
-      - "/opt/android-sdk/tools/"
-      - "/opt/android-sdk/tools/bin/"
       - "/usr/lib/jvm/default/bin/"
       - "/usr/bin/site_perl/"
       - "/usr/bin/vendor_perl/"
@@ -678,19 +648,19 @@ events:
     found: "/usr/bin/objcopy"
     search_context:
       ENV{PATH}:
-        - "/home/zerobug/.local/bin"
-        - "/home/zerobug/.config/composer/vendor/bin"
-        - "/home/zerobug/.flutter/bin"
-        - "/home/zerobug/.local/share/mise/installs/java/25.0.1/bin"
-        - "/home/zerobug/.local/share/mise/installs/node/24.11.1/bin"
-        - "/home/zerobug/.local/share/omarchy/bin/"
+        - "/home/laradev/development/flutter/bin"
+        - "/home/laradev/.config/composer/vendor/bin"
+        - "/home/laradev/.config/composer/vendor/bin"
+        - "/home/laradev/.config/composer/vendor/bin"
+        - "/home/laradev/.config/composer/vendor/bin"
+        - "/home/laradev/.local/share/mise/installs/dotnet/10.0.100/"
+        - "/home/laradev/.local/share/mise/installs/dotnet/10.0.100/shared"
+        - "/home/laradev/.local/share/mise/installs/java/25.0.1/bin"
+        - "/home/laradev/.local/share/mise/installs/node/24.11.1/bin"
+        - "/home/laradev/.local/share/omarchy/bin"
         - "/usr/local/sbin"
         - "/usr/local/bin"
         - "/usr/bin"
-        - "/opt/android-sdk/cmdline-tools/latest/bin"
-        - "/opt/android-sdk/platform-tools"
-        - "/opt/android-sdk/tools"
-        - "/opt/android-sdk/tools/bin"
         - "/usr/lib/jvm/default/bin"
         - "/usr/bin/site_perl"
         - "/usr/bin/vendor_perl"
@@ -716,18 +686,15 @@ events:
       - "readelf"
     candidate_directories:
       - "/usr/bin/"
-      - "/home/zerobug/.local/bin/"
-      - "/home/zerobug/.config/composer/vendor/bin/"
-      - "/home/zerobug/.flutter/bin/"
-      - "/home/zerobug/.local/share/mise/installs/java/25.0.1/bin/"
-      - "/home/zerobug/.local/share/mise/installs/node/24.11.1/bin/"
-      - "/home/zerobug/.local/share/omarchy/bin/"
+      - "/home/laradev/development/flutter/bin/"
+      - "/home/laradev/.config/composer/vendor/bin/"
+      - "/home/laradev/.local/share/mise/installs/dotnet/10.0.100/"
+      - "/home/laradev/.local/share/mise/installs/dotnet/10.0.100/shared/"
+      - "/home/laradev/.local/share/mise/installs/java/25.0.1/bin/"
+      - "/home/laradev/.local/share/mise/installs/node/24.11.1/bin/"
+      - "/home/laradev/.local/share/omarchy/bin/"
       - "/usr/local/sbin/"
       - "/usr/local/bin/"
-      - "/opt/android-sdk/cmdline-tools/latest/bin/"
-      - "/opt/android-sdk/platform-tools/"
-      - "/opt/android-sdk/tools/"
-      - "/opt/android-sdk/tools/bin/"
       - "/usr/lib/jvm/default/bin/"
       - "/usr/bin/site_perl/"
       - "/usr/bin/vendor_perl/"
@@ -735,19 +702,19 @@ events:
     found: "/usr/bin/readelf"
     search_context:
       ENV{PATH}:
-        - "/home/zerobug/.local/bin"
-        - "/home/zerobug/.config/composer/vendor/bin"
-        - "/home/zerobug/.flutter/bin"
-        - "/home/zerobug/.local/share/mise/installs/java/25.0.1/bin"
-        - "/home/zerobug/.local/share/mise/installs/node/24.11.1/bin"
-        - "/home/zerobug/.local/share/omarchy/bin/"
+        - "/home/laradev/development/flutter/bin"
+        - "/home/laradev/.config/composer/vendor/bin"
+        - "/home/laradev/.config/composer/vendor/bin"
+        - "/home/laradev/.config/composer/vendor/bin"
+        - "/home/laradev/.config/composer/vendor/bin"
+        - "/home/laradev/.local/share/mise/installs/dotnet/10.0.100/"
+        - "/home/laradev/.local/share/mise/installs/dotnet/10.0.100/shared"
+        - "/home/laradev/.local/share/mise/installs/java/25.0.1/bin"
+        - "/home/laradev/.local/share/mise/installs/node/24.11.1/bin"
+        - "/home/laradev/.local/share/omarchy/bin"
         - "/usr/local/sbin"
         - "/usr/local/bin"
         - "/usr/bin"
-        - "/opt/android-sdk/cmdline-tools/latest/bin"
-        - "/opt/android-sdk/platform-tools"
-        - "/opt/android-sdk/tools"
-        - "/opt/android-sdk/tools/bin"
         - "/usr/lib/jvm/default/bin"
         - "/usr/bin/site_perl"
         - "/usr/bin/vendor_perl"
@@ -773,36 +740,30 @@ events:
       - "dlltool"
     candidate_directories:
       - "/usr/bin/"
-      - "/home/zerobug/.local/bin/"
-      - "/home/zerobug/.config/composer/vendor/bin/"
-      - "/home/zerobug/.flutter/bin/"
-      - "/home/zerobug/.local/share/mise/installs/java/25.0.1/bin/"
-      - "/home/zerobug/.local/share/mise/installs/node/24.11.1/bin/"
-      - "/home/zerobug/.local/share/omarchy/bin/"
+      - "/home/laradev/development/flutter/bin/"
+      - "/home/laradev/.config/composer/vendor/bin/"
+      - "/home/laradev/.local/share/mise/installs/dotnet/10.0.100/"
+      - "/home/laradev/.local/share/mise/installs/dotnet/10.0.100/shared/"
+      - "/home/laradev/.local/share/mise/installs/java/25.0.1/bin/"
+      - "/home/laradev/.local/share/mise/installs/node/24.11.1/bin/"
+      - "/home/laradev/.local/share/omarchy/bin/"
       - "/usr/local/sbin/"
       - "/usr/local/bin/"
-      - "/opt/android-sdk/cmdline-tools/latest/bin/"
-      - "/opt/android-sdk/platform-tools/"
-      - "/opt/android-sdk/tools/"
-      - "/opt/android-sdk/tools/bin/"
       - "/usr/lib/jvm/default/bin/"
       - "/usr/bin/site_perl/"
       - "/usr/bin/vendor_perl/"
       - "/usr/bin/core_perl/"
     searched_directories:
       - "/usr/bin/dlltool"
-      - "/home/zerobug/.local/bin/dlltool"
-      - "/home/zerobug/.config/composer/vendor/bin/dlltool"
-      - "/home/zerobug/.flutter/bin/dlltool"
-      - "/home/zerobug/.local/share/mise/installs/java/25.0.1/bin/dlltool"
-      - "/home/zerobug/.local/share/mise/installs/node/24.11.1/bin/dlltool"
-      - "/home/zerobug/.local/share/omarchy/bin/dlltool"
+      - "/home/laradev/development/flutter/bin/dlltool"
+      - "/home/laradev/.config/composer/vendor/bin/dlltool"
+      - "/home/laradev/.local/share/mise/installs/dotnet/10.0.100/dlltool"
+      - "/home/laradev/.local/share/mise/installs/dotnet/10.0.100/shared/dlltool"
+      - "/home/laradev/.local/share/mise/installs/java/25.0.1/bin/dlltool"
+      - "/home/laradev/.local/share/mise/installs/node/24.11.1/bin/dlltool"
+      - "/home/laradev/.local/share/omarchy/bin/dlltool"
       - "/usr/local/sbin/dlltool"
       - "/usr/local/bin/dlltool"
-      - "/opt/android-sdk/cmdline-tools/latest/bin/dlltool"
-      - "/opt/android-sdk/platform-tools/dlltool"
-      - "/opt/android-sdk/tools/dlltool"
-      - "/opt/android-sdk/tools/bin/dlltool"
       - "/usr/lib/jvm/default/bin/dlltool"
       - "/usr/bin/site_perl/dlltool"
       - "/usr/bin/vendor_perl/dlltool"
@@ -810,19 +771,19 @@ events:
     found: false
     search_context:
       ENV{PATH}:
-        - "/home/zerobug/.local/bin"
-        - "/home/zerobug/.config/composer/vendor/bin"
-        - "/home/zerobug/.flutter/bin"
-        - "/home/zerobug/.local/share/mise/installs/java/25.0.1/bin"
-        - "/home/zerobug/.local/share/mise/installs/node/24.11.1/bin"
-        - "/home/zerobug/.local/share/omarchy/bin/"
+        - "/home/laradev/development/flutter/bin"
+        - "/home/laradev/.config/composer/vendor/bin"
+        - "/home/laradev/.config/composer/vendor/bin"
+        - "/home/laradev/.config/composer/vendor/bin"
+        - "/home/laradev/.config/composer/vendor/bin"
+        - "/home/laradev/.local/share/mise/installs/dotnet/10.0.100/"
+        - "/home/laradev/.local/share/mise/installs/dotnet/10.0.100/shared"
+        - "/home/laradev/.local/share/mise/installs/java/25.0.1/bin"
+        - "/home/laradev/.local/share/mise/installs/node/24.11.1/bin"
+        - "/home/laradev/.local/share/omarchy/bin"
         - "/usr/local/sbin"
         - "/usr/local/bin"
         - "/usr/bin"
-        - "/opt/android-sdk/cmdline-tools/latest/bin"
-        - "/opt/android-sdk/platform-tools"
-        - "/opt/android-sdk/tools"
-        - "/opt/android-sdk/tools/bin"
         - "/usr/lib/jvm/default/bin"
         - "/usr/bin/site_perl"
         - "/usr/bin/vendor_perl"
@@ -848,18 +809,15 @@ events:
       - "addr2line"
     candidate_directories:
       - "/usr/bin/"
-      - "/home/zerobug/.local/bin/"
-      - "/home/zerobug/.config/composer/vendor/bin/"
-      - "/home/zerobug/.flutter/bin/"
-      - "/home/zerobug/.local/share/mise/installs/java/25.0.1/bin/"
-      - "/home/zerobug/.local/share/mise/installs/node/24.11.1/bin/"
-      - "/home/zerobug/.local/share/omarchy/bin/"
+      - "/home/laradev/development/flutter/bin/"
+      - "/home/laradev/.config/composer/vendor/bin/"
+      - "/home/laradev/.local/share/mise/installs/dotnet/10.0.100/"
+      - "/home/laradev/.local/share/mise/installs/dotnet/10.0.100/shared/"
+      - "/home/laradev/.local/share/mise/installs/java/25.0.1/bin/"
+      - "/home/laradev/.local/share/mise/installs/node/24.11.1/bin/"
+      - "/home/laradev/.local/share/omarchy/bin/"
       - "/usr/local/sbin/"
       - "/usr/local/bin/"
-      - "/opt/android-sdk/cmdline-tools/latest/bin/"
-      - "/opt/android-sdk/platform-tools/"
-      - "/opt/android-sdk/tools/"
-      - "/opt/android-sdk/tools/bin/"
       - "/usr/lib/jvm/default/bin/"
       - "/usr/bin/site_perl/"
       - "/usr/bin/vendor_perl/"
@@ -867,19 +825,19 @@ events:
     found: "/usr/bin/addr2line"
     search_context:
       ENV{PATH}:
-        - "/home/zerobug/.local/bin"
-        - "/home/zerobug/.config/composer/vendor/bin"
-        - "/home/zerobug/.flutter/bin"
-        - "/home/zerobug/.local/share/mise/installs/java/25.0.1/bin"
-        - "/home/zerobug/.local/share/mise/installs/node/24.11.1/bin"
-        - "/home/zerobug/.local/share/omarchy/bin/"
+        - "/home/laradev/development/flutter/bin"
+        - "/home/laradev/.config/composer/vendor/bin"
+        - "/home/laradev/.config/composer/vendor/bin"
+        - "/home/laradev/.config/composer/vendor/bin"
+        - "/home/laradev/.config/composer/vendor/bin"
+        - "/home/laradev/.local/share/mise/installs/dotnet/10.0.100/"
+        - "/home/laradev/.local/share/mise/installs/dotnet/10.0.100/shared"
+        - "/home/laradev/.local/share/mise/installs/java/25.0.1/bin"
+        - "/home/laradev/.local/share/mise/installs/node/24.11.1/bin"
+        - "/home/laradev/.local/share/omarchy/bin"
         - "/usr/local/sbin"
         - "/usr/local/bin"
         - "/usr/bin"
-        - "/opt/android-sdk/cmdline-tools/latest/bin"
-        - "/opt/android-sdk/platform-tools"
-        - "/opt/android-sdk/tools"
-        - "/opt/android-sdk/tools/bin"
         - "/usr/lib/jvm/default/bin"
         - "/usr/bin/site_perl"
         - "/usr/bin/vendor_perl"
@@ -905,36 +863,30 @@ events:
       - "tapi"
     candidate_directories:
       - "/usr/bin/"
-      - "/home/zerobug/.local/bin/"
-      - "/home/zerobug/.config/composer/vendor/bin/"
-      - "/home/zerobug/.flutter/bin/"
-      - "/home/zerobug/.local/share/mise/installs/java/25.0.1/bin/"
-      - "/home/zerobug/.local/share/mise/installs/node/24.11.1/bin/"
-      - "/home/zerobug/.local/share/omarchy/bin/"
+      - "/home/laradev/development/flutter/bin/"
+      - "/home/laradev/.config/composer/vendor/bin/"
+      - "/home/laradev/.local/share/mise/installs/dotnet/10.0.100/"
+      - "/home/laradev/.local/share/mise/installs/dotnet/10.0.100/shared/"
+      - "/home/laradev/.local/share/mise/installs/java/25.0.1/bin/"
+      - "/home/laradev/.local/share/mise/installs/node/24.11.1/bin/"
+      - "/home/laradev/.local/share/omarchy/bin/"
       - "/usr/local/sbin/"
       - "/usr/local/bin/"
-      - "/opt/android-sdk/cmdline-tools/latest/bin/"
-      - "/opt/android-sdk/platform-tools/"
-      - "/opt/android-sdk/tools/"
-      - "/opt/android-sdk/tools/bin/"
       - "/usr/lib/jvm/default/bin/"
       - "/usr/bin/site_perl/"
       - "/usr/bin/vendor_perl/"
       - "/usr/bin/core_perl/"
     searched_directories:
       - "/usr/bin/tapi"
-      - "/home/zerobug/.local/bin/tapi"
-      - "/home/zerobug/.config/composer/vendor/bin/tapi"
-      - "/home/zerobug/.flutter/bin/tapi"
-      - "/home/zerobug/.local/share/mise/installs/java/25.0.1/bin/tapi"
-      - "/home/zerobug/.local/share/mise/installs/node/24.11.1/bin/tapi"
-      - "/home/zerobug/.local/share/omarchy/bin/tapi"
+      - "/home/laradev/development/flutter/bin/tapi"
+      - "/home/laradev/.config/composer/vendor/bin/tapi"
+      - "/home/laradev/.local/share/mise/installs/dotnet/10.0.100/tapi"
+      - "/home/laradev/.local/share/mise/installs/dotnet/10.0.100/shared/tapi"
+      - "/home/laradev/.local/share/mise/installs/java/25.0.1/bin/tapi"
+      - "/home/laradev/.local/share/mise/installs/node/24.11.1/bin/tapi"
+      - "/home/laradev/.local/share/omarchy/bin/tapi"
       - "/usr/local/sbin/tapi"
       - "/usr/local/bin/tapi"
-      - "/opt/android-sdk/cmdline-tools/latest/bin/tapi"
-      - "/opt/android-sdk/platform-tools/tapi"
-      - "/opt/android-sdk/tools/tapi"
-      - "/opt/android-sdk/tools/bin/tapi"
       - "/usr/lib/jvm/default/bin/tapi"
       - "/usr/bin/site_perl/tapi"
       - "/usr/bin/vendor_perl/tapi"
@@ -942,19 +894,19 @@ events:
     found: false
     search_context:
       ENV{PATH}:
-        - "/home/zerobug/.local/bin"
-        - "/home/zerobug/.config/composer/vendor/bin"
-        - "/home/zerobug/.flutter/bin"
-        - "/home/zerobug/.local/share/mise/installs/java/25.0.1/bin"
-        - "/home/zerobug/.local/share/mise/installs/node/24.11.1/bin"
-        - "/home/zerobug/.local/share/omarchy/bin/"
+        - "/home/laradev/development/flutter/bin"
+        - "/home/laradev/.config/composer/vendor/bin"
+        - "/home/laradev/.config/composer/vendor/bin"
+        - "/home/laradev/.config/composer/vendor/bin"
+        - "/home/laradev/.config/composer/vendor/bin"
+        - "/home/laradev/.local/share/mise/installs/dotnet/10.0.100/"
+        - "/home/laradev/.local/share/mise/installs/dotnet/10.0.100/shared"
+        - "/home/laradev/.local/share/mise/installs/java/25.0.1/bin"
+        - "/home/laradev/.local/share/mise/installs/node/24.11.1/bin"
+        - "/home/laradev/.local/share/omarchy/bin"
         - "/usr/local/sbin"
         - "/usr/local/bin"
         - "/usr/bin"
-        - "/opt/android-sdk/cmdline-tools/latest/bin"
-        - "/opt/android-sdk/platform-tools"
-        - "/opt/android-sdk/tools"
-        - "/opt/android-sdk/tools/bin"
         - "/usr/lib/jvm/default/bin"
         - "/usr/bin/site_perl"
         - "/usr/bin/vendor_perl"
@@ -983,70 +935,58 @@ events:
       - "gcc-ar"
     candidate_directories:
       - "/usr/bin/"
-      - "/home/zerobug/.local/bin/"
-      - "/home/zerobug/.config/composer/vendor/bin/"
-      - "/home/zerobug/.flutter/bin/"
-      - "/home/zerobug/.local/share/mise/installs/java/25.0.1/bin/"
-      - "/home/zerobug/.local/share/mise/installs/node/24.11.1/bin/"
-      - "/home/zerobug/.local/share/omarchy/bin/"
+      - "/home/laradev/development/flutter/bin/"
+      - "/home/laradev/.config/composer/vendor/bin/"
+      - "/home/laradev/.local/share/mise/installs/dotnet/10.0.100/"
+      - "/home/laradev/.local/share/mise/installs/dotnet/10.0.100/shared/"
+      - "/home/laradev/.local/share/mise/installs/java/25.0.1/bin/"
+      - "/home/laradev/.local/share/mise/installs/node/24.11.1/bin/"
+      - "/home/laradev/.local/share/omarchy/bin/"
       - "/usr/local/sbin/"
       - "/usr/local/bin/"
-      - "/opt/android-sdk/cmdline-tools/latest/bin/"
-      - "/opt/android-sdk/platform-tools/"
-      - "/opt/android-sdk/tools/"
-      - "/opt/android-sdk/tools/bin/"
       - "/usr/lib/jvm/default/bin/"
       - "/usr/bin/site_perl/"
       - "/usr/bin/vendor_perl/"
       - "/usr/bin/core_perl/"
     searched_directories:
       - "/usr/bin/gcc-ar-15.2"
-      - "/home/zerobug/.local/bin/gcc-ar-15.2"
-      - "/home/zerobug/.config/composer/vendor/bin/gcc-ar-15.2"
-      - "/home/zerobug/.flutter/bin/gcc-ar-15.2"
-      - "/home/zerobug/.local/share/mise/installs/java/25.0.1/bin/gcc-ar-15.2"
-      - "/home/zerobug/.local/share/mise/installs/node/24.11.1/bin/gcc-ar-15.2"
-      - "/home/zerobug/.local/share/omarchy/bin/gcc-ar-15.2"
+      - "/home/laradev/development/flutter/bin/gcc-ar-15.2"
+      - "/home/laradev/.config/composer/vendor/bin/gcc-ar-15.2"
+      - "/home/laradev/.local/share/mise/installs/dotnet/10.0.100/gcc-ar-15.2"
+      - "/home/laradev/.local/share/mise/installs/dotnet/10.0.100/shared/gcc-ar-15.2"
+      - "/home/laradev/.local/share/mise/installs/java/25.0.1/bin/gcc-ar-15.2"
+      - "/home/laradev/.local/share/mise/installs/node/24.11.1/bin/gcc-ar-15.2"
+      - "/home/laradev/.local/share/omarchy/bin/gcc-ar-15.2"
       - "/usr/local/sbin/gcc-ar-15.2"
       - "/usr/local/bin/gcc-ar-15.2"
-      - "/opt/android-sdk/cmdline-tools/latest/bin/gcc-ar-15.2"
-      - "/opt/android-sdk/platform-tools/gcc-ar-15.2"
-      - "/opt/android-sdk/tools/gcc-ar-15.2"
-      - "/opt/android-sdk/tools/bin/gcc-ar-15.2"
       - "/usr/lib/jvm/default/bin/gcc-ar-15.2"
       - "/usr/bin/site_perl/gcc-ar-15.2"
       - "/usr/bin/vendor_perl/gcc-ar-15.2"
       - "/usr/bin/core_perl/gcc-ar-15.2"
       - "/usr/bin/gcc-ar-15"
-      - "/home/zerobug/.local/bin/gcc-ar-15"
-      - "/home/zerobug/.config/composer/vendor/bin/gcc-ar-15"
-      - "/home/zerobug/.flutter/bin/gcc-ar-15"
-      - "/home/zerobug/.local/share/mise/installs/java/25.0.1/bin/gcc-ar-15"
-      - "/home/zerobug/.local/share/mise/installs/node/24.11.1/bin/gcc-ar-15"
-      - "/home/zerobug/.local/share/omarchy/bin/gcc-ar-15"
+      - "/home/laradev/development/flutter/bin/gcc-ar-15"
+      - "/home/laradev/.config/composer/vendor/bin/gcc-ar-15"
+      - "/home/laradev/.local/share/mise/installs/dotnet/10.0.100/gcc-ar-15"
+      - "/home/laradev/.local/share/mise/installs/dotnet/10.0.100/shared/gcc-ar-15"
+      - "/home/laradev/.local/share/mise/installs/java/25.0.1/bin/gcc-ar-15"
+      - "/home/laradev/.local/share/mise/installs/node/24.11.1/bin/gcc-ar-15"
+      - "/home/laradev/.local/share/omarchy/bin/gcc-ar-15"
       - "/usr/local/sbin/gcc-ar-15"
       - "/usr/local/bin/gcc-ar-15"
-      - "/opt/android-sdk/cmdline-tools/latest/bin/gcc-ar-15"
-      - "/opt/android-sdk/platform-tools/gcc-ar-15"
-      - "/opt/android-sdk/tools/gcc-ar-15"
-      - "/opt/android-sdk/tools/bin/gcc-ar-15"
       - "/usr/lib/jvm/default/bin/gcc-ar-15"
       - "/usr/bin/site_perl/gcc-ar-15"
       - "/usr/bin/vendor_perl/gcc-ar-15"
       - "/usr/bin/core_perl/gcc-ar-15"
       - "/usr/bin/gcc-ar15"
-      - "/home/zerobug/.local/bin/gcc-ar15"
-      - "/home/zerobug/.config/composer/vendor/bin/gcc-ar15"
-      - "/home/zerobug/.flutter/bin/gcc-ar15"
-      - "/home/zerobug/.local/share/mise/installs/java/25.0.1/bin/gcc-ar15"
-      - "/home/zerobug/.local/share/mise/installs/node/24.11.1/bin/gcc-ar15"
-      - "/home/zerobug/.local/share/omarchy/bin/gcc-ar15"
+      - "/home/laradev/development/flutter/bin/gcc-ar15"
+      - "/home/laradev/.config/composer/vendor/bin/gcc-ar15"
+      - "/home/laradev/.local/share/mise/installs/dotnet/10.0.100/gcc-ar15"
+      - "/home/laradev/.local/share/mise/installs/dotnet/10.0.100/shared/gcc-ar15"
+      - "/home/laradev/.local/share/mise/installs/java/25.0.1/bin/gcc-ar15"
+      - "/home/laradev/.local/share/mise/installs/node/24.11.1/bin/gcc-ar15"
+      - "/home/laradev/.local/share/omarchy/bin/gcc-ar15"
       - "/usr/local/sbin/gcc-ar15"
       - "/usr/local/bin/gcc-ar15"
-      - "/opt/android-sdk/cmdline-tools/latest/bin/gcc-ar15"
-      - "/opt/android-sdk/platform-tools/gcc-ar15"
-      - "/opt/android-sdk/tools/gcc-ar15"
-      - "/opt/android-sdk/tools/bin/gcc-ar15"
       - "/usr/lib/jvm/default/bin/gcc-ar15"
       - "/usr/bin/site_perl/gcc-ar15"
       - "/usr/bin/vendor_perl/gcc-ar15"
@@ -1054,19 +994,19 @@ events:
     found: "/usr/bin/gcc-ar"
     search_context:
       ENV{PATH}:
-        - "/home/zerobug/.local/bin"
-        - "/home/zerobug/.config/composer/vendor/bin"
-        - "/home/zerobug/.flutter/bin"
-        - "/home/zerobug/.local/share/mise/installs/java/25.0.1/bin"
-        - "/home/zerobug/.local/share/mise/installs/node/24.11.1/bin"
-        - "/home/zerobug/.local/share/omarchy/bin/"
+        - "/home/laradev/development/flutter/bin"
+        - "/home/laradev/.config/composer/vendor/bin"
+        - "/home/laradev/.config/composer/vendor/bin"
+        - "/home/laradev/.config/composer/vendor/bin"
+        - "/home/laradev/.config/composer/vendor/bin"
+        - "/home/laradev/.local/share/mise/installs/dotnet/10.0.100/"
+        - "/home/laradev/.local/share/mise/installs/dotnet/10.0.100/shared"
+        - "/home/laradev/.local/share/mise/installs/java/25.0.1/bin"
+        - "/home/laradev/.local/share/mise/installs/node/24.11.1/bin"
+        - "/home/laradev/.local/share/omarchy/bin"
         - "/usr/local/sbin"
         - "/usr/local/bin"
         - "/usr/bin"
-        - "/opt/android-sdk/cmdline-tools/latest/bin"
-        - "/opt/android-sdk/platform-tools"
-        - "/opt/android-sdk/tools"
-        - "/opt/android-sdk/tools/bin"
         - "/usr/lib/jvm/default/bin"
         - "/usr/bin/site_perl"
         - "/usr/bin/vendor_perl"
@@ -1095,70 +1035,58 @@ events:
       - "gcc-ranlib"
     candidate_directories:
       - "/usr/bin/"
-      - "/home/zerobug/.local/bin/"
-      - "/home/zerobug/.config/composer/vendor/bin/"
-      - "/home/zerobug/.flutter/bin/"
-      - "/home/zerobug/.local/share/mise/installs/java/25.0.1/bin/"
-      - "/home/zerobug/.local/share/mise/installs/node/24.11.1/bin/"
-      - "/home/zerobug/.local/share/omarchy/bin/"
+      - "/home/laradev/development/flutter/bin/"
+      - "/home/laradev/.config/composer/vendor/bin/"
+      - "/home/laradev/.local/share/mise/installs/dotnet/10.0.100/"
+      - "/home/laradev/.local/share/mise/installs/dotnet/10.0.100/shared/"
+      - "/home/laradev/.local/share/mise/installs/java/25.0.1/bin/"
+      - "/home/laradev/.local/share/mise/installs/node/24.11.1/bin/"
+      - "/home/laradev/.local/share/omarchy/bin/"
       - "/usr/local/sbin/"
       - "/usr/local/bin/"
-      - "/opt/android-sdk/cmdline-tools/latest/bin/"
-      - "/opt/android-sdk/platform-tools/"
-      - "/opt/android-sdk/tools/"
-      - "/opt/android-sdk/tools/bin/"
       - "/usr/lib/jvm/default/bin/"
       - "/usr/bin/site_perl/"
       - "/usr/bin/vendor_perl/"
       - "/usr/bin/core_perl/"
     searched_directories:
       - "/usr/bin/gcc-ranlib-15.2"
-      - "/home/zerobug/.local/bin/gcc-ranlib-15.2"
-      - "/home/zerobug/.config/composer/vendor/bin/gcc-ranlib-15.2"
-      - "/home/zerobug/.flutter/bin/gcc-ranlib-15.2"
-      - "/home/zerobug/.local/share/mise/installs/java/25.0.1/bin/gcc-ranlib-15.2"
-      - "/home/zerobug/.local/share/mise/installs/node/24.11.1/bin/gcc-ranlib-15.2"
-      - "/home/zerobug/.local/share/omarchy/bin/gcc-ranlib-15.2"
+      - "/home/laradev/development/flutter/bin/gcc-ranlib-15.2"
+      - "/home/laradev/.config/composer/vendor/bin/gcc-ranlib-15.2"
+      - "/home/laradev/.local/share/mise/installs/dotnet/10.0.100/gcc-ranlib-15.2"
+      - "/home/laradev/.local/share/mise/installs/dotnet/10.0.100/shared/gcc-ranlib-15.2"
+      - "/home/laradev/.local/share/mise/installs/java/25.0.1/bin/gcc-ranlib-15.2"
+      - "/home/laradev/.local/share/mise/installs/node/24.11.1/bin/gcc-ranlib-15.2"
+      - "/home/laradev/.local/share/omarchy/bin/gcc-ranlib-15.2"
       - "/usr/local/sbin/gcc-ranlib-15.2"
       - "/usr/local/bin/gcc-ranlib-15.2"
-      - "/opt/android-sdk/cmdline-tools/latest/bin/gcc-ranlib-15.2"
-      - "/opt/android-sdk/platform-tools/gcc-ranlib-15.2"
-      - "/opt/android-sdk/tools/gcc-ranlib-15.2"
-      - "/opt/android-sdk/tools/bin/gcc-ranlib-15.2"
       - "/usr/lib/jvm/default/bin/gcc-ranlib-15.2"
       - "/usr/bin/site_perl/gcc-ranlib-15.2"
       - "/usr/bin/vendor_perl/gcc-ranlib-15.2"
       - "/usr/bin/core_perl/gcc-ranlib-15.2"
       - "/usr/bin/gcc-ranlib-15"
-      - "/home/zerobug/.local/bin/gcc-ranlib-15"
-      - "/home/zerobug/.config/composer/vendor/bin/gcc-ranlib-15"
-      - "/home/zerobug/.flutter/bin/gcc-ranlib-15"
-      - "/home/zerobug/.local/share/mise/installs/java/25.0.1/bin/gcc-ranlib-15"
-      - "/home/zerobug/.local/share/mise/installs/node/24.11.1/bin/gcc-ranlib-15"
-      - "/home/zerobug/.local/share/omarchy/bin/gcc-ranlib-15"
+      - "/home/laradev/development/flutter/bin/gcc-ranlib-15"
+      - "/home/laradev/.config/composer/vendor/bin/gcc-ranlib-15"
+      - "/home/laradev/.local/share/mise/installs/dotnet/10.0.100/gcc-ranlib-15"
+      - "/home/laradev/.local/share/mise/installs/dotnet/10.0.100/shared/gcc-ranlib-15"
+      - "/home/laradev/.local/share/mise/installs/java/25.0.1/bin/gcc-ranlib-15"
+      - "/home/laradev/.local/share/mise/installs/node/24.11.1/bin/gcc-ranlib-15"
+      - "/home/laradev/.local/share/omarchy/bin/gcc-ranlib-15"
       - "/usr/local/sbin/gcc-ranlib-15"
       - "/usr/local/bin/gcc-ranlib-15"
-      - "/opt/android-sdk/cmdline-tools/latest/bin/gcc-ranlib-15"
-      - "/opt/android-sdk/platform-tools/gcc-ranlib-15"
-      - "/opt/android-sdk/tools/gcc-ranlib-15"
-      - "/opt/android-sdk/tools/bin/gcc-ranlib-15"
       - "/usr/lib/jvm/default/bin/gcc-ranlib-15"
       - "/usr/bin/site_perl/gcc-ranlib-15"
       - "/usr/bin/vendor_perl/gcc-ranlib-15"
       - "/usr/bin/core_perl/gcc-ranlib-15"
       - "/usr/bin/gcc-ranlib15"
-      - "/home/zerobug/.local/bin/gcc-ranlib15"
-      - "/home/zerobug/.config/composer/vendor/bin/gcc-ranlib15"
-      - "/home/zerobug/.flutter/bin/gcc-ranlib15"
-      - "/home/zerobug/.local/share/mise/installs/java/25.0.1/bin/gcc-ranlib15"
-      - "/home/zerobug/.local/share/mise/installs/node/24.11.1/bin/gcc-ranlib15"
-      - "/home/zerobug/.local/share/omarchy/bin/gcc-ranlib15"
+      - "/home/laradev/development/flutter/bin/gcc-ranlib15"
+      - "/home/laradev/.config/composer/vendor/bin/gcc-ranlib15"
+      - "/home/laradev/.local/share/mise/installs/dotnet/10.0.100/gcc-ranlib15"
+      - "/home/laradev/.local/share/mise/installs/dotnet/10.0.100/shared/gcc-ranlib15"
+      - "/home/laradev/.local/share/mise/installs/java/25.0.1/bin/gcc-ranlib15"
+      - "/home/laradev/.local/share/mise/installs/node/24.11.1/bin/gcc-ranlib15"
+      - "/home/laradev/.local/share/omarchy/bin/gcc-ranlib15"
       - "/usr/local/sbin/gcc-ranlib15"
       - "/usr/local/bin/gcc-ranlib15"
-      - "/opt/android-sdk/cmdline-tools/latest/bin/gcc-ranlib15"
-      - "/opt/android-sdk/platform-tools/gcc-ranlib15"
-      - "/opt/android-sdk/tools/gcc-ranlib15"
-      - "/opt/android-sdk/tools/bin/gcc-ranlib15"
       - "/usr/lib/jvm/default/bin/gcc-ranlib15"
       - "/usr/bin/site_perl/gcc-ranlib15"
       - "/usr/bin/vendor_perl/gcc-ranlib15"
@@ -1166,19 +1094,19 @@ events:
     found: "/usr/bin/gcc-ranlib"
     search_context:
       ENV{PATH}:
-        - "/home/zerobug/.local/bin"
-        - "/home/zerobug/.config/composer/vendor/bin"
-        - "/home/zerobug/.flutter/bin"
-        - "/home/zerobug/.local/share/mise/installs/java/25.0.1/bin"
-        - "/home/zerobug/.local/share/mise/installs/node/24.11.1/bin"
-        - "/home/zerobug/.local/share/omarchy/bin/"
+        - "/home/laradev/development/flutter/bin"
+        - "/home/laradev/.config/composer/vendor/bin"
+        - "/home/laradev/.config/composer/vendor/bin"
+        - "/home/laradev/.config/composer/vendor/bin"
+        - "/home/laradev/.config/composer/vendor/bin"
+        - "/home/laradev/.local/share/mise/installs/dotnet/10.0.100/"
+        - "/home/laradev/.local/share/mise/installs/dotnet/10.0.100/shared"
+        - "/home/laradev/.local/share/mise/installs/java/25.0.1/bin"
+        - "/home/laradev/.local/share/mise/installs/node/24.11.1/bin"
+        - "/home/laradev/.local/share/omarchy/bin"
         - "/usr/local/sbin"
         - "/usr/local/bin"
         - "/usr/bin"
-        - "/opt/android-sdk/cmdline-tools/latest/bin"
-        - "/opt/android-sdk/platform-tools"
-        - "/opt/android-sdk/tools"
-        - "/opt/android-sdk/tools/bin"
         - "/usr/lib/jvm/default/bin"
         - "/usr/bin/site_perl"
         - "/usr/bin/vendor_perl"
@@ -1216,19 +1144,19 @@ events:
     found: "/usr/bin/c++"
     search_context:
       ENV{PATH}:
-        - "/home/zerobug/.local/bin"
-        - "/home/zerobug/.config/composer/vendor/bin"
-        - "/home/zerobug/.flutter/bin"
-        - "/home/zerobug/.local/share/mise/installs/java/25.0.1/bin"
-        - "/home/zerobug/.local/share/mise/installs/node/24.11.1/bin"
-        - "/home/zerobug/.local/share/omarchy/bin/"
+        - "/home/laradev/development/flutter/bin"
+        - "/home/laradev/.config/composer/vendor/bin"
+        - "/home/laradev/.config/composer/vendor/bin"
+        - "/home/laradev/.config/composer/vendor/bin"
+        - "/home/laradev/.config/composer/vendor/bin"
+        - "/home/laradev/.local/share/mise/installs/dotnet/10.0.100/"
+        - "/home/laradev/.local/share/mise/installs/dotnet/10.0.100/shared"
+        - "/home/laradev/.local/share/mise/installs/java/25.0.1/bin"
+        - "/home/laradev/.local/share/mise/installs/node/24.11.1/bin"
+        - "/home/laradev/.local/share/omarchy/bin"
         - "/usr/local/sbin"
         - "/usr/local/bin"
         - "/usr/bin"
-        - "/opt/android-sdk/cmdline-tools/latest/bin"
-        - "/opt/android-sdk/platform-tools"
-        - "/opt/android-sdk/tools"
-        - "/opt/android-sdk/tools/bin"
         - "/usr/lib/jvm/default/bin"
         - "/usr/bin/site_perl"
         - "/usr/bin/vendor_perl"
@@ -1260,19 +1188,19 @@ events:
     found: "/usr/share/cmake/Modules/CMakeCXXCompilerId.cpp.in"
     search_context:
       ENV{PATH}:
-        - "/home/zerobug/.local/bin"
-        - "/home/zerobug/.config/composer/vendor/bin"
-        - "/home/zerobug/.flutter/bin"
-        - "/home/zerobug/.local/share/mise/installs/java/25.0.1/bin"
-        - "/home/zerobug/.local/share/mise/installs/node/24.11.1/bin"
-        - "/home/zerobug/.local/share/omarchy/bin/"
+        - "/home/laradev/development/flutter/bin"
+        - "/home/laradev/.config/composer/vendor/bin"
+        - "/home/laradev/.config/composer/vendor/bin"
+        - "/home/laradev/.config/composer/vendor/bin"
+        - "/home/laradev/.config/composer/vendor/bin"
+        - "/home/laradev/.local/share/mise/installs/dotnet/10.0.100/"
+        - "/home/laradev/.local/share/mise/installs/dotnet/10.0.100/shared"
+        - "/home/laradev/.local/share/mise/installs/java/25.0.1/bin"
+        - "/home/laradev/.local/share/mise/installs/node/24.11.1/bin"
+        - "/home/laradev/.local/share/omarchy/bin"
         - "/usr/local/sbin"
         - "/usr/local/bin"
         - "/usr/bin"
-        - "/opt/android-sdk/cmdline-tools/latest/bin"
-        - "/opt/android-sdk/platform-tools"
-        - "/opt/android-sdk/tools"
-        - "/opt/android-sdk/tools/bin"
         - "/usr/lib/jvm/default/bin"
         - "/usr/bin/site_perl"
         - "/usr/bin/vendor_perl"
@@ -1297,7 +1225,7 @@ events:
       Compilation of the CXX compiler identification source "CMakeCXXCompilerId.cpp" produced "a.out"
       
       The CXX compiler identification is GNU, found in:
-        /home/zerobug/dev/iptv_smarters_pro/netiptv/build/linux/x64/debug/mimalloc/out/release/CMakeFiles/4.2.0/CompilerIdCXX/a.out
+        /home/laradev/backup/netiptv/build/linux/x64/debug/mimalloc/out/release/CMakeFiles/4.2.0/CompilerIdCXX/a.out
       
   -
     kind: "find-v1"
@@ -1323,70 +1251,58 @@ events:
       - "gcc-ar"
     candidate_directories:
       - "/usr/bin/"
-      - "/home/zerobug/.local/bin/"
-      - "/home/zerobug/.config/composer/vendor/bin/"
-      - "/home/zerobug/.flutter/bin/"
-      - "/home/zerobug/.local/share/mise/installs/java/25.0.1/bin/"
-      - "/home/zerobug/.local/share/mise/installs/node/24.11.1/bin/"
-      - "/home/zerobug/.local/share/omarchy/bin/"
+      - "/home/laradev/development/flutter/bin/"
+      - "/home/laradev/.config/composer/vendor/bin/"
+      - "/home/laradev/.local/share/mise/installs/dotnet/10.0.100/"
+      - "/home/laradev/.local/share/mise/installs/dotnet/10.0.100/shared/"
+      - "/home/laradev/.local/share/mise/installs/java/25.0.1/bin/"
+      - "/home/laradev/.local/share/mise/installs/node/24.11.1/bin/"
+      - "/home/laradev/.local/share/omarchy/bin/"
       - "/usr/local/sbin/"
       - "/usr/local/bin/"
-      - "/opt/android-sdk/cmdline-tools/latest/bin/"
-      - "/opt/android-sdk/platform-tools/"
-      - "/opt/android-sdk/tools/"
-      - "/opt/android-sdk/tools/bin/"
       - "/usr/lib/jvm/default/bin/"
       - "/usr/bin/site_perl/"
       - "/usr/bin/vendor_perl/"
       - "/usr/bin/core_perl/"
     searched_directories:
       - "/usr/bin/gcc-ar-15.2"
-      - "/home/zerobug/.local/bin/gcc-ar-15.2"
-      - "/home/zerobug/.config/composer/vendor/bin/gcc-ar-15.2"
-      - "/home/zerobug/.flutter/bin/gcc-ar-15.2"
-      - "/home/zerobug/.local/share/mise/installs/java/25.0.1/bin/gcc-ar-15.2"
-      - "/home/zerobug/.local/share/mise/installs/node/24.11.1/bin/gcc-ar-15.2"
-      - "/home/zerobug/.local/share/omarchy/bin/gcc-ar-15.2"
+      - "/home/laradev/development/flutter/bin/gcc-ar-15.2"
+      - "/home/laradev/.config/composer/vendor/bin/gcc-ar-15.2"
+      - "/home/laradev/.local/share/mise/installs/dotnet/10.0.100/gcc-ar-15.2"
+      - "/home/laradev/.local/share/mise/installs/dotnet/10.0.100/shared/gcc-ar-15.2"
+      - "/home/laradev/.local/share/mise/installs/java/25.0.1/bin/gcc-ar-15.2"
+      - "/home/laradev/.local/share/mise/installs/node/24.11.1/bin/gcc-ar-15.2"
+      - "/home/laradev/.local/share/omarchy/bin/gcc-ar-15.2"
       - "/usr/local/sbin/gcc-ar-15.2"
       - "/usr/local/bin/gcc-ar-15.2"
-      - "/opt/android-sdk/cmdline-tools/latest/bin/gcc-ar-15.2"
-      - "/opt/android-sdk/platform-tools/gcc-ar-15.2"
-      - "/opt/android-sdk/tools/gcc-ar-15.2"
-      - "/opt/android-sdk/tools/bin/gcc-ar-15.2"
       - "/usr/lib/jvm/default/bin/gcc-ar-15.2"
       - "/usr/bin/site_perl/gcc-ar-15.2"
       - "/usr/bin/vendor_perl/gcc-ar-15.2"
       - "/usr/bin/core_perl/gcc-ar-15.2"
       - "/usr/bin/gcc-ar-15"
-      - "/home/zerobug/.local/bin/gcc-ar-15"
-      - "/home/zerobug/.config/composer/vendor/bin/gcc-ar-15"
-      - "/home/zerobug/.flutter/bin/gcc-ar-15"
-      - "/home/zerobug/.local/share/mise/installs/java/25.0.1/bin/gcc-ar-15"
-      - "/home/zerobug/.local/share/mise/installs/node/24.11.1/bin/gcc-ar-15"
-      - "/home/zerobug/.local/share/omarchy/bin/gcc-ar-15"
+      - "/home/laradev/development/flutter/bin/gcc-ar-15"
+      - "/home/laradev/.config/composer/vendor/bin/gcc-ar-15"
+      - "/home/laradev/.local/share/mise/installs/dotnet/10.0.100/gcc-ar-15"
+      - "/home/laradev/.local/share/mise/installs/dotnet/10.0.100/shared/gcc-ar-15"
+      - "/home/laradev/.local/share/mise/installs/java/25.0.1/bin/gcc-ar-15"
+      - "/home/laradev/.local/share/mise/installs/node/24.11.1/bin/gcc-ar-15"
+      - "/home/laradev/.local/share/omarchy/bin/gcc-ar-15"
       - "/usr/local/sbin/gcc-ar-15"
       - "/usr/local/bin/gcc-ar-15"
-      - "/opt/android-sdk/cmdline-tools/latest/bin/gcc-ar-15"
-      - "/opt/android-sdk/platform-tools/gcc-ar-15"
-      - "/opt/android-sdk/tools/gcc-ar-15"
-      - "/opt/android-sdk/tools/bin/gcc-ar-15"
       - "/usr/lib/jvm/default/bin/gcc-ar-15"
       - "/usr/bin/site_perl/gcc-ar-15"
       - "/usr/bin/vendor_perl/gcc-ar-15"
       - "/usr/bin/core_perl/gcc-ar-15"
       - "/usr/bin/gcc-ar15"
-      - "/home/zerobug/.local/bin/gcc-ar15"
-      - "/home/zerobug/.config/composer/vendor/bin/gcc-ar15"
-      - "/home/zerobug/.flutter/bin/gcc-ar15"
-      - "/home/zerobug/.local/share/mise/installs/java/25.0.1/bin/gcc-ar15"
-      - "/home/zerobug/.local/share/mise/installs/node/24.11.1/bin/gcc-ar15"
-      - "/home/zerobug/.local/share/omarchy/bin/gcc-ar15"
+      - "/home/laradev/development/flutter/bin/gcc-ar15"
+      - "/home/laradev/.config/composer/vendor/bin/gcc-ar15"
+      - "/home/laradev/.local/share/mise/installs/dotnet/10.0.100/gcc-ar15"
+      - "/home/laradev/.local/share/mise/installs/dotnet/10.0.100/shared/gcc-ar15"
+      - "/home/laradev/.local/share/mise/installs/java/25.0.1/bin/gcc-ar15"
+      - "/home/laradev/.local/share/mise/installs/node/24.11.1/bin/gcc-ar15"
+      - "/home/laradev/.local/share/omarchy/bin/gcc-ar15"
       - "/usr/local/sbin/gcc-ar15"
       - "/usr/local/bin/gcc-ar15"
-      - "/opt/android-sdk/cmdline-tools/latest/bin/gcc-ar15"
-      - "/opt/android-sdk/platform-tools/gcc-ar15"
-      - "/opt/android-sdk/tools/gcc-ar15"
-      - "/opt/android-sdk/tools/bin/gcc-ar15"
       - "/usr/lib/jvm/default/bin/gcc-ar15"
       - "/usr/bin/site_perl/gcc-ar15"
       - "/usr/bin/vendor_perl/gcc-ar15"
@@ -1394,19 +1310,19 @@ events:
     found: "/usr/bin/gcc-ar"
     search_context:
       ENV{PATH}:
-        - "/home/zerobug/.local/bin"
-        - "/home/zerobug/.config/composer/vendor/bin"
-        - "/home/zerobug/.flutter/bin"
-        - "/home/zerobug/.local/share/mise/installs/java/25.0.1/bin"
-        - "/home/zerobug/.local/share/mise/installs/node/24.11.1/bin"
-        - "/home/zerobug/.local/share/omarchy/bin/"
+        - "/home/laradev/development/flutter/bin"
+        - "/home/laradev/.config/composer/vendor/bin"
+        - "/home/laradev/.config/composer/vendor/bin"
+        - "/home/laradev/.config/composer/vendor/bin"
+        - "/home/laradev/.config/composer/vendor/bin"
+        - "/home/laradev/.local/share/mise/installs/dotnet/10.0.100/"
+        - "/home/laradev/.local/share/mise/installs/dotnet/10.0.100/shared"
+        - "/home/laradev/.local/share/mise/installs/java/25.0.1/bin"
+        - "/home/laradev/.local/share/mise/installs/node/24.11.1/bin"
+        - "/home/laradev/.local/share/omarchy/bin"
         - "/usr/local/sbin"
         - "/usr/local/bin"
         - "/usr/bin"
-        - "/opt/android-sdk/cmdline-tools/latest/bin"
-        - "/opt/android-sdk/platform-tools"
-        - "/opt/android-sdk/tools"
-        - "/opt/android-sdk/tools/bin"
         - "/usr/lib/jvm/default/bin"
         - "/usr/bin/site_perl"
         - "/usr/bin/vendor_perl"
@@ -1435,70 +1351,58 @@ events:
       - "gcc-ranlib"
     candidate_directories:
       - "/usr/bin/"
-      - "/home/zerobug/.local/bin/"
-      - "/home/zerobug/.config/composer/vendor/bin/"
-      - "/home/zerobug/.flutter/bin/"
-      - "/home/zerobug/.local/share/mise/installs/java/25.0.1/bin/"
-      - "/home/zerobug/.local/share/mise/installs/node/24.11.1/bin/"
-      - "/home/zerobug/.local/share/omarchy/bin/"
+      - "/home/laradev/development/flutter/bin/"
+      - "/home/laradev/.config/composer/vendor/bin/"
+      - "/home/laradev/.local/share/mise/installs/dotnet/10.0.100/"
+      - "/home/laradev/.local/share/mise/installs/dotnet/10.0.100/shared/"
+      - "/home/laradev/.local/share/mise/installs/java/25.0.1/bin/"
+      - "/home/laradev/.local/share/mise/installs/node/24.11.1/bin/"
+      - "/home/laradev/.local/share/omarchy/bin/"
       - "/usr/local/sbin/"
       - "/usr/local/bin/"
-      - "/opt/android-sdk/cmdline-tools/latest/bin/"
-      - "/opt/android-sdk/platform-tools/"
-      - "/opt/android-sdk/tools/"
-      - "/opt/android-sdk/tools/bin/"
       - "/usr/lib/jvm/default/bin/"
       - "/usr/bin/site_perl/"
       - "/usr/bin/vendor_perl/"
       - "/usr/bin/core_perl/"
     searched_directories:
       - "/usr/bin/gcc-ranlib-15.2"
-      - "/home/zerobug/.local/bin/gcc-ranlib-15.2"
-      - "/home/zerobug/.config/composer/vendor/bin/gcc-ranlib-15.2"
-      - "/home/zerobug/.flutter/bin/gcc-ranlib-15.2"
-      - "/home/zerobug/.local/share/mise/installs/java/25.0.1/bin/gcc-ranlib-15.2"
-      - "/home/zerobug/.local/share/mise/installs/node/24.11.1/bin/gcc-ranlib-15.2"
-      - "/home/zerobug/.local/share/omarchy/bin/gcc-ranlib-15.2"
+      - "/home/laradev/development/flutter/bin/gcc-ranlib-15.2"
+      - "/home/laradev/.config/composer/vendor/bin/gcc-ranlib-15.2"
+      - "/home/laradev/.local/share/mise/installs/dotnet/10.0.100/gcc-ranlib-15.2"
+      - "/home/laradev/.local/share/mise/installs/dotnet/10.0.100/shared/gcc-ranlib-15.2"
+      - "/home/laradev/.local/share/mise/installs/java/25.0.1/bin/gcc-ranlib-15.2"
+      - "/home/laradev/.local/share/mise/installs/node/24.11.1/bin/gcc-ranlib-15.2"
+      - "/home/laradev/.local/share/omarchy/bin/gcc-ranlib-15.2"
       - "/usr/local/sbin/gcc-ranlib-15.2"
       - "/usr/local/bin/gcc-ranlib-15.2"
-      - "/opt/android-sdk/cmdline-tools/latest/bin/gcc-ranlib-15.2"
-      - "/opt/android-sdk/platform-tools/gcc-ranlib-15.2"
-      - "/opt/android-sdk/tools/gcc-ranlib-15.2"
-      - "/opt/android-sdk/tools/bin/gcc-ranlib-15.2"
       - "/usr/lib/jvm/default/bin/gcc-ranlib-15.2"
       - "/usr/bin/site_perl/gcc-ranlib-15.2"
       - "/usr/bin/vendor_perl/gcc-ranlib-15.2"
       - "/usr/bin/core_perl/gcc-ranlib-15.2"
       - "/usr/bin/gcc-ranlib-15"
-      - "/home/zerobug/.local/bin/gcc-ranlib-15"
-      - "/home/zerobug/.config/composer/vendor/bin/gcc-ranlib-15"
-      - "/home/zerobug/.flutter/bin/gcc-ranlib-15"
-      - "/home/zerobug/.local/share/mise/installs/java/25.0.1/bin/gcc-ranlib-15"
-      - "/home/zerobug/.local/share/mise/installs/node/24.11.1/bin/gcc-ranlib-15"
-      - "/home/zerobug/.local/share/omarchy/bin/gcc-ranlib-15"
+      - "/home/laradev/development/flutter/bin/gcc-ranlib-15"
+      - "/home/laradev/.config/composer/vendor/bin/gcc-ranlib-15"
+      - "/home/laradev/.local/share/mise/installs/dotnet/10.0.100/gcc-ranlib-15"
+      - "/home/laradev/.local/share/mise/installs/dotnet/10.0.100/shared/gcc-ranlib-15"
+      - "/home/laradev/.local/share/mise/installs/java/25.0.1/bin/gcc-ranlib-15"
+      - "/home/laradev/.local/share/mise/installs/node/24.11.1/bin/gcc-ranlib-15"
+      - "/home/laradev/.local/share/omarchy/bin/gcc-ranlib-15"
       - "/usr/local/sbin/gcc-ranlib-15"
       - "/usr/local/bin/gcc-ranlib-15"
-      - "/opt/android-sdk/cmdline-tools/latest/bin/gcc-ranlib-15"
-      - "/opt/android-sdk/platform-tools/gcc-ranlib-15"
-      - "/opt/android-sdk/tools/gcc-ranlib-15"
-      - "/opt/android-sdk/tools/bin/gcc-ranlib-15"
       - "/usr/lib/jvm/default/bin/gcc-ranlib-15"
       - "/usr/bin/site_perl/gcc-ranlib-15"
       - "/usr/bin/vendor_perl/gcc-ranlib-15"
       - "/usr/bin/core_perl/gcc-ranlib-15"
       - "/usr/bin/gcc-ranlib15"
-      - "/home/zerobug/.local/bin/gcc-ranlib15"
-      - "/home/zerobug/.config/composer/vendor/bin/gcc-ranlib15"
-      - "/home/zerobug/.flutter/bin/gcc-ranlib15"
-      - "/home/zerobug/.local/share/mise/installs/java/25.0.1/bin/gcc-ranlib15"
-      - "/home/zerobug/.local/share/mise/installs/node/24.11.1/bin/gcc-ranlib15"
-      - "/home/zerobug/.local/share/omarchy/bin/gcc-ranlib15"
+      - "/home/laradev/development/flutter/bin/gcc-ranlib15"
+      - "/home/laradev/.config/composer/vendor/bin/gcc-ranlib15"
+      - "/home/laradev/.local/share/mise/installs/dotnet/10.0.100/gcc-ranlib15"
+      - "/home/laradev/.local/share/mise/installs/dotnet/10.0.100/shared/gcc-ranlib15"
+      - "/home/laradev/.local/share/mise/installs/java/25.0.1/bin/gcc-ranlib15"
+      - "/home/laradev/.local/share/mise/installs/node/24.11.1/bin/gcc-ranlib15"
+      - "/home/laradev/.local/share/omarchy/bin/gcc-ranlib15"
       - "/usr/local/sbin/gcc-ranlib15"
       - "/usr/local/bin/gcc-ranlib15"
-      - "/opt/android-sdk/cmdline-tools/latest/bin/gcc-ranlib15"
-      - "/opt/android-sdk/platform-tools/gcc-ranlib15"
-      - "/opt/android-sdk/tools/gcc-ranlib15"
-      - "/opt/android-sdk/tools/bin/gcc-ranlib15"
       - "/usr/lib/jvm/default/bin/gcc-ranlib15"
       - "/usr/bin/site_perl/gcc-ranlib15"
       - "/usr/bin/vendor_perl/gcc-ranlib15"
@@ -1506,19 +1410,19 @@ events:
     found: "/usr/bin/gcc-ranlib"
     search_context:
       ENV{PATH}:
-        - "/home/zerobug/.local/bin"
-        - "/home/zerobug/.config/composer/vendor/bin"
-        - "/home/zerobug/.flutter/bin"
-        - "/home/zerobug/.local/share/mise/installs/java/25.0.1/bin"
-        - "/home/zerobug/.local/share/mise/installs/node/24.11.1/bin"
-        - "/home/zerobug/.local/share/omarchy/bin/"
+        - "/home/laradev/development/flutter/bin"
+        - "/home/laradev/.config/composer/vendor/bin"
+        - "/home/laradev/.config/composer/vendor/bin"
+        - "/home/laradev/.config/composer/vendor/bin"
+        - "/home/laradev/.config/composer/vendor/bin"
+        - "/home/laradev/.local/share/mise/installs/dotnet/10.0.100/"
+        - "/home/laradev/.local/share/mise/installs/dotnet/10.0.100/shared"
+        - "/home/laradev/.local/share/mise/installs/java/25.0.1/bin"
+        - "/home/laradev/.local/share/mise/installs/node/24.11.1/bin"
+        - "/home/laradev/.local/share/omarchy/bin"
         - "/usr/local/sbin"
         - "/usr/local/bin"
         - "/usr/bin"
-        - "/opt/android-sdk/cmdline-tools/latest/bin"
-        - "/opt/android-sdk/platform-tools"
-        - "/opt/android-sdk/tools"
-        - "/opt/android-sdk/tools/bin"
         - "/usr/lib/jvm/default/bin"
         - "/usr/bin/site_perl"
         - "/usr/bin/vendor_perl"
@@ -1532,8 +1436,8 @@ events:
     checks:
       - "Detecting C compiler ABI info"
     directories:
-      source: "/home/zerobug/dev/iptv_smarters_pro/netiptv/build/linux/x64/debug/mimalloc/out/release/CMakeFiles/CMakeScratch/TryCompile-wvmLEm"
-      binary: "/home/zerobug/dev/iptv_smarters_pro/netiptv/build/linux/x64/debug/mimalloc/out/release/CMakeFiles/CMakeScratch/TryCompile-wvmLEm"
+      source: "/home/laradev/backup/netiptv/build/linux/x64/debug/mimalloc/out/release/CMakeFiles/CMakeScratch/TryCompile-wSJCgt"
+      binary: "/home/laradev/backup/netiptv/build/linux/x64/debug/mimalloc/out/release/CMakeFiles/CMakeScratch/TryCompile-wSJCgt"
     cmakeVariables:
       CMAKE_C_FLAGS: ""
       CMAKE_C_FLAGS_DEBUG: "-g"
@@ -1542,13 +1446,13 @@ events:
       variable: "CMAKE_C_ABI_COMPILED"
       cached: true
       stdout: |
-        Change Dir: '/home/zerobug/dev/iptv_smarters_pro/netiptv/build/linux/x64/debug/mimalloc/out/release/CMakeFiles/CMakeScratch/TryCompile-wvmLEm'
+        Change Dir: '/home/laradev/backup/netiptv/build/linux/x64/debug/mimalloc/out/release/CMakeFiles/CMakeScratch/TryCompile-wSJCgt'
         
-        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/make -f Makefile cmTC_57ab8/fast
-        /usr/bin/make  -f CMakeFiles/cmTC_57ab8.dir/build.make CMakeFiles/cmTC_57ab8.dir/build
-        make[1]: Entering directory '/home/zerobug/dev/iptv_smarters_pro/netiptv/build/linux/x64/debug/mimalloc/out/release/CMakeFiles/CMakeScratch/TryCompile-wvmLEm'
-        Building C object CMakeFiles/cmTC_57ab8.dir/CMakeCCompilerABI.c.o
-        /usr/bin/cc   -v -o CMakeFiles/cmTC_57ab8.dir/CMakeCCompilerABI.c.o -c /usr/share/cmake/Modules/CMakeCCompilerABI.c
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/make -f Makefile cmTC_1f51b/fast
+        /usr/bin/make  -f CMakeFiles/cmTC_1f51b.dir/build.make CMakeFiles/cmTC_1f51b.dir/build
+        make[1]: Entering directory '/home/laradev/backup/netiptv/build/linux/x64/debug/mimalloc/out/release/CMakeFiles/CMakeScratch/TryCompile-wSJCgt'
+        Building C object CMakeFiles/cmTC_1f51b.dir/CMakeCCompilerABI.c.o
+        /usr/bin/cc   -v -o CMakeFiles/cmTC_1f51b.dir/CMakeCCompilerABI.c.o -c /usr/share/cmake/Modules/CMakeCCompilerABI.c
         Using built-in specs.
         COLLECT_GCC=/usr/bin/cc
         Target: x86_64-pc-linux-gnu
@@ -1556,8 +1460,8 @@ events:
         Thread model: posix
         Supported LTO compression algorithms: zlib zstd
         gcc version 15.2.1 20251112 (GCC) 
-        COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_57ab8.dir/CMakeCCompilerABI.c.o' '-c' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_57ab8.dir/'
-         /usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/cc1 -quiet -v /usr/share/cmake/Modules/CMakeCCompilerABI.c -quiet -dumpdir CMakeFiles/cmTC_57ab8.dir/ -dumpbase CMakeCCompilerABI.c.c -dumpbase-ext .c -mtune=generic -march=x86-64 -version -o /tmp/cchPDYBv.s
+        COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_1f51b.dir/CMakeCCompilerABI.c.o' '-c' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_1f51b.dir/'
+         /usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/cc1 -quiet -v /usr/share/cmake/Modules/CMakeCCompilerABI.c -quiet -dumpdir CMakeFiles/cmTC_1f51b.dir/ -dumpbase CMakeCCompilerABI.c.c -dumpbase-ext .c -mtune=generic -march=x86-64 -version -o /tmp/ccXEWpT7.s
         GNU C23 (GCC) version 15.2.1 20251112 (x86_64-pc-linux-gnu)
         	compiled by GNU C version 15.2.1 20251112, GMP version 6.3.0, MPFR version 4.2.2, MPC version 1.3.1, isl version isl-0.27-GMP
         
@@ -1571,14 +1475,14 @@ events:
          /usr/include
         End of search list.
         Compiler executable checksum: e7e806b0d021308da32115a1780fef1e
-        COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_57ab8.dir/CMakeCCompilerABI.c.o' '-c' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_57ab8.dir/'
-         as -v --64 -o CMakeFiles/cmTC_57ab8.dir/CMakeCCompilerABI.c.o /tmp/cchPDYBv.s
+        COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_1f51b.dir/CMakeCCompilerABI.c.o' '-c' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_1f51b.dir/'
+         as -v --64 -o CMakeFiles/cmTC_1f51b.dir/CMakeCCompilerABI.c.o /tmp/ccXEWpT7.s
         GNU assembler version 2.45.1 (x86_64-pc-linux-gnu) using BFD version (GNU Binutils) 2.45.1
         COMPILER_PATH=/usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/:/usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/:/usr/lib/gcc/x86_64-pc-linux-gnu/:/usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/:/usr/lib/gcc/x86_64-pc-linux-gnu/
         LIBRARY_PATH=/usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/:/usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/../../../../lib/:/lib/../lib/:/usr/lib/../lib/:/usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/../../../:/lib/:/usr/lib/
-        COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_57ab8.dir/CMakeCCompilerABI.c.o' '-c' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_57ab8.dir/CMakeCCompilerABI.c.'
-        Linking C executable cmTC_57ab8
-        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_57ab8.dir/link.txt --verbose=1
+        COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_1f51b.dir/CMakeCCompilerABI.c.o' '-c' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_1f51b.dir/CMakeCCompilerABI.c.'
+        Linking C executable cmTC_1f51b
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_1f51b.dir/link.txt --verbose=1
         Using built-in specs.
         COLLECT_GCC=/usr/bin/cc
         COLLECT_LTO_WRAPPER=/usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/lto-wrapper
@@ -1589,14 +1493,14 @@ events:
         gcc version 15.2.1 20251112 (GCC) 
         COMPILER_PATH=/usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/:/usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/:/usr/lib/gcc/x86_64-pc-linux-gnu/:/usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/:/usr/lib/gcc/x86_64-pc-linux-gnu/
         LIBRARY_PATH=/usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/:/usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/../../../../lib/:/lib/../lib/:/usr/lib/../lib/:/usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/../../../:/lib/:/usr/lib/
-        COLLECT_GCC_OPTIONS='-v' '-o' 'cmTC_57ab8' '-mtune=generic' '-march=x86-64' '-dumpdir' 'cmTC_57ab8.'
-         /usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/collect2 -plugin /usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/liblto_plugin.so -plugin-opt=/usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/lto-wrapper -plugin-opt=-fresolution=/tmp/ccN1A13j.res -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lgcc_s --build-id --eh-frame-hdr --hash-style=gnu -m elf_x86_64 -dynamic-linker /lib64/ld-linux-x86-64.so.2 -pie -o cmTC_57ab8 /usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/../../../../lib/Scrt1.o /usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/../../../../lib/crti.o /usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/crtbeginS.o -L/usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1 -L/usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/../../../../lib -L/lib/../lib -L/usr/lib/../lib -L/usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/../../.. -L/lib -L/usr/lib -v CMakeFiles/cmTC_57ab8.dir/CMakeCCompilerABI.c.o -lgcc --push-state --as-needed -lgcc_s --pop-state -lc -lgcc --push-state --as-needed -lgcc_s --pop-state /usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/crtendS.o /usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/../../../../lib/crtn.o
+        COLLECT_GCC_OPTIONS='-v' '-o' 'cmTC_1f51b' '-mtune=generic' '-march=x86-64' '-dumpdir' 'cmTC_1f51b.'
+         /usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/collect2 -plugin /usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/liblto_plugin.so -plugin-opt=/usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/lto-wrapper -plugin-opt=-fresolution=/tmp/cc6CZNBm.res -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lgcc_s --build-id --eh-frame-hdr --hash-style=gnu -m elf_x86_64 -dynamic-linker /lib64/ld-linux-x86-64.so.2 -pie -o cmTC_1f51b /usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/../../../../lib/Scrt1.o /usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/../../../../lib/crti.o /usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/crtbeginS.o -L/usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1 -L/usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/../../../../lib -L/lib/../lib -L/usr/lib/../lib -L/usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/../../.. -L/lib -L/usr/lib -v CMakeFiles/cmTC_1f51b.dir/CMakeCCompilerABI.c.o -lgcc --push-state --as-needed -lgcc_s --pop-state -lc -lgcc --push-state --as-needed -lgcc_s --pop-state /usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/crtendS.o /usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/../../../../lib/crtn.o
         collect2 version 15.2.1 20251112
-        /usr/bin/ld -plugin /usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/liblto_plugin.so -plugin-opt=/usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/lto-wrapper -plugin-opt=-fresolution=/tmp/ccN1A13j.res -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lgcc_s --build-id --eh-frame-hdr --hash-style=gnu -m elf_x86_64 -dynamic-linker /lib64/ld-linux-x86-64.so.2 -pie -o cmTC_57ab8 /usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/../../../../lib/Scrt1.o /usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/../../../../lib/crti.o /usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/crtbeginS.o -L/usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1 -L/usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/../../../../lib -L/lib/../lib -L/usr/lib/../lib -L/usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/../../.. -L/lib -L/usr/lib -v CMakeFiles/cmTC_57ab8.dir/CMakeCCompilerABI.c.o -lgcc --push-state --as-needed -lgcc_s --pop-state -lc -lgcc --push-state --as-needed -lgcc_s --pop-state /usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/crtendS.o /usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/../../../../lib/crtn.o
+        /usr/bin/ld -plugin /usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/liblto_plugin.so -plugin-opt=/usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/lto-wrapper -plugin-opt=-fresolution=/tmp/cc6CZNBm.res -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lgcc_s --build-id --eh-frame-hdr --hash-style=gnu -m elf_x86_64 -dynamic-linker /lib64/ld-linux-x86-64.so.2 -pie -o cmTC_1f51b /usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/../../../../lib/Scrt1.o /usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/../../../../lib/crti.o /usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/crtbeginS.o -L/usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1 -L/usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/../../../../lib -L/lib/../lib -L/usr/lib/../lib -L/usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/../../.. -L/lib -L/usr/lib -v CMakeFiles/cmTC_1f51b.dir/CMakeCCompilerABI.c.o -lgcc --push-state --as-needed -lgcc_s --pop-state -lc -lgcc --push-state --as-needed -lgcc_s --pop-state /usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/crtendS.o /usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/../../../../lib/crtn.o
         GNU ld (GNU Binutils) 2.45.1
-        COLLECT_GCC_OPTIONS='-v' '-o' 'cmTC_57ab8' '-mtune=generic' '-march=x86-64' '-dumpdir' 'cmTC_57ab8.'
-        /usr/bin/cc  -v -Wl,-v CMakeFiles/cmTC_57ab8.dir/CMakeCCompilerABI.c.o -o cmTC_57ab8
-        make[1]: Leaving directory '/home/zerobug/dev/iptv_smarters_pro/netiptv/build/linux/x64/debug/mimalloc/out/release/CMakeFiles/CMakeScratch/TryCompile-wvmLEm'
+        COLLECT_GCC_OPTIONS='-v' '-o' 'cmTC_1f51b' '-mtune=generic' '-march=x86-64' '-dumpdir' 'cmTC_1f51b.'
+        /usr/bin/cc  -v -Wl,-v CMakeFiles/cmTC_1f51b.dir/CMakeCCompilerABI.c.o -o cmTC_1f51b
+        make[1]: Leaving directory '/home/laradev/backup/netiptv/build/linux/x64/debug/mimalloc/out/release/CMakeFiles/CMakeScratch/TryCompile-wSJCgt'
         
       exitCode: 0
   -
@@ -1631,13 +1535,13 @@ events:
       Parsed C implicit link information:
         link line regex: [^( *|.*[/\\])(ld[0-9]*(|\\.[a-rt-z][a-z]*|\\.s[a-np-z][a-z]*|\\.so[a-z]+)|CMAKE_LINK_STARTFILE-NOTFOUND|([^/\\]+-)?ld|collect2)[^/\\]*( |$)]
         linker tool regex: [^[ 	]*(->|"|[0-9]+>[ 	-]*Build:[ 	0-9]+ ms[ 	]*)?[ 	]*(([^"]*[/\\])?(ld[0-9]*(|\\.[a-rt-z][a-z]*|\\.s[a-np-z][a-z]*|\\.so[a-z]+)))("|,| |$)]
-        ignore line: [Change Dir: '/home/zerobug/dev/iptv_smarters_pro/netiptv/build/linux/x64/debug/mimalloc/out/release/CMakeFiles/CMakeScratch/TryCompile-wvmLEm']
+        ignore line: [Change Dir: '/home/laradev/backup/netiptv/build/linux/x64/debug/mimalloc/out/release/CMakeFiles/CMakeScratch/TryCompile-wSJCgt']
         ignore line: []
-        ignore line: [Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/make -f Makefile cmTC_57ab8/fast]
-        ignore line: [/usr/bin/make  -f CMakeFiles/cmTC_57ab8.dir/build.make CMakeFiles/cmTC_57ab8.dir/build]
-        ignore line: [make[1]: Entering directory '/home/zerobug/dev/iptv_smarters_pro/netiptv/build/linux/x64/debug/mimalloc/out/release/CMakeFiles/CMakeScratch/TryCompile-wvmLEm']
-        ignore line: [Building C object CMakeFiles/cmTC_57ab8.dir/CMakeCCompilerABI.c.o]
-        ignore line: [/usr/bin/cc   -v -o CMakeFiles/cmTC_57ab8.dir/CMakeCCompilerABI.c.o -c /usr/share/cmake/Modules/CMakeCCompilerABI.c]
+        ignore line: [Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/make -f Makefile cmTC_1f51b/fast]
+        ignore line: [/usr/bin/make  -f CMakeFiles/cmTC_1f51b.dir/build.make CMakeFiles/cmTC_1f51b.dir/build]
+        ignore line: [make[1]: Entering directory '/home/laradev/backup/netiptv/build/linux/x64/debug/mimalloc/out/release/CMakeFiles/CMakeScratch/TryCompile-wSJCgt']
+        ignore line: [Building C object CMakeFiles/cmTC_1f51b.dir/CMakeCCompilerABI.c.o]
+        ignore line: [/usr/bin/cc   -v -o CMakeFiles/cmTC_1f51b.dir/CMakeCCompilerABI.c.o -c /usr/share/cmake/Modules/CMakeCCompilerABI.c]
         ignore line: [Using built-in specs.]
         ignore line: [COLLECT_GCC=/usr/bin/cc]
         ignore line: [Target: x86_64-pc-linux-gnu]
@@ -1645,8 +1549,8 @@ events:
         ignore line: [Thread model: posix]
         ignore line: [Supported LTO compression algorithms: zlib zstd]
         ignore line: [gcc version 15.2.1 20251112 (GCC) ]
-        ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_57ab8.dir/CMakeCCompilerABI.c.o' '-c' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_57ab8.dir/']
-        ignore line: [ /usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/cc1 -quiet -v /usr/share/cmake/Modules/CMakeCCompilerABI.c -quiet -dumpdir CMakeFiles/cmTC_57ab8.dir/ -dumpbase CMakeCCompilerABI.c.c -dumpbase-ext .c -mtune=generic -march=x86-64 -version -o /tmp/cchPDYBv.s]
+        ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_1f51b.dir/CMakeCCompilerABI.c.o' '-c' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_1f51b.dir/']
+        ignore line: [ /usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/cc1 -quiet -v /usr/share/cmake/Modules/CMakeCCompilerABI.c -quiet -dumpdir CMakeFiles/cmTC_1f51b.dir/ -dumpbase CMakeCCompilerABI.c.c -dumpbase-ext .c -mtune=generic -march=x86-64 -version -o /tmp/ccXEWpT7.s]
         ignore line: [GNU C23 (GCC) version 15.2.1 20251112 (x86_64-pc-linux-gnu)]
         ignore line: [	compiled by GNU C version 15.2.1 20251112  GMP version 6.3.0  MPFR version 4.2.2  MPC version 1.3.1  isl version isl-0.27-GMP]
         ignore line: []
@@ -1660,14 +1564,14 @@ events:
         ignore line: [ /usr/include]
         ignore line: [End of search list.]
         ignore line: [Compiler executable checksum: e7e806b0d021308da32115a1780fef1e]
-        ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_57ab8.dir/CMakeCCompilerABI.c.o' '-c' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_57ab8.dir/']
-        ignore line: [ as -v --64 -o CMakeFiles/cmTC_57ab8.dir/CMakeCCompilerABI.c.o /tmp/cchPDYBv.s]
+        ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_1f51b.dir/CMakeCCompilerABI.c.o' '-c' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_1f51b.dir/']
+        ignore line: [ as -v --64 -o CMakeFiles/cmTC_1f51b.dir/CMakeCCompilerABI.c.o /tmp/ccXEWpT7.s]
         ignore line: [GNU assembler version 2.45.1 (x86_64-pc-linux-gnu) using BFD version (GNU Binutils) 2.45.1]
         ignore line: [COMPILER_PATH=/usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/:/usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/:/usr/lib/gcc/x86_64-pc-linux-gnu/:/usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/:/usr/lib/gcc/x86_64-pc-linux-gnu/]
         ignore line: [LIBRARY_PATH=/usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/:/usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/../../../../lib/:/lib/../lib/:/usr/lib/../lib/:/usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/../../../:/lib/:/usr/lib/]
-        ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_57ab8.dir/CMakeCCompilerABI.c.o' '-c' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_57ab8.dir/CMakeCCompilerABI.c.']
-        ignore line: [Linking C executable cmTC_57ab8]
-        ignore line: [/usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_57ab8.dir/link.txt --verbose=1]
+        ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_1f51b.dir/CMakeCCompilerABI.c.o' '-c' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_1f51b.dir/CMakeCCompilerABI.c.']
+        ignore line: [Linking C executable cmTC_1f51b]
+        ignore line: [/usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_1f51b.dir/link.txt --verbose=1]
         ignore line: [Using built-in specs.]
         ignore line: [COLLECT_GCC=/usr/bin/cc]
         ignore line: [COLLECT_LTO_WRAPPER=/usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/lto-wrapper]
@@ -1678,13 +1582,13 @@ events:
         ignore line: [gcc version 15.2.1 20251112 (GCC) ]
         ignore line: [COMPILER_PATH=/usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/:/usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/:/usr/lib/gcc/x86_64-pc-linux-gnu/:/usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/:/usr/lib/gcc/x86_64-pc-linux-gnu/]
         ignore line: [LIBRARY_PATH=/usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/:/usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/../../../../lib/:/lib/../lib/:/usr/lib/../lib/:/usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/../../../:/lib/:/usr/lib/]
-        ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'cmTC_57ab8' '-mtune=generic' '-march=x86-64' '-dumpdir' 'cmTC_57ab8.']
-        link line: [ /usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/collect2 -plugin /usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/liblto_plugin.so -plugin-opt=/usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/lto-wrapper -plugin-opt=-fresolution=/tmp/ccN1A13j.res -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lgcc_s --build-id --eh-frame-hdr --hash-style=gnu -m elf_x86_64 -dynamic-linker /lib64/ld-linux-x86-64.so.2 -pie -o cmTC_57ab8 /usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/../../../../lib/Scrt1.o /usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/../../../../lib/crti.o /usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/crtbeginS.o -L/usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1 -L/usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/../../../../lib -L/lib/../lib -L/usr/lib/../lib -L/usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/../../.. -L/lib -L/usr/lib -v CMakeFiles/cmTC_57ab8.dir/CMakeCCompilerABI.c.o -lgcc --push-state --as-needed -lgcc_s --pop-state -lc -lgcc --push-state --as-needed -lgcc_s --pop-state /usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/crtendS.o /usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/../../../../lib/crtn.o]
+        ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'cmTC_1f51b' '-mtune=generic' '-march=x86-64' '-dumpdir' 'cmTC_1f51b.']
+        link line: [ /usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/collect2 -plugin /usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/liblto_plugin.so -plugin-opt=/usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/lto-wrapper -plugin-opt=-fresolution=/tmp/cc6CZNBm.res -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lgcc_s --build-id --eh-frame-hdr --hash-style=gnu -m elf_x86_64 -dynamic-linker /lib64/ld-linux-x86-64.so.2 -pie -o cmTC_1f51b /usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/../../../../lib/Scrt1.o /usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/../../../../lib/crti.o /usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/crtbeginS.o -L/usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1 -L/usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/../../../../lib -L/lib/../lib -L/usr/lib/../lib -L/usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/../../.. -L/lib -L/usr/lib -v CMakeFiles/cmTC_1f51b.dir/CMakeCCompilerABI.c.o -lgcc --push-state --as-needed -lgcc_s --pop-state -lc -lgcc --push-state --as-needed -lgcc_s --pop-state /usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/crtendS.o /usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/../../../../lib/crtn.o]
           arg [/usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/collect2] ==> ignore
           arg [-plugin] ==> ignore
           arg [/usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/liblto_plugin.so] ==> ignore
           arg [-plugin-opt=/usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/lto-wrapper] ==> ignore
-          arg [-plugin-opt=-fresolution=/tmp/ccN1A13j.res] ==> ignore
+          arg [-plugin-opt=-fresolution=/tmp/cc6CZNBm.res] ==> ignore
           arg [-plugin-opt=-pass-through=-lgcc] ==> ignore
           arg [-plugin-opt=-pass-through=-lgcc_s] ==> ignore
           arg [-plugin-opt=-pass-through=-lc] ==> ignore
@@ -1699,7 +1603,7 @@ events:
           arg [/lib64/ld-linux-x86-64.so.2] ==> ignore
           arg [-pie] ==> ignore
           arg [-o] ==> ignore
-          arg [cmTC_57ab8] ==> ignore
+          arg [cmTC_1f51b] ==> ignore
           arg [/usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/../../../../lib/Scrt1.o] ==> obj [/usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/../../../../lib/Scrt1.o]
           arg [/usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/../../../../lib/crti.o] ==> obj [/usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/../../../../lib/crti.o]
           arg [/usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/crtbeginS.o] ==> obj [/usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/crtbeginS.o]
@@ -1711,7 +1615,7 @@ events:
           arg [-L/lib] ==> dir [/lib]
           arg [-L/usr/lib] ==> dir [/usr/lib]
           arg [-v] ==> ignore
-          arg [CMakeFiles/cmTC_57ab8.dir/CMakeCCompilerABI.c.o] ==> ignore
+          arg [CMakeFiles/cmTC_1f51b.dir/CMakeCCompilerABI.c.o] ==> ignore
           arg [-lgcc] ==> lib [gcc]
           arg [--push-state] ==> ignore
           arg [--as-needed] ==> ignore
@@ -1726,7 +1630,7 @@ events:
           arg [/usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/crtendS.o] ==> obj [/usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/crtendS.o]
           arg [/usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/../../../../lib/crtn.o] ==> obj [/usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/../../../../lib/crtn.o]
         ignore line: [collect2 version 15.2.1 20251112]
-        ignore line: [/usr/bin/ld -plugin /usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/liblto_plugin.so -plugin-opt=/usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/lto-wrapper -plugin-opt=-fresolution=/tmp/ccN1A13j.res -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lgcc_s --build-id --eh-frame-hdr --hash-style=gnu -m elf_x86_64 -dynamic-linker /lib64/ld-linux-x86-64.so.2 -pie -o cmTC_57ab8 /usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/../../../../lib/Scrt1.o /usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/../../../../lib/crti.o /usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/crtbeginS.o -L/usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1 -L/usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/../../../../lib -L/lib/../lib -L/usr/lib/../lib -L/usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/../../.. -L/lib -L/usr/lib -v CMakeFiles/cmTC_57ab8.dir/CMakeCCompilerABI.c.o -lgcc --push-state --as-needed -lgcc_s --pop-state -lc -lgcc --push-state --as-needed -lgcc_s --pop-state /usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/crtendS.o /usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/../../../../lib/crtn.o]
+        ignore line: [/usr/bin/ld -plugin /usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/liblto_plugin.so -plugin-opt=/usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/lto-wrapper -plugin-opt=-fresolution=/tmp/cc6CZNBm.res -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lgcc_s --build-id --eh-frame-hdr --hash-style=gnu -m elf_x86_64 -dynamic-linker /lib64/ld-linux-x86-64.so.2 -pie -o cmTC_1f51b /usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/../../../../lib/Scrt1.o /usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/../../../../lib/crti.o /usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/crtbeginS.o -L/usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1 -L/usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/../../../../lib -L/lib/../lib -L/usr/lib/../lib -L/usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/../../.. -L/lib -L/usr/lib -v CMakeFiles/cmTC_1f51b.dir/CMakeCCompilerABI.c.o -lgcc --push-state --as-needed -lgcc_s --pop-state -lc -lgcc --push-state --as-needed -lgcc_s --pop-state /usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/crtendS.o /usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/../../../../lib/crtn.o]
         linker tool for 'C': /usr/bin/ld
         collapse obj [/usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/../../../../lib/Scrt1.o] ==> [/usr/lib/Scrt1.o]
         collapse obj [/usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/../../../../lib/crti.o] ==> [/usr/lib/crti.o]
@@ -1763,8 +1667,8 @@ events:
     checks:
       - "Detecting CXX compiler ABI info"
     directories:
-      source: "/home/zerobug/dev/iptv_smarters_pro/netiptv/build/linux/x64/debug/mimalloc/out/release/CMakeFiles/CMakeScratch/TryCompile-N0AMXm"
-      binary: "/home/zerobug/dev/iptv_smarters_pro/netiptv/build/linux/x64/debug/mimalloc/out/release/CMakeFiles/CMakeScratch/TryCompile-N0AMXm"
+      source: "/home/laradev/backup/netiptv/build/linux/x64/debug/mimalloc/out/release/CMakeFiles/CMakeScratch/TryCompile-ft2XnO"
+      binary: "/home/laradev/backup/netiptv/build/linux/x64/debug/mimalloc/out/release/CMakeFiles/CMakeScratch/TryCompile-ft2XnO"
     cmakeVariables:
       CMAKE_CXX_FLAGS: ""
       CMAKE_CXX_FLAGS_DEBUG: "-g"
@@ -1774,13 +1678,13 @@ events:
       variable: "CMAKE_CXX_ABI_COMPILED"
       cached: true
       stdout: |
-        Change Dir: '/home/zerobug/dev/iptv_smarters_pro/netiptv/build/linux/x64/debug/mimalloc/out/release/CMakeFiles/CMakeScratch/TryCompile-N0AMXm'
+        Change Dir: '/home/laradev/backup/netiptv/build/linux/x64/debug/mimalloc/out/release/CMakeFiles/CMakeScratch/TryCompile-ft2XnO'
         
-        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/make -f Makefile cmTC_764a9/fast
-        /usr/bin/make  -f CMakeFiles/cmTC_764a9.dir/build.make CMakeFiles/cmTC_764a9.dir/build
-        make[1]: Entering directory '/home/zerobug/dev/iptv_smarters_pro/netiptv/build/linux/x64/debug/mimalloc/out/release/CMakeFiles/CMakeScratch/TryCompile-N0AMXm'
-        Building CXX object CMakeFiles/cmTC_764a9.dir/CMakeCXXCompilerABI.cpp.o
-        /usr/bin/c++   -v -o CMakeFiles/cmTC_764a9.dir/CMakeCXXCompilerABI.cpp.o -c /usr/share/cmake/Modules/CMakeCXXCompilerABI.cpp
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/make -f Makefile cmTC_c346a/fast
+        /usr/bin/make  -f CMakeFiles/cmTC_c346a.dir/build.make CMakeFiles/cmTC_c346a.dir/build
+        make[1]: Entering directory '/home/laradev/backup/netiptv/build/linux/x64/debug/mimalloc/out/release/CMakeFiles/CMakeScratch/TryCompile-ft2XnO'
+        Building CXX object CMakeFiles/cmTC_c346a.dir/CMakeCXXCompilerABI.cpp.o
+        /usr/bin/c++   -v -o CMakeFiles/cmTC_c346a.dir/CMakeCXXCompilerABI.cpp.o -c /usr/share/cmake/Modules/CMakeCXXCompilerABI.cpp
         Using built-in specs.
         COLLECT_GCC=/usr/bin/c++
         Target: x86_64-pc-linux-gnu
@@ -1788,8 +1692,8 @@ events:
         Thread model: posix
         Supported LTO compression algorithms: zlib zstd
         gcc version 15.2.1 20251112 (GCC) 
-        COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_764a9.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_764a9.dir/'
-         /usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/cc1plus -quiet -v -D_GNU_SOURCE /usr/share/cmake/Modules/CMakeCXXCompilerABI.cpp -quiet -dumpdir CMakeFiles/cmTC_764a9.dir/ -dumpbase CMakeCXXCompilerABI.cpp.cpp -dumpbase-ext .cpp -mtune=generic -march=x86-64 -version -o /tmp/ccjbHEQe.s
+        COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_c346a.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_c346a.dir/'
+         /usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/cc1plus -quiet -v -D_GNU_SOURCE /usr/share/cmake/Modules/CMakeCXXCompilerABI.cpp -quiet -dumpdir CMakeFiles/cmTC_c346a.dir/ -dumpbase CMakeCXXCompilerABI.cpp.cpp -dumpbase-ext .cpp -mtune=generic -march=x86-64 -version -o /tmp/ccU4d1Aj.s
         GNU C++17 (GCC) version 15.2.1 20251112 (x86_64-pc-linux-gnu)
         	compiled by GNU C version 15.2.1 20251112, GMP version 6.3.0, MPFR version 4.2.2, MPC version 1.3.1, isl version isl-0.27-GMP
         
@@ -1806,14 +1710,14 @@ events:
          /usr/include
         End of search list.
         Compiler executable checksum: 4f062beaae229dc32234f13ba259a70e
-        COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_764a9.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_764a9.dir/'
-         as -v --64 -o CMakeFiles/cmTC_764a9.dir/CMakeCXXCompilerABI.cpp.o /tmp/ccjbHEQe.s
+        COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_c346a.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_c346a.dir/'
+         as -v --64 -o CMakeFiles/cmTC_c346a.dir/CMakeCXXCompilerABI.cpp.o /tmp/ccU4d1Aj.s
         GNU assembler version 2.45.1 (x86_64-pc-linux-gnu) using BFD version (GNU Binutils) 2.45.1
         COMPILER_PATH=/usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/:/usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/:/usr/lib/gcc/x86_64-pc-linux-gnu/:/usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/:/usr/lib/gcc/x86_64-pc-linux-gnu/
         LIBRARY_PATH=/usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/:/usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/../../../../lib/:/lib/../lib/:/usr/lib/../lib/:/usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/../../../:/lib/:/usr/lib/
-        COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_764a9.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_764a9.dir/CMakeCXXCompilerABI.cpp.'
-        Linking CXX executable cmTC_764a9
-        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_764a9.dir/link.txt --verbose=1
+        COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_c346a.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_c346a.dir/CMakeCXXCompilerABI.cpp.'
+        Linking CXX executable cmTC_c346a
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_c346a.dir/link.txt --verbose=1
         Using built-in specs.
         COLLECT_GCC=/usr/bin/c++
         COLLECT_LTO_WRAPPER=/usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/lto-wrapper
@@ -1824,14 +1728,14 @@ events:
         gcc version 15.2.1 20251112 (GCC) 
         COMPILER_PATH=/usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/:/usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/:/usr/lib/gcc/x86_64-pc-linux-gnu/:/usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/:/usr/lib/gcc/x86_64-pc-linux-gnu/
         LIBRARY_PATH=/usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/:/usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/../../../../lib/:/lib/../lib/:/usr/lib/../lib/:/usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/../../../:/lib/:/usr/lib/
-        COLLECT_GCC_OPTIONS='-v' '-o' 'cmTC_764a9' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' 'cmTC_764a9.'
-         /usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/collect2 -plugin /usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/liblto_plugin.so -plugin-opt=/usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/lto-wrapper -plugin-opt=-fresolution=/tmp/cctBrQId.res -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc --build-id --eh-frame-hdr --hash-style=gnu -m elf_x86_64 -dynamic-linker /lib64/ld-linux-x86-64.so.2 -pie -o cmTC_764a9 /usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/../../../../lib/Scrt1.o /usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/../../../../lib/crti.o /usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/crtbeginS.o -L/usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1 -L/usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/../../../../lib -L/lib/../lib -L/usr/lib/../lib -L/usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/../../.. -L/lib -L/usr/lib -v CMakeFiles/cmTC_764a9.dir/CMakeCXXCompilerABI.cpp.o -lstdc++ -lm -lgcc_s -lgcc -lc -lgcc_s -lgcc /usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/crtendS.o /usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/../../../../lib/crtn.o
+        COLLECT_GCC_OPTIONS='-v' '-o' 'cmTC_c346a' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' 'cmTC_c346a.'
+         /usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/collect2 -plugin /usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/liblto_plugin.so -plugin-opt=/usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/lto-wrapper -plugin-opt=-fresolution=/tmp/cczq5kSc.res -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc --build-id --eh-frame-hdr --hash-style=gnu -m elf_x86_64 -dynamic-linker /lib64/ld-linux-x86-64.so.2 -pie -o cmTC_c346a /usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/../../../../lib/Scrt1.o /usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/../../../../lib/crti.o /usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/crtbeginS.o -L/usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1 -L/usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/../../../../lib -L/lib/../lib -L/usr/lib/../lib -L/usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/../../.. -L/lib -L/usr/lib -v CMakeFiles/cmTC_c346a.dir/CMakeCXXCompilerABI.cpp.o -lstdc++ -lm -lgcc_s -lgcc -lc -lgcc_s -lgcc /usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/crtendS.o /usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/../../../../lib/crtn.o
         collect2 version 15.2.1 20251112
-        /usr/bin/ld -plugin /usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/liblto_plugin.so -plugin-opt=/usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/lto-wrapper -plugin-opt=-fresolution=/tmp/cctBrQId.res -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc --build-id --eh-frame-hdr --hash-style=gnu -m elf_x86_64 -dynamic-linker /lib64/ld-linux-x86-64.so.2 -pie -o cmTC_764a9 /usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/../../../../lib/Scrt1.o /usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/../../../../lib/crti.o /usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/crtbeginS.o -L/usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1 -L/usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/../../../../lib -L/lib/../lib -L/usr/lib/../lib -L/usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/../../.. -L/lib -L/usr/lib -v CMakeFiles/cmTC_764a9.dir/CMakeCXXCompilerABI.cpp.o -lstdc++ -lm -lgcc_s -lgcc -lc -lgcc_s -lgcc /usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/crtendS.o /usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/../../../../lib/crtn.o
+        /usr/bin/ld -plugin /usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/liblto_plugin.so -plugin-opt=/usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/lto-wrapper -plugin-opt=-fresolution=/tmp/cczq5kSc.res -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc --build-id --eh-frame-hdr --hash-style=gnu -m elf_x86_64 -dynamic-linker /lib64/ld-linux-x86-64.so.2 -pie -o cmTC_c346a /usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/../../../../lib/Scrt1.o /usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/../../../../lib/crti.o /usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/crtbeginS.o -L/usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1 -L/usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/../../../../lib -L/lib/../lib -L/usr/lib/../lib -L/usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/../../.. -L/lib -L/usr/lib -v CMakeFiles/cmTC_c346a.dir/CMakeCXXCompilerABI.cpp.o -lstdc++ -lm -lgcc_s -lgcc -lc -lgcc_s -lgcc /usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/crtendS.o /usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/../../../../lib/crtn.o
         GNU ld (GNU Binutils) 2.45.1
-        COLLECT_GCC_OPTIONS='-v' '-o' 'cmTC_764a9' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' 'cmTC_764a9.'
-        /usr/bin/c++  -v -Wl,-v CMakeFiles/cmTC_764a9.dir/CMakeCXXCompilerABI.cpp.o -o cmTC_764a9
-        make[1]: Leaving directory '/home/zerobug/dev/iptv_smarters_pro/netiptv/build/linux/x64/debug/mimalloc/out/release/CMakeFiles/CMakeScratch/TryCompile-N0AMXm'
+        COLLECT_GCC_OPTIONS='-v' '-o' 'cmTC_c346a' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' 'cmTC_c346a.'
+        /usr/bin/c++  -v -Wl,-v CMakeFiles/cmTC_c346a.dir/CMakeCXXCompilerABI.cpp.o -o cmTC_c346a
+        make[1]: Leaving directory '/home/laradev/backup/netiptv/build/linux/x64/debug/mimalloc/out/release/CMakeFiles/CMakeScratch/TryCompile-ft2XnO'
         
       exitCode: 0
   -
@@ -1872,13 +1776,13 @@ events:
       Parsed CXX implicit link information:
         link line regex: [^( *|.*[/\\])(ld[0-9]*(|\\.[a-rt-z][a-z]*|\\.s[a-np-z][a-z]*|\\.so[a-z]+)|CMAKE_LINK_STARTFILE-NOTFOUND|([^/\\]+-)?ld|collect2)[^/\\]*( |$)]
         linker tool regex: [^[ 	]*(->|"|[0-9]+>[ 	-]*Build:[ 	0-9]+ ms[ 	]*)?[ 	]*(([^"]*[/\\])?(ld[0-9]*(|\\.[a-rt-z][a-z]*|\\.s[a-np-z][a-z]*|\\.so[a-z]+)))("|,| |$)]
-        ignore line: [Change Dir: '/home/zerobug/dev/iptv_smarters_pro/netiptv/build/linux/x64/debug/mimalloc/out/release/CMakeFiles/CMakeScratch/TryCompile-N0AMXm']
+        ignore line: [Change Dir: '/home/laradev/backup/netiptv/build/linux/x64/debug/mimalloc/out/release/CMakeFiles/CMakeScratch/TryCompile-ft2XnO']
         ignore line: []
-        ignore line: [Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/make -f Makefile cmTC_764a9/fast]
-        ignore line: [/usr/bin/make  -f CMakeFiles/cmTC_764a9.dir/build.make CMakeFiles/cmTC_764a9.dir/build]
-        ignore line: [make[1]: Entering directory '/home/zerobug/dev/iptv_smarters_pro/netiptv/build/linux/x64/debug/mimalloc/out/release/CMakeFiles/CMakeScratch/TryCompile-N0AMXm']
-        ignore line: [Building CXX object CMakeFiles/cmTC_764a9.dir/CMakeCXXCompilerABI.cpp.o]
-        ignore line: [/usr/bin/c++   -v -o CMakeFiles/cmTC_764a9.dir/CMakeCXXCompilerABI.cpp.o -c /usr/share/cmake/Modules/CMakeCXXCompilerABI.cpp]
+        ignore line: [Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/make -f Makefile cmTC_c346a/fast]
+        ignore line: [/usr/bin/make  -f CMakeFiles/cmTC_c346a.dir/build.make CMakeFiles/cmTC_c346a.dir/build]
+        ignore line: [make[1]: Entering directory '/home/laradev/backup/netiptv/build/linux/x64/debug/mimalloc/out/release/CMakeFiles/CMakeScratch/TryCompile-ft2XnO']
+        ignore line: [Building CXX object CMakeFiles/cmTC_c346a.dir/CMakeCXXCompilerABI.cpp.o]
+        ignore line: [/usr/bin/c++   -v -o CMakeFiles/cmTC_c346a.dir/CMakeCXXCompilerABI.cpp.o -c /usr/share/cmake/Modules/CMakeCXXCompilerABI.cpp]
         ignore line: [Using built-in specs.]
         ignore line: [COLLECT_GCC=/usr/bin/c++]
         ignore line: [Target: x86_64-pc-linux-gnu]
@@ -1886,8 +1790,8 @@ events:
         ignore line: [Thread model: posix]
         ignore line: [Supported LTO compression algorithms: zlib zstd]
         ignore line: [gcc version 15.2.1 20251112 (GCC) ]
-        ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_764a9.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_764a9.dir/']
-        ignore line: [ /usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/cc1plus -quiet -v -D_GNU_SOURCE /usr/share/cmake/Modules/CMakeCXXCompilerABI.cpp -quiet -dumpdir CMakeFiles/cmTC_764a9.dir/ -dumpbase CMakeCXXCompilerABI.cpp.cpp -dumpbase-ext .cpp -mtune=generic -march=x86-64 -version -o /tmp/ccjbHEQe.s]
+        ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_c346a.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_c346a.dir/']
+        ignore line: [ /usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/cc1plus -quiet -v -D_GNU_SOURCE /usr/share/cmake/Modules/CMakeCXXCompilerABI.cpp -quiet -dumpdir CMakeFiles/cmTC_c346a.dir/ -dumpbase CMakeCXXCompilerABI.cpp.cpp -dumpbase-ext .cpp -mtune=generic -march=x86-64 -version -o /tmp/ccU4d1Aj.s]
         ignore line: [GNU C++17 (GCC) version 15.2.1 20251112 (x86_64-pc-linux-gnu)]
         ignore line: [	compiled by GNU C version 15.2.1 20251112  GMP version 6.3.0  MPFR version 4.2.2  MPC version 1.3.1  isl version isl-0.27-GMP]
         ignore line: []
@@ -1904,14 +1808,14 @@ events:
         ignore line: [ /usr/include]
         ignore line: [End of search list.]
         ignore line: [Compiler executable checksum: 4f062beaae229dc32234f13ba259a70e]
-        ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_764a9.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_764a9.dir/']
-        ignore line: [ as -v --64 -o CMakeFiles/cmTC_764a9.dir/CMakeCXXCompilerABI.cpp.o /tmp/ccjbHEQe.s]
+        ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_c346a.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_c346a.dir/']
+        ignore line: [ as -v --64 -o CMakeFiles/cmTC_c346a.dir/CMakeCXXCompilerABI.cpp.o /tmp/ccU4d1Aj.s]
         ignore line: [GNU assembler version 2.45.1 (x86_64-pc-linux-gnu) using BFD version (GNU Binutils) 2.45.1]
         ignore line: [COMPILER_PATH=/usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/:/usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/:/usr/lib/gcc/x86_64-pc-linux-gnu/:/usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/:/usr/lib/gcc/x86_64-pc-linux-gnu/]
         ignore line: [LIBRARY_PATH=/usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/:/usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/../../../../lib/:/lib/../lib/:/usr/lib/../lib/:/usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/../../../:/lib/:/usr/lib/]
-        ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_764a9.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_764a9.dir/CMakeCXXCompilerABI.cpp.']
-        ignore line: [Linking CXX executable cmTC_764a9]
-        ignore line: [/usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_764a9.dir/link.txt --verbose=1]
+        ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_c346a.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_c346a.dir/CMakeCXXCompilerABI.cpp.']
+        ignore line: [Linking CXX executable cmTC_c346a]
+        ignore line: [/usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_c346a.dir/link.txt --verbose=1]
         ignore line: [Using built-in specs.]
         ignore line: [COLLECT_GCC=/usr/bin/c++]
         ignore line: [COLLECT_LTO_WRAPPER=/usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/lto-wrapper]
@@ -1922,13 +1826,13 @@ events:
         ignore line: [gcc version 15.2.1 20251112 (GCC) ]
         ignore line: [COMPILER_PATH=/usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/:/usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/:/usr/lib/gcc/x86_64-pc-linux-gnu/:/usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/:/usr/lib/gcc/x86_64-pc-linux-gnu/]
         ignore line: [LIBRARY_PATH=/usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/:/usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/../../../../lib/:/lib/../lib/:/usr/lib/../lib/:/usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/../../../:/lib/:/usr/lib/]
-        ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'cmTC_764a9' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' 'cmTC_764a9.']
-        link line: [ /usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/collect2 -plugin /usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/liblto_plugin.so -plugin-opt=/usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/lto-wrapper -plugin-opt=-fresolution=/tmp/cctBrQId.res -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc --build-id --eh-frame-hdr --hash-style=gnu -m elf_x86_64 -dynamic-linker /lib64/ld-linux-x86-64.so.2 -pie -o cmTC_764a9 /usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/../../../../lib/Scrt1.o /usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/../../../../lib/crti.o /usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/crtbeginS.o -L/usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1 -L/usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/../../../../lib -L/lib/../lib -L/usr/lib/../lib -L/usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/../../.. -L/lib -L/usr/lib -v CMakeFiles/cmTC_764a9.dir/CMakeCXXCompilerABI.cpp.o -lstdc++ -lm -lgcc_s -lgcc -lc -lgcc_s -lgcc /usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/crtendS.o /usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/../../../../lib/crtn.o]
+        ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'cmTC_c346a' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' 'cmTC_c346a.']
+        link line: [ /usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/collect2 -plugin /usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/liblto_plugin.so -plugin-opt=/usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/lto-wrapper -plugin-opt=-fresolution=/tmp/cczq5kSc.res -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc --build-id --eh-frame-hdr --hash-style=gnu -m elf_x86_64 -dynamic-linker /lib64/ld-linux-x86-64.so.2 -pie -o cmTC_c346a /usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/../../../../lib/Scrt1.o /usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/../../../../lib/crti.o /usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/crtbeginS.o -L/usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1 -L/usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/../../../../lib -L/lib/../lib -L/usr/lib/../lib -L/usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/../../.. -L/lib -L/usr/lib -v CMakeFiles/cmTC_c346a.dir/CMakeCXXCompilerABI.cpp.o -lstdc++ -lm -lgcc_s -lgcc -lc -lgcc_s -lgcc /usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/crtendS.o /usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/../../../../lib/crtn.o]
           arg [/usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/collect2] ==> ignore
           arg [-plugin] ==> ignore
           arg [/usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/liblto_plugin.so] ==> ignore
           arg [-plugin-opt=/usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/lto-wrapper] ==> ignore
-          arg [-plugin-opt=-fresolution=/tmp/cctBrQId.res] ==> ignore
+          arg [-plugin-opt=-fresolution=/tmp/cczq5kSc.res] ==> ignore
           arg [-plugin-opt=-pass-through=-lgcc_s] ==> ignore
           arg [-plugin-opt=-pass-through=-lgcc] ==> ignore
           arg [-plugin-opt=-pass-through=-lc] ==> ignore
@@ -1943,7 +1847,7 @@ events:
           arg [/lib64/ld-linux-x86-64.so.2] ==> ignore
           arg [-pie] ==> ignore
           arg [-o] ==> ignore
-          arg [cmTC_764a9] ==> ignore
+          arg [cmTC_c346a] ==> ignore
           arg [/usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/../../../../lib/Scrt1.o] ==> obj [/usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/../../../../lib/Scrt1.o]
           arg [/usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/../../../../lib/crti.o] ==> obj [/usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/../../../../lib/crti.o]
           arg [/usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/crtbeginS.o] ==> obj [/usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/crtbeginS.o]
@@ -1955,7 +1859,7 @@ events:
           arg [-L/lib] ==> dir [/lib]
           arg [-L/usr/lib] ==> dir [/usr/lib]
           arg [-v] ==> ignore
-          arg [CMakeFiles/cmTC_764a9.dir/CMakeCXXCompilerABI.cpp.o] ==> ignore
+          arg [CMakeFiles/cmTC_c346a.dir/CMakeCXXCompilerABI.cpp.o] ==> ignore
           arg [-lstdc++] ==> lib [stdc++]
           arg [-lm] ==> lib [m]
           arg [-lgcc_s] ==> lib [gcc_s]
@@ -1966,7 +1870,7 @@ events:
           arg [/usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/crtendS.o] ==> obj [/usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/crtendS.o]
           arg [/usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/../../../../lib/crtn.o] ==> obj [/usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/../../../../lib/crtn.o]
         ignore line: [collect2 version 15.2.1 20251112]
-        ignore line: [/usr/bin/ld -plugin /usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/liblto_plugin.so -plugin-opt=/usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/lto-wrapper -plugin-opt=-fresolution=/tmp/cctBrQId.res -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc --build-id --eh-frame-hdr --hash-style=gnu -m elf_x86_64 -dynamic-linker /lib64/ld-linux-x86-64.so.2 -pie -o cmTC_764a9 /usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/../../../../lib/Scrt1.o /usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/../../../../lib/crti.o /usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/crtbeginS.o -L/usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1 -L/usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/../../../../lib -L/lib/../lib -L/usr/lib/../lib -L/usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/../../.. -L/lib -L/usr/lib -v CMakeFiles/cmTC_764a9.dir/CMakeCXXCompilerABI.cpp.o -lstdc++ -lm -lgcc_s -lgcc -lc -lgcc_s -lgcc /usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/crtendS.o /usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/../../../../lib/crtn.o]
+        ignore line: [/usr/bin/ld -plugin /usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/liblto_plugin.so -plugin-opt=/usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/lto-wrapper -plugin-opt=-fresolution=/tmp/cczq5kSc.res -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc --build-id --eh-frame-hdr --hash-style=gnu -m elf_x86_64 -dynamic-linker /lib64/ld-linux-x86-64.so.2 -pie -o cmTC_c346a /usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/../../../../lib/Scrt1.o /usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/../../../../lib/crti.o /usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/crtbeginS.o -L/usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1 -L/usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/../../../../lib -L/lib/../lib -L/usr/lib/../lib -L/usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/../../.. -L/lib -L/usr/lib -v CMakeFiles/cmTC_c346a.dir/CMakeCXXCompilerABI.cpp.o -lstdc++ -lm -lgcc_s -lgcc -lc -lgcc_s -lgcc /usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/crtendS.o /usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/../../../../lib/crtn.o]
         linker tool for 'CXX': /usr/bin/ld
         collapse obj [/usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/../../../../lib/Scrt1.o] ==> [/usr/lib/Scrt1.o]
         collapse obj [/usr/lib/gcc/x86_64-pc-linux-gnu/15.2.1/../../../../lib/crti.o] ==> [/usr/lib/crti.o]
@@ -2012,19 +1916,16 @@ events:
     names:
       - "pthread"
     candidate_directories:
-      - "/home/zerobug/.local/bin/"
-      - "/home/zerobug/.config/composer/vendor/bin/"
-      - "/home/zerobug/.flutter/bin/"
-      - "/home/zerobug/.local/share/mise/installs/java/25.0.1/bin/"
-      - "/home/zerobug/.local/share/mise/installs/node/24.11.1/bin/"
-      - "/home/zerobug/.local/share/omarchy/bin/"
+      - "/home/laradev/development/flutter/bin/"
+      - "/home/laradev/.config/composer/vendor/bin/"
+      - "/home/laradev/.local/share/mise/installs/dotnet/10.0.100/"
+      - "/home/laradev/.local/share/mise/installs/dotnet/10.0.100/shared/"
+      - "/home/laradev/.local/share/mise/installs/java/25.0.1/bin/"
+      - "/home/laradev/.local/share/mise/installs/node/24.11.1/bin/"
+      - "/home/laradev/.local/share/omarchy/bin/"
       - "/usr/local/sbin/"
       - "/usr/local/bin/"
       - "/usr/bin/"
-      - "/opt/android-sdk/cmdline-tools/latest/bin/"
-      - "/opt/android-sdk/platform-tools/"
-      - "/opt/android-sdk/tools/"
-      - "/opt/android-sdk/tools/bin/"
       - "/usr/lib/jvm/default/bin/"
       - "/usr/bin/site_perl/"
       - "/usr/bin/vendor_perl/"
@@ -2042,19 +1943,16 @@ events:
       - "/opt/"
       - "/usr/lib/X11/"
     searched_directories:
-      - "/home/zerobug/.local/bin/"
-      - "/home/zerobug/.config/composer/vendor/bin/"
-      - "/home/zerobug/.flutter/bin/"
-      - "/home/zerobug/.local/share/mise/installs/java/25.0.1/bin/"
-      - "/home/zerobug/.local/share/mise/installs/node/24.11.1/bin/"
-      - "/home/zerobug/.local/share/omarchy/bin/"
+      - "/home/laradev/development/flutter/bin/"
+      - "/home/laradev/.config/composer/vendor/bin/"
+      - "/home/laradev/.local/share/mise/installs/dotnet/10.0.100/"
+      - "/home/laradev/.local/share/mise/installs/dotnet/10.0.100/shared/"
+      - "/home/laradev/.local/share/mise/installs/java/25.0.1/bin/"
+      - "/home/laradev/.local/share/mise/installs/node/24.11.1/bin/"
+      - "/home/laradev/.local/share/omarchy/bin/"
       - "/usr/local/sbin/"
       - "/usr/local/bin/"
       - "/usr/bin/"
-      - "/opt/android-sdk/cmdline-tools/latest/bin/"
-      - "/opt/android-sdk/platform-tools/"
-      - "/opt/android-sdk/tools/"
-      - "/opt/android-sdk/tools/bin/"
       - "/usr/lib/jvm/default/bin/"
       - "/usr/bin/site_perl/"
       - "/usr/bin/vendor_perl/"
@@ -2064,19 +1962,19 @@ events:
     found: "/usr/lib/libpthread.a"
     search_context:
       ENV{PATH}:
-        - "/home/zerobug/.local/bin"
-        - "/home/zerobug/.config/composer/vendor/bin"
-        - "/home/zerobug/.flutter/bin"
-        - "/home/zerobug/.local/share/mise/installs/java/25.0.1/bin"
-        - "/home/zerobug/.local/share/mise/installs/node/24.11.1/bin"
-        - "/home/zerobug/.local/share/omarchy/bin/"
+        - "/home/laradev/development/flutter/bin"
+        - "/home/laradev/.config/composer/vendor/bin"
+        - "/home/laradev/.config/composer/vendor/bin"
+        - "/home/laradev/.config/composer/vendor/bin"
+        - "/home/laradev/.config/composer/vendor/bin"
+        - "/home/laradev/.local/share/mise/installs/dotnet/10.0.100/"
+        - "/home/laradev/.local/share/mise/installs/dotnet/10.0.100/shared"
+        - "/home/laradev/.local/share/mise/installs/java/25.0.1/bin"
+        - "/home/laradev/.local/share/mise/installs/node/24.11.1/bin"
+        - "/home/laradev/.local/share/omarchy/bin"
         - "/usr/local/sbin"
         - "/usr/local/bin"
         - "/usr/bin"
-        - "/opt/android-sdk/cmdline-tools/latest/bin"
-        - "/opt/android-sdk/platform-tools"
-        - "/opt/android-sdk/tools"
-        - "/opt/android-sdk/tools/bin"
         - "/usr/lib/jvm/default/bin"
         - "/usr/bin/site_perl"
         - "/usr/bin/vendor_perl"
@@ -2111,19 +2009,16 @@ events:
     names:
       - "rt"
     candidate_directories:
-      - "/home/zerobug/.local/bin/"
-      - "/home/zerobug/.config/composer/vendor/bin/"
-      - "/home/zerobug/.flutter/bin/"
-      - "/home/zerobug/.local/share/mise/installs/java/25.0.1/bin/"
-      - "/home/zerobug/.local/share/mise/installs/node/24.11.1/bin/"
-      - "/home/zerobug/.local/share/omarchy/bin/"
+      - "/home/laradev/development/flutter/bin/"
+      - "/home/laradev/.config/composer/vendor/bin/"
+      - "/home/laradev/.local/share/mise/installs/dotnet/10.0.100/"
+      - "/home/laradev/.local/share/mise/installs/dotnet/10.0.100/shared/"
+      - "/home/laradev/.local/share/mise/installs/java/25.0.1/bin/"
+      - "/home/laradev/.local/share/mise/installs/node/24.11.1/bin/"
+      - "/home/laradev/.local/share/omarchy/bin/"
       - "/usr/local/sbin/"
       - "/usr/local/bin/"
       - "/usr/bin/"
-      - "/opt/android-sdk/cmdline-tools/latest/bin/"
-      - "/opt/android-sdk/platform-tools/"
-      - "/opt/android-sdk/tools/"
-      - "/opt/android-sdk/tools/bin/"
       - "/usr/lib/jvm/default/bin/"
       - "/usr/bin/site_perl/"
       - "/usr/bin/vendor_perl/"
@@ -2141,19 +2036,16 @@ events:
       - "/opt/"
       - "/usr/lib/X11/"
     searched_directories:
-      - "/home/zerobug/.local/bin/"
-      - "/home/zerobug/.config/composer/vendor/bin/"
-      - "/home/zerobug/.flutter/bin/"
-      - "/home/zerobug/.local/share/mise/installs/java/25.0.1/bin/"
-      - "/home/zerobug/.local/share/mise/installs/node/24.11.1/bin/"
-      - "/home/zerobug/.local/share/omarchy/bin/"
+      - "/home/laradev/development/flutter/bin/"
+      - "/home/laradev/.config/composer/vendor/bin/"
+      - "/home/laradev/.local/share/mise/installs/dotnet/10.0.100/"
+      - "/home/laradev/.local/share/mise/installs/dotnet/10.0.100/shared/"
+      - "/home/laradev/.local/share/mise/installs/java/25.0.1/bin/"
+      - "/home/laradev/.local/share/mise/installs/node/24.11.1/bin/"
+      - "/home/laradev/.local/share/omarchy/bin/"
       - "/usr/local/sbin/"
       - "/usr/local/bin/"
       - "/usr/bin/"
-      - "/opt/android-sdk/cmdline-tools/latest/bin/"
-      - "/opt/android-sdk/platform-tools/"
-      - "/opt/android-sdk/tools/"
-      - "/opt/android-sdk/tools/bin/"
       - "/usr/lib/jvm/default/bin/"
       - "/usr/bin/site_perl/"
       - "/usr/bin/vendor_perl/"
@@ -2163,19 +2055,19 @@ events:
     found: "/usr/lib/librt.a"
     search_context:
       ENV{PATH}:
-        - "/home/zerobug/.local/bin"
-        - "/home/zerobug/.config/composer/vendor/bin"
-        - "/home/zerobug/.flutter/bin"
-        - "/home/zerobug/.local/share/mise/installs/java/25.0.1/bin"
-        - "/home/zerobug/.local/share/mise/installs/node/24.11.1/bin"
-        - "/home/zerobug/.local/share/omarchy/bin/"
+        - "/home/laradev/development/flutter/bin"
+        - "/home/laradev/.config/composer/vendor/bin"
+        - "/home/laradev/.config/composer/vendor/bin"
+        - "/home/laradev/.config/composer/vendor/bin"
+        - "/home/laradev/.config/composer/vendor/bin"
+        - "/home/laradev/.local/share/mise/installs/dotnet/10.0.100/"
+        - "/home/laradev/.local/share/mise/installs/dotnet/10.0.100/shared"
+        - "/home/laradev/.local/share/mise/installs/java/25.0.1/bin"
+        - "/home/laradev/.local/share/mise/installs/node/24.11.1/bin"
+        - "/home/laradev/.local/share/omarchy/bin"
         - "/usr/local/sbin"
         - "/usr/local/bin"
         - "/usr/bin"
-        - "/opt/android-sdk/cmdline-tools/latest/bin"
-        - "/opt/android-sdk/platform-tools"
-        - "/opt/android-sdk/tools"
-        - "/opt/android-sdk/tools/bin"
         - "/usr/lib/jvm/default/bin"
         - "/usr/bin/site_perl"
         - "/usr/bin/vendor_perl"
@@ -2210,19 +2102,16 @@ events:
     names:
       - "atomic"
     candidate_directories:
-      - "/home/zerobug/.local/bin/"
-      - "/home/zerobug/.config/composer/vendor/bin/"
-      - "/home/zerobug/.flutter/bin/"
-      - "/home/zerobug/.local/share/mise/installs/java/25.0.1/bin/"
-      - "/home/zerobug/.local/share/mise/installs/node/24.11.1/bin/"
-      - "/home/zerobug/.local/share/omarchy/bin/"
+      - "/home/laradev/development/flutter/bin/"
+      - "/home/laradev/.config/composer/vendor/bin/"
+      - "/home/laradev/.local/share/mise/installs/dotnet/10.0.100/"
+      - "/home/laradev/.local/share/mise/installs/dotnet/10.0.100/shared/"
+      - "/home/laradev/.local/share/mise/installs/java/25.0.1/bin/"
+      - "/home/laradev/.local/share/mise/installs/node/24.11.1/bin/"
+      - "/home/laradev/.local/share/omarchy/bin/"
       - "/usr/local/sbin/"
       - "/usr/local/bin/"
       - "/usr/bin/"
-      - "/opt/android-sdk/cmdline-tools/latest/bin/"
-      - "/opt/android-sdk/platform-tools/"
-      - "/opt/android-sdk/tools/"
-      - "/opt/android-sdk/tools/bin/"
       - "/usr/lib/jvm/default/bin/"
       - "/usr/bin/site_perl/"
       - "/usr/bin/vendor_perl/"
@@ -2240,19 +2129,16 @@ events:
       - "/opt/"
       - "/usr/lib/X11/"
     searched_directories:
-      - "/home/zerobug/.local/bin/"
-      - "/home/zerobug/.config/composer/vendor/bin/"
-      - "/home/zerobug/.flutter/bin/"
-      - "/home/zerobug/.local/share/mise/installs/java/25.0.1/bin/"
-      - "/home/zerobug/.local/share/mise/installs/node/24.11.1/bin/"
-      - "/home/zerobug/.local/share/omarchy/bin/"
+      - "/home/laradev/development/flutter/bin/"
+      - "/home/laradev/.config/composer/vendor/bin/"
+      - "/home/laradev/.local/share/mise/installs/dotnet/10.0.100/"
+      - "/home/laradev/.local/share/mise/installs/dotnet/10.0.100/shared/"
+      - "/home/laradev/.local/share/mise/installs/java/25.0.1/bin/"
+      - "/home/laradev/.local/share/mise/installs/node/24.11.1/bin/"
+      - "/home/laradev/.local/share/omarchy/bin/"
       - "/usr/local/sbin/"
       - "/usr/local/bin/"
       - "/usr/bin/"
-      - "/opt/android-sdk/cmdline-tools/latest/bin/"
-      - "/opt/android-sdk/platform-tools/"
-      - "/opt/android-sdk/tools/"
-      - "/opt/android-sdk/tools/bin/"
       - "/usr/lib/jvm/default/bin/"
       - "/usr/bin/site_perl/"
       - "/usr/bin/vendor_perl/"
@@ -2262,19 +2148,19 @@ events:
     found: "/usr/lib/libatomic.so"
     search_context:
       ENV{PATH}:
-        - "/home/zerobug/.local/bin"
-        - "/home/zerobug/.config/composer/vendor/bin"
-        - "/home/zerobug/.flutter/bin"
-        - "/home/zerobug/.local/share/mise/installs/java/25.0.1/bin"
-        - "/home/zerobug/.local/share/mise/installs/node/24.11.1/bin"
-        - "/home/zerobug/.local/share/omarchy/bin/"
+        - "/home/laradev/development/flutter/bin"
+        - "/home/laradev/.config/composer/vendor/bin"
+        - "/home/laradev/.config/composer/vendor/bin"
+        - "/home/laradev/.config/composer/vendor/bin"
+        - "/home/laradev/.config/composer/vendor/bin"
+        - "/home/laradev/.local/share/mise/installs/dotnet/10.0.100/"
+        - "/home/laradev/.local/share/mise/installs/dotnet/10.0.100/shared"
+        - "/home/laradev/.local/share/mise/installs/java/25.0.1/bin"
+        - "/home/laradev/.local/share/mise/installs/node/24.11.1/bin"
+        - "/home/laradev/.local/share/omarchy/bin"
         - "/usr/local/sbin"
         - "/usr/local/bin"
         - "/usr/bin"
-        - "/opt/android-sdk/cmdline-tools/latest/bin"
-        - "/opt/android-sdk/platform-tools"
-        - "/opt/android-sdk/tools"
-        - "/opt/android-sdk/tools/bin"
         - "/usr/lib/jvm/default/bin"
         - "/usr/bin/site_perl"
         - "/usr/bin/vendor_perl"

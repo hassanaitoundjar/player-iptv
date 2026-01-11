@@ -1,5 +1,4 @@
 import '../../../../core/exports/app_exports.dart';
-import '../../../home/presentation/widgets/app_sidebar.dart';
 
 class SeriesScreen extends StatefulWidget {
   const SeriesScreen({super.key});
@@ -14,18 +13,23 @@ class _SeriesScreenState extends State<SeriesScreen> {
   final FocusNode _searchFocusNode = FocusNode();
   final ScrollController _categoryScrollController = ScrollController();
   final ScrollController _gridScrollController = ScrollController();
-  
+
   List<CategoryModel> _categories = [];
   List<SeriesModel> _series = [];
   List<SeriesModel> _filteredSeries = [];
-  
+
   bool _isLoading = true;
   String? _selectedCategoryId;
   bool _showFavoritesOnly = false;
-  
+
+  // Caching state
+  final Set<String> _loadedCategoryIds = {};
+  bool _allSeriesLoaded = false;
+
   // Remote control state
   int _focusedSeriesIndex = 0;
-  int _focusedCategoryIndex = -1; // -1 = none, 0 = all, 1 = favorites, 2+ = categories
+  int _focusedCategoryIndex =
+      -1; // -1 = none, 0 = all, 1 = favorites, 2+ = categories
   bool _isSearchFocused = false;
   bool _showSearchClear = false;
   static const int _gridColumns = 6;
@@ -34,29 +38,29 @@ class _SeriesScreenState extends State<SeriesScreen> {
   @override
   void initState() {
     super.initState();
-    
+
     _loadUserInfo();
     _loadContent();
-    
+
     // Listen to search focus changes
     _searchFocusNode.addListener(_onSearchFocusChanged);
-    
+
     // Listen to search text changes
     _searchController.addListener(_onSearchTextChanged);
   }
-  
+
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
     // Set orientation after dependencies are available
     _setOrientation();
   }
-  
+
   void _setOrientation() {
     final mediaQuery = MediaQuery.of(context);
     final shortestSide = mediaQuery.size.shortestSide;
     final isPhone = shortestSide < 600;
-    
+
     if (isPhone) {
       // Force portrait on phones
       SystemChrome.setPreferredOrientations([
@@ -71,7 +75,7 @@ class _SeriesScreenState extends State<SeriesScreen> {
       ]);
     }
   }
-  
+
   void _onSearchTextChanged() {
     setState(() {
       _showSearchClear = _searchController.text.isNotEmpty;
@@ -96,11 +100,11 @@ class _SeriesScreenState extends State<SeriesScreen> {
     ]);
     super.dispose();
   }
-  
+
   bool _isPhone(BuildContext context) {
     return ResponsiveHelper.isPhone(context);
   }
-  
+
   int _getGridColumns(BuildContext context) {
     return ResponsiveHelper.getGridColumns(
       context,
@@ -124,10 +128,10 @@ class _SeriesScreenState extends State<SeriesScreen> {
   Future<void> _loadContent() async {
     // First, try to load from cache
     _loadFromCache();
-    
+
     // Only show loading if we don't have cached data
     final hasCachedData = _series.isNotEmpty || _categories.isNotEmpty;
-    
+
     // Then load fresh data from API (silently if cache exists)
     await _loadFromApi(showLoading: !hasCachedData);
   }
@@ -137,26 +141,37 @@ class _SeriesScreenState extends State<SeriesScreen> {
       // Load categories from cache first (fast)
       final cachedCategories = StorageHelper.getCachedSeriesCategories();
       if (cachedCategories != null) {
-        final hiddenCategoryIds = StorageHelper.getHiddenCategories('series').toSet();
+        final hiddenCategoryIds =
+            StorageHelper.getHiddenCategories('series').toSet();
         final visibleCategories = cachedCategories
-            .where((cat) => !hiddenCategoryIds.contains(cat['category_id']?.toString()))
-              .map((json) => CategoryModel.fromJson(json))
-              .toList();
+            .where((cat) =>
+                !hiddenCategoryIds.contains(cat['category_id']?.toString()))
+            .map((json) => CategoryModel.fromJson(json))
+            .toList();
         setState(() {
           _categories = visibleCategories;
         });
       }
-      
+
       // Load series from cache
       final cachedSeries = StorageHelper.getCachedSeries();
       if (cachedSeries != null && cachedSeries.isNotEmpty) {
-        final hiddenCategoryIds = StorageHelper.getHiddenCategories('series').toSet();
+        final hiddenCategoryIds =
+            StorageHelper.getHiddenCategories('series').toSet();
         final visibleSeries = cachedSeries
-            .where((series) => !hiddenCategoryIds.contains(series['category_id']?.toString()))
-              .map((json) => SeriesModel.fromJson(json))
-              .toList();
+            .where((series) =>
+                !hiddenCategoryIds.contains(series['category_id']?.toString()))
+            .map((json) => SeriesModel.fromJson(json))
+            .toList();
         setState(() {
           _series = visibleSeries;
+
+          // Populate loaded categories from cache
+          _loadedCategoryIds.clear();
+          for (var item in visibleSeries) {
+            _loadedCategoryIds.add(item.categoryId);
+          }
+
           // Show all cached series initially
           _filteredSeries = visibleSeries;
           _isLoading = false;
@@ -169,82 +184,146 @@ class _SeriesScreenState extends State<SeriesScreen> {
 
   Future<void> _loadFromApi({bool showLoading = true}) async {
     if (showLoading && _series.isEmpty) {
-      setState(() {
-        _isLoading = true;
-      });
+      if (mounted) {
+        setState(() {
+          _isLoading = true;
+          // Clear cache trackers on full refresh
+          if (!showLoading) {
+            // If we are refreshing silently or explicitly, we might want to clear loaded flags
+            // to force fresh data. But _loadFromApi is usually 'initial load' or 'refresh'.
+            _loadedCategoryIds.clear();
+            _allSeriesLoaded = false;
+          }
+        });
+      }
     }
-    
+
     try {
       // Load categories first (fast)
       final categories = await _apiService.getSeriesCategories();
-      
+
       // Filter out hidden categories
-      final hiddenCategoryIds = StorageHelper.getHiddenCategories('series').toSet();
-      final visibleCategories = categories.where((cat) => !hiddenCategoryIds.contains(cat.categoryId)).toList();
-      
+      final hiddenCategoryIds =
+          StorageHelper.getHiddenCategories('series').toSet();
+      final visibleCategories = categories
+          .where((cat) => !hiddenCategoryIds.contains(cat.categoryId))
+          .toList();
+
       // Save categories to cache immediately
       await StorageHelper.saveSeriesCategories(
         categories.map((e) => e.toJson()).toList(),
       );
-      
-      setState(() {
-        _categories = visibleCategories;
-      });
-      
+
+      if (mounted) {
+        setState(() {
+          _categories = visibleCategories;
+        });
+      }
+
       // Auto-select and load first category
       if (visibleCategories.isNotEmpty && _selectedCategoryId == null) {
-        await _loadSeriesByCategory(visibleCategories.first.categoryId, showLoading: showLoading);
+        if (mounted) {
+          await _loadSeriesByCategory(visibleCategories.first.categoryId,
+              showLoading: showLoading);
+        }
       } else {
-        setState(() => _isLoading = false);
+        if (mounted) setState(() => _isLoading = false);
       }
     } catch (e) {
-      setState(() => _isLoading = false);
+      if (mounted) setState(() => _isLoading = false);
     }
   }
-  
-  Future<void> _loadSeriesByCategory(String? categoryId, {bool showLoading = true}) async {
-    if (showLoading) {
-      setState(() => _isLoading = true);
+
+  Future<void> _loadSeriesByCategory(String? categoryId,
+      {bool showLoading = true}) async {
+    // Check if we already have data for this category
+    if (categoryId != null) {
+      if (_allSeriesLoaded || _loadedCategoryIds.contains(categoryId)) {
+        setState(() {
+          _selectedCategoryId = categoryId;
+          _isLoading = false;
+          _filteredSeries =
+              _series.where((s) => s.categoryId == categoryId).toList();
+
+          // Reset focus
+          _focusedSeriesIndex = 0;
+          _scrollToFocusedSeries();
+        });
+        return;
+      }
+    } else {
+      // "All" category
+      if (_allSeriesLoaded) {
+        setState(() {
+          _selectedCategoryId = null;
+          _isLoading = false;
+          _filteredSeries = _series;
+
+          // Reset focus
+          _focusedSeriesIndex = 0;
+          _scrollToFocusedSeries();
+        });
+        return;
+      }
     }
-    
+
+    if (showLoading) {
+      if (mounted) setState(() => _isLoading = true);
+    }
+
     try {
       final series = await _apiService.getSeries(categoryId: categoryId);
-      
+
       // Filter out series from hidden categories
-      final hiddenCategoryIds = StorageHelper.getHiddenCategories('series').toSet();
-      final visibleSeries = series.where((s) => !hiddenCategoryIds.contains(s.categoryId)).toList();
-      
-      setState(() {
-        if (categoryId == null) {
-          // "All" category - replace all
-          _series = visibleSeries;
-          _filteredSeries = visibleSeries;
-        } else {
-          // Specific category - merge with existing
-          _series.removeWhere((s) => s.categoryId == categoryId);
-          _series.addAll(visibleSeries);
-          _filteredSeries = visibleSeries;
-        }
-        _selectedCategoryId = categoryId;
-        _isLoading = false;
-        
-        // Reset focus to first series when loading new category
-        _focusedSeriesIndex = 0;
-        _scrollToFocusedSeries();
-      });
-      
+      final hiddenCategoryIds =
+          StorageHelper.getHiddenCategories('series').toSet();
+      final visibleSeries = series
+          .where((s) => !hiddenCategoryIds.contains(s.categoryId))
+          .toList();
+
+      if (mounted) {
+        setState(() {
+          if (categoryId == null) {
+            // "All" category - replace all
+            _series = visibleSeries;
+            _filteredSeries = visibleSeries;
+            _allSeriesLoaded = true;
+
+            // Mark all categories as loaded
+            _loadedCategoryIds.clear();
+            for (var s in visibleSeries) {
+              _loadedCategoryIds.add(s.categoryId);
+            }
+          } else {
+            // Specific category - merge with existing
+            _series.removeWhere((s) => s.categoryId == categoryId);
+            _series.addAll(visibleSeries);
+            _filteredSeries = visibleSeries;
+            _loadedCategoryIds.add(categoryId);
+          }
+          _selectedCategoryId = categoryId;
+          _isLoading = false;
+
+          // Reset focus to first series when loading new category
+          _focusedSeriesIndex = 0;
+          _scrollToFocusedSeries();
+        });
+      }
+
       // Save to cache
       await StorageHelper.saveSeries(
         _series.map((e) => e.toJson()).toList(),
       );
     } catch (e) {
-      setState(() => _isLoading = false);
+      if (mounted) setState(() => _isLoading = false);
     }
   }
 
   int _getFavoriteSeriesCount() {
     final favoriteIds = StorageHelper.getFavorites().toSet();
-    return _series.where((series) => favoriteIds.contains(series.seriesId.toString())).length;
+    return _series
+        .where((series) => favoriteIds.contains(series.seriesId.toString()))
+        .length;
   }
 
   void _filterSeries(String? categoryId, {bool favoritesOnly = false}) {
@@ -256,7 +335,7 @@ class _SeriesScreenState extends State<SeriesScreen> {
         _filteredSeries = _series
             .where((series) => favoriteIds.contains(series.seriesId.toString()))
             .toList();
-        
+
         // Reset focus to first series
         _focusedSeriesIndex = 0;
         _scrollToFocusedSeries();
@@ -264,9 +343,9 @@ class _SeriesScreenState extends State<SeriesScreen> {
       _searchSeries(_searchController.text);
       return;
     }
-    
+
     _showFavoritesOnly = false;
-    
+
     // Always load by category
     _loadSeriesByCategory(categoryId, showLoading: true);
   }
@@ -274,7 +353,7 @@ class _SeriesScreenState extends State<SeriesScreen> {
   void _searchSeries(String query) {
     setState(() {
       List<SeriesModel> baseSeries;
-      
+
       if (_showFavoritesOnly) {
         final favoriteIds = StorageHelper.getFavorites();
         baseSeries = _series
@@ -287,15 +366,16 @@ class _SeriesScreenState extends State<SeriesScreen> {
             .where((series) => series.categoryId == _selectedCategoryId)
             .toList();
       }
-      
+
       if (query.isEmpty) {
         _filteredSeries = baseSeries;
       } else {
         _filteredSeries = baseSeries
-            .where((series) => series.name.toLowerCase().contains(query.toLowerCase()))
+            .where((series) =>
+                series.name.toLowerCase().contains(query.toLowerCase()))
             .toList();
       }
-      
+
       // Reset focus to first series when searching
       _focusedSeriesIndex = 0;
       _scrollToFocusedSeries();
@@ -309,7 +389,8 @@ class _SeriesScreenState extends State<SeriesScreen> {
       onKey: (key) {
         // Handle search input separately
         if (_isSearchFocused) {
-          if (key == LogicalKeyboardKey.arrowDown || key == LogicalKeyboardKey.escape) {
+          if (key == LogicalKeyboardKey.arrowDown ||
+              key == LogicalKeyboardKey.escape) {
             _searchFocusNode.unfocus();
             setState(() {
               _focusedCategoryIndex = 0;
@@ -317,13 +398,13 @@ class _SeriesScreenState extends State<SeriesScreen> {
           }
           return;
         }
-        
+
         // Navigation in category bar
         if (_focusedCategoryIndex >= 0) {
           _handleCategoryNavigation(key);
           return;
         }
-        
+
         // Navigation in series grid
         _handleSeriesGridNavigation(key);
       },
@@ -331,16 +412,19 @@ class _SeriesScreenState extends State<SeriesScreen> {
   }
 
   void _handleCategoryNavigation(LogicalKeyboardKey key) {
-    final totalCategories = 2 + _categories.length; // All + Favorites + categories
-    
+    final totalCategories =
+        2 + _categories.length; // All + Favorites + categories
+
     if (key == LogicalKeyboardKey.arrowLeft) {
       setState(() {
-        _focusedCategoryIndex = (_focusedCategoryIndex - 1).clamp(0, totalCategories - 1);
+        _focusedCategoryIndex =
+            (_focusedCategoryIndex - 1).clamp(0, totalCategories - 1);
         _scrollToFocusedCategory();
       });
     } else if (key == LogicalKeyboardKey.arrowRight) {
       setState(() {
-        _focusedCategoryIndex = (_focusedCategoryIndex + 1).clamp(0, totalCategories - 1);
+        _focusedCategoryIndex =
+            (_focusedCategoryIndex + 1).clamp(0, totalCategories - 1);
         _scrollToFocusedCategory();
       });
     } else if (key == LogicalKeyboardKey.arrowDown) {
@@ -352,17 +436,18 @@ class _SeriesScreenState extends State<SeriesScreen> {
     } else if (key == LogicalKeyboardKey.arrowUp) {
       // Move to search
       _searchFocusNode.requestFocus();
-    } else if (key == LogicalKeyboardKey.select || key == LogicalKeyboardKey.enter) {
+    } else if (key == LogicalKeyboardKey.select ||
+        key == LogicalKeyboardKey.enter) {
       _selectCategory(_focusedCategoryIndex);
     }
   }
 
   void _handleSeriesGridNavigation(LogicalKeyboardKey key) {
     if (_filteredSeries.isEmpty) return;
-    
+
     final columns = _getGridColumns(context);
     final totalSeries = _filteredSeries.length;
-    
+
     // Use helper for grid navigation
     final newIndex = RemoteControlHelper.navigateGrid(
       key: key,
@@ -370,7 +455,7 @@ class _SeriesScreenState extends State<SeriesScreen> {
       totalItems: totalSeries,
       columns: columns,
     );
-    
+
     if (newIndex != null) {
       setState(() {
         _focusedSeriesIndex = newIndex;
@@ -379,13 +464,16 @@ class _SeriesScreenState extends State<SeriesScreen> {
     } else if (key == LogicalKeyboardKey.arrowUp) {
       // Move to category bar when can't go up
       setState(() {
-        _focusedCategoryIndex = _selectedCategoryId == null 
+        _focusedCategoryIndex = _selectedCategoryId == null
             ? (_showFavoritesOnly ? 1 : 0)
-            : _categories.indexWhere((c) => c.categoryId == _selectedCategoryId) + 2;
+            : _categories
+                    .indexWhere((c) => c.categoryId == _selectedCategoryId) +
+                2;
       });
     } else if (RemoteControlHelper.isSelectionKey(key)) {
       _openSeriesEpisodes(_filteredSeries[_focusedSeriesIndex]);
-    } else if (key == LogicalKeyboardKey.keyF || key == LogicalKeyboardKey.mediaRecord) {
+    } else if (key == LogicalKeyboardKey.keyF ||
+        key == LogicalKeyboardKey.mediaRecord) {
       _toggleFavorite(_filteredSeries[_focusedSeriesIndex]);
     } else if (key == LogicalKeyboardKey.keyI) {
       // Info key - show episodes
@@ -409,7 +497,7 @@ class _SeriesScreenState extends State<SeriesScreen> {
 
   void _scrollToFocusedCategory() {
     if (!_categoryScrollController.hasClients) return;
-    
+
     final itemWidth = ResponsiveHelper.getValue(
       context: context,
       phone: 100.0,
@@ -419,7 +507,7 @@ class _SeriesScreenState extends State<SeriesScreen> {
     );
     final padding = ResponsiveHelper.getHorizontalPadding(context);
     final scrollOffset = (_focusedCategoryIndex * itemWidth) - padding;
-    
+
     RemoteControlHelper.smoothScrollTo(
       controller: _categoryScrollController,
       position: scrollOffset,
@@ -430,7 +518,7 @@ class _SeriesScreenState extends State<SeriesScreen> {
 
   void _scrollToFocusedSeries() {
     if (!_gridScrollController.hasClients || _filteredSeries.isEmpty) return;
-    
+
     final columns = _getGridColumns(context);
     final itemHeight = ResponsiveHelper.getValue(
       context: context,
@@ -439,12 +527,13 @@ class _SeriesScreenState extends State<SeriesScreen> {
       laptop: 260.0,
       tv: 280.0,
     );
-    final spacing = ResponsiveHelper.getSpacing(context, phone: 10.0, tablet: 15.0, laptop: 20.0, tv: 24.0);
+    final spacing = ResponsiveHelper.getSpacing(context,
+        phone: 10.0, tablet: 15.0, laptop: 20.0, tv: 24.0);
     final padding = ResponsiveHelper.getVerticalPadding(context);
-    
+
     final currentRow = _focusedSeriesIndex ~/ columns;
     final scrollOffset = (currentRow * (itemHeight + spacing)) - padding;
-    
+
     RemoteControlHelper.smoothScrollTo(
       controller: _gridScrollController,
       position: scrollOffset,
@@ -477,24 +566,14 @@ class _SeriesScreenState extends State<SeriesScreen> {
       child: Scaffold(
         body: Container(
           color: AppTheme.backgroundDark,
-          child: Row(
+          child: Column(
             children: [
-              if (!isPhone) // Hide sidebar on phones
-                const AppSidebar(selectedIndex: 3),
-              
-              // Main Content Area
+              // Top Bar
+              _buildTopBar(isPhone: isPhone),
+
+              // Content
               Expanded(
-                child: Column(
-                  children: [
-                    // Top Bar
-                    _buildTopBar(isPhone: isPhone),
-                    
-                    // Content
-                    Expanded(
-                      child: _isLoading ? _buildLoadingState() : _buildContent(),
-                    ),
-                  ],
-                ),
+                child: _isLoading ? _buildLoadingState() : _buildContent(),
               ),
             ],
           ),
@@ -511,7 +590,7 @@ class _SeriesScreenState extends State<SeriesScreen> {
           color: AppTheme.surfaceDark,
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withOpacity(0.3),
+              color: Colors.black.withValues(alpha: 0.3),
               blurRadius: 4,
               offset: const Offset(0, 2),
             ),
@@ -539,7 +618,14 @@ class _SeriesScreenState extends State<SeriesScreen> {
                     color: Colors.white,
                     size: 16,
                   ),
-                  onPressed: _loadFromApi,
+                  onPressed: () {
+                    // Clear loaded flags to force refresh
+                    setState(() {
+                      _loadedCategoryIds.clear();
+                      _allSeriesLoaded = false;
+                    });
+                    _loadFromApi();
+                  },
                   tooltip: 'Refresh',
                   padding: const EdgeInsets.all(8),
                   constraints: const BoxConstraints(),
@@ -550,7 +636,7 @@ class _SeriesScreenState extends State<SeriesScreen> {
             Container(
               height: 32,
               decoration: BoxDecoration(
-                color: Colors.white.withOpacity(0.1),
+                color: Colors.white.withValues(alpha: 0.1),
                 borderRadius: BorderRadius.circular(8),
               ),
               child: TextField(
@@ -561,7 +647,7 @@ class _SeriesScreenState extends State<SeriesScreen> {
                 decoration: InputDecoration(
                   hintText: 'Search series...',
                   hintStyle: TextStyle(
-                    color: Colors.white.withOpacity(0.5),
+                    color: Colors.white.withValues(alpha: 0.5),
                     fontSize: 12,
                   ),
                   border: InputBorder.none,
@@ -571,14 +657,14 @@ class _SeriesScreenState extends State<SeriesScreen> {
                   ),
                   prefixIcon: Icon(
                     FontAwesomeIcons.magnifyingGlass,
-                    color: Colors.white.withOpacity(0.7),
+                    color: Colors.white.withValues(alpha: 0.7),
                     size: 14,
                   ),
                   suffixIcon: _showSearchClear
                       ? IconButton(
                           icon: Icon(
                             FontAwesomeIcons.xmark,
-                            color: Colors.white.withOpacity(0.7),
+                            color: Colors.white.withValues(alpha: 0.7),
                             size: 12,
                           ),
                           onPressed: () {
@@ -596,17 +682,25 @@ class _SeriesScreenState extends State<SeriesScreen> {
         ),
       );
     }
-    
+
     return AppTopBar(
       title: 'TV Series',
       searchController: _searchController,
       searchHint: 'Search series... (Press Up to focus)',
       onSearchChanged: _searchSeries,
-      onRefresh: _loadFromApi,
+      onRefresh: () {
+        setState(() {
+          _loadedCategoryIds.clear();
+          _allSeriesLoaded = false;
+        });
+        _loadFromApi();
+      },
       searchFocusNode: _searchFocusNode,
+      showBackButton: true,
+      onBack: () => Get.offAllNamed('/home'),
     );
   }
-  
+
   Widget _buildBackButton({bool isPhone = false}) {
     return InkWell(
       onTap: () {
@@ -616,7 +710,7 @@ class _SeriesScreenState extends State<SeriesScreen> {
       child: Container(
         padding: EdgeInsets.all(isPhone ? 6 : 10),
         decoration: BoxDecoration(
-          color: Colors.white.withOpacity(0.1),
+          color: Colors.white.withValues(alpha: 0.1),
           borderRadius: BorderRadius.circular(isPhone ? 6 : 8),
         ),
         child: Icon(
@@ -636,17 +730,16 @@ class _SeriesScreenState extends State<SeriesScreen> {
     if (_series.isEmpty) {
       return _buildEmptyState();
     }
-    
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         // Categories Filter
-        if (_categories.isNotEmpty)
-          _buildCategoryFilter(),
-        
+        if (_categories.isNotEmpty) _buildCategoryFilter(),
+
         // Series Count & Instructions
         _buildSeriesCount(),
-        
+
         // Series Grid
         Expanded(
           child: _filteredSeries.isEmpty
@@ -681,7 +774,7 @@ class _SeriesScreenState extends State<SeriesScreen> {
             isPhone: isPhone,
           ),
           SizedBox(width: isPhone ? 8 : 12),
-          
+
           // Favorites Button
           _buildCategoryChip(
             label: 'Favorites (${_getFavoriteSeriesCount()})',
@@ -692,7 +785,7 @@ class _SeriesScreenState extends State<SeriesScreen> {
             isPhone: isPhone,
           ),
           SizedBox(width: isPhone ? 8 : 12),
-          
+
           // Category Buttons
           ..._categories.asMap().entries.map((entry) {
             final index = entry.key;
@@ -703,7 +796,8 @@ class _SeriesScreenState extends State<SeriesScreen> {
                 label: category.categoryName,
                 isSelected: _selectedCategoryId == category.categoryId,
                 isFocused: _focusedCategoryIndex == index + 2,
-                onTap: () => _filterSeries(category.categoryId, favoritesOnly: false),
+                onTap: () =>
+                    _filterSeries(category.categoryId, favoritesOnly: false),
                 isPhone: isPhone,
               ),
             );
@@ -731,9 +825,11 @@ class _SeriesScreenState extends State<SeriesScreen> {
           vertical: isPhone ? 6 : 10,
         ),
         decoration: BoxDecoration(
-          color: isSelected 
-              ? AppTheme.primaryGreen 
-              : (isFocused ? Colors.white.withOpacity(0.15) : Colors.white.withOpacity(0.05)),
+          color: isSelected
+              ? AppTheme.primaryGreen
+              : (isFocused
+                  ? Colors.white.withValues(alpha: 0.15)
+                  : Colors.white.withValues(alpha: 0.05)),
           borderRadius: BorderRadius.circular(isPhone ? 16 : 20),
           border: Border.all(
             color: isFocused ? AppTheme.primaryGreen : Colors.transparent,
@@ -777,7 +873,7 @@ class _SeriesScreenState extends State<SeriesScreen> {
           Text(
             '${_filteredSeries.length} ${_filteredSeries.length == 1 ? 'Series' : 'Series'}',
             style: TextStyle(
-              color: Colors.white.withOpacity(0.7),
+              color: Colors.white.withValues(alpha: 0.7),
               fontSize: isPhone ? 11 : 14,
               fontWeight: FontWeight.w500,
             ),
@@ -792,8 +888,9 @@ class _SeriesScreenState extends State<SeriesScreen> {
     final columns = _getGridColumns(context);
     final horizontalPadding = ResponsiveHelper.getHorizontalPadding(context);
     final verticalPadding = ResponsiveHelper.getVerticalPadding(context);
-    final spacing = ResponsiveHelper.getSpacing(context, phone: 10.0, tablet: 15.0, laptop: 20.0, tv: 24.0);
-    
+    final spacing = ResponsiveHelper.getSpacing(context,
+        phone: 10.0, tablet: 15.0, laptop: 20.0, tv: 24.0);
+
     return GridView.builder(
       controller: _gridScrollController,
       padding: EdgeInsets.symmetric(
@@ -815,35 +912,37 @@ class _SeriesScreenState extends State<SeriesScreen> {
       itemCount: _filteredSeries.length,
       itemBuilder: (context, index) {
         final series = _filteredSeries[index];
-        final isFocused = !_isSearchFocused && 
-                         _focusedCategoryIndex < 0 && 
-                         _focusedSeriesIndex == index;
+        final isFocused = !_isSearchFocused &&
+            _focusedCategoryIndex < 0 &&
+            _focusedSeriesIndex == index;
         return _buildSeriesCard(series, isFocused, isPhone: isPhone);
       },
     );
   }
 
-  Widget _buildSeriesCard(SeriesModel series, bool isFocused, {bool isPhone = false}) {
+  Widget _buildSeriesCard(SeriesModel series, bool isFocused,
+      {bool isPhone = false}) {
     final isFavorite = StorageHelper.isFavorite(series.seriesId.toString());
-    
+
     return InkWell(
       onTap: () => _openSeriesEpisodes(series),
       borderRadius: BorderRadius.circular(isPhone ? 8 : 12),
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 300),
         curve: Curves.easeOutCubic,
-        transform: Matrix4.identity()..scale(
-          RemoteControlHelper.getFocusScale(
-            isFocused,
-            scale: ResponsiveHelper.getValue(
-              context: context,
-              phone: 1.03,
-              tablet: 1.05,
-              laptop: 1.07,
-              tv: 1.08,
+        transform: Matrix4.identity()
+          ..scale(
+            RemoteControlHelper.getFocusScale(
+              isFocused,
+              scale: ResponsiveHelper.getValue(
+                context: context,
+                phone: 1.03,
+                tablet: 1.05,
+                laptop: 1.07,
+                tv: 1.08,
+              ),
             ),
           ),
-        ),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(isPhone ? 8 : 12),
           border: Border.all(
@@ -896,7 +995,7 @@ class _SeriesScreenState extends State<SeriesScreen> {
                         child: Center(
                           child: Icon(
                             FontAwesomeIcons.clapperboard,
-                            color: Colors.white.withOpacity(0.3),
+                            color: Colors.white.withValues(alpha: 0.3),
                             size: isPhone ? 28 : 40,
                           ),
                         ),
@@ -907,13 +1006,13 @@ class _SeriesScreenState extends State<SeriesScreen> {
                       child: Center(
                         child: Icon(
                           FontAwesomeIcons.clapperboard,
-                          color: Colors.white.withOpacity(0.3),
+                          color: Colors.white.withValues(alpha: 0.3),
                           size: isPhone ? 28 : 40,
                         ),
                       ),
                     ),
             ),
-            
+
             // Gradient Overlay
             Positioned(
               bottom: 0,
@@ -930,7 +1029,7 @@ class _SeriesScreenState extends State<SeriesScreen> {
                     end: Alignment.bottomCenter,
                     colors: [
                       Colors.transparent,
-                      Colors.black.withOpacity(0.9),
+                      Colors.black.withValues(alpha: 0.9),
                     ],
                   ),
                 ),
@@ -946,14 +1045,14 @@ class _SeriesScreenState extends State<SeriesScreen> {
                 ),
               ),
             ),
-            
+
             // Focus Indicator (Episodes Icon)
             if (isFocused)
               Center(
                 child: Container(
                   padding: EdgeInsets.all(isPhone ? 10 : 16),
                   decoration: BoxDecoration(
-                    color: AppTheme.primaryGreen.withOpacity(0.9),
+                    color: AppTheme.primaryGreen.withValues(alpha: 0.9),
                     shape: BoxShape.circle,
                   ),
                   child: Icon(
@@ -963,7 +1062,7 @@ class _SeriesScreenState extends State<SeriesScreen> {
                   ),
                 ),
               ),
-            
+
             // Favorite Button
             Positioned(
               top: isPhone ? 4 : 8,
@@ -973,13 +1072,15 @@ class _SeriesScreenState extends State<SeriesScreen> {
                 child: Container(
                   padding: EdgeInsets.all(isPhone ? 4 : 6),
                   decoration: BoxDecoration(
-                    color: isFavorite 
+                    color: isFavorite
                         ? AppTheme.favoriteRed
-                        : Colors.black.withOpacity(0.5),
+                        : Colors.black.withValues(alpha: 0.5),
                     shape: BoxShape.circle,
                   ),
                   child: Icon(
-                    isFavorite ? FontAwesomeIcons.solidHeart : FontAwesomeIcons.heart,
+                    isFavorite
+                        ? FontAwesomeIcons.solidHeart
+                        : FontAwesomeIcons.heart,
                     color: Colors.white,
                     size: isPhone ? 10 : 14,
                   ),

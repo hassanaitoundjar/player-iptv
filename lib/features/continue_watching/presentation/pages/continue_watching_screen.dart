@@ -347,7 +347,7 @@ class _ContinueWatchingScreenState extends State<ContinueWatchingScreen> {
           center: Alignment.topRight,
           radius: 1.5,
           colors: [
-            AppTheme.primaryGreen.withOpacity(0.05),
+            AppTheme.primaryGreen.withValues(alpha: 0.05),
             Colors.transparent,
           ],
         ),
@@ -365,10 +365,10 @@ class _ContinueWatchingScreenState extends State<ContinueWatchingScreen> {
         children: [
           Container(
             decoration: BoxDecoration(
-              color: Colors.white.withOpacity(0.1),
+              color: Colors.white.withValues(alpha: 0.1),
               borderRadius: BorderRadius.circular(isPhone ? 8 : 10),
               border: Border.all(
-                color: Colors.white.withOpacity(0.2),
+                color: Colors.white.withValues(alpha: 0.2),
                 width: 1,
               ),
             ),
@@ -401,7 +401,7 @@ class _ContinueWatchingScreenState extends State<ContinueWatchingScreen> {
             icon: Container(
               padding: EdgeInsets.all(isPhone ? 8 : 10),
               decoration: BoxDecoration(
-                color: Colors.black.withOpacity(0.5),
+                color: Colors.black.withValues(alpha: 0.5),
                 borderRadius: BorderRadius.circular(isPhone ? 8 : 10),
               ),
               child: Icon(
@@ -485,7 +485,7 @@ class _ContinueWatchingScreenState extends State<ContinueWatchingScreen> {
             SizedBox(width: isPhone ? 8 : 12),
             Container(
               decoration: BoxDecoration(
-                color: Colors.black.withOpacity(0.5),
+                color: Colors.black.withValues(alpha: 0.5),
                 borderRadius: BorderRadius.circular(isPhone ? 8 : 10),
               ),
               child: IconButton(
@@ -522,10 +522,10 @@ class _ContinueWatchingScreenState extends State<ContinueWatchingScreen> {
             Container(
               padding: EdgeInsets.all(isPhone ? 30 : 40),
               decoration: BoxDecoration(
-                color: AppTheme.surfaceDark.withOpacity(0.5),
+                color: AppTheme.surfaceDark.withValues(alpha: 0.5),
                 shape: BoxShape.circle,
                 border: Border.all(
-                  color: AppTheme.primaryGreen.withOpacity(0.3),
+                  color: AppTheme.primaryGreen.withValues(alpha: 0.3),
                   width: 2,
                 ),
               ),
@@ -549,7 +549,7 @@ class _ContinueWatchingScreenState extends State<ContinueWatchingScreen> {
               'Videos you start watching will appear here',
               textAlign: TextAlign.center,
               style: TextStyle(
-                color: Colors.white.withOpacity(0.7),
+                color: Colors.white.withValues(alpha: 0.7),
                 fontSize: isPhone ? 13 : 16,
               ),
             ),
@@ -595,14 +595,14 @@ class _ContinueWatchingScreenState extends State<ContinueWatchingScreen> {
         border: Border.all(
           color: isFocused 
               ? AppTheme.primaryGreen 
-              : AppTheme.primaryGreen.withOpacity(0.3),
+              : AppTheme.primaryGreen.withValues(alpha: 0.3),
           width: isFocused ? 3.0 : 1.5,
         ),
         boxShadow: [
           BoxShadow(
             color: isFocused 
-                ? AppTheme.primaryGreen.withOpacity(0.5)
-                : Colors.black.withOpacity(0.3),
+                ? AppTheme.primaryGreen.withValues(alpha: 0.5)
+                : Colors.black.withValues(alpha: 0.3),
             blurRadius: isFocused ? 20 : 10,
             spreadRadius: isFocused ? 2 : 0,
             offset: const Offset(0, 5),
@@ -626,7 +626,7 @@ class _ContinueWatchingScreenState extends State<ContinueWatchingScreen> {
                           begin: Alignment.topLeft,
                           end: Alignment.bottomRight,
                           colors: [
-                            AppTheme.primaryGreen.withOpacity(0.3),
+                            AppTheme.primaryGreen.withValues(alpha: 0.3),
                             AppTheme.surfaceDark,
                           ],
                         ),
@@ -654,7 +654,7 @@ class _ContinueWatchingScreenState extends State<ContinueWatchingScreen> {
                                   end: Alignment.bottomCenter,
                                   colors: [
                                     Colors.transparent,
-                                    Colors.black.withOpacity(0.7),
+                                    Colors.black.withValues(alpha: 0.7),
                                   ],
                                 ),
                               ),
@@ -667,11 +667,11 @@ class _ContinueWatchingScreenState extends State<ContinueWatchingScreen> {
                               child: Container(
                                 padding: EdgeInsets.all(isPhone ? 12 : 16),
                                 decoration: BoxDecoration(
-                                  color: AppTheme.primaryGreen.withOpacity(0.9),
+                                  color: AppTheme.primaryGreen.withValues(alpha: 0.9),
                                   shape: BoxShape.circle,
                                   boxShadow: [
                                     BoxShadow(
-                                      color: AppTheme.primaryGreen.withOpacity(0.3),
+                                      color: AppTheme.primaryGreen.withValues(alpha: 0.3),
                                       blurRadius: 20,
                                       spreadRadius: 5,
                                     ),
@@ -693,7 +693,7 @@ class _ContinueWatchingScreenState extends State<ContinueWatchingScreen> {
                             right: 0,
                             child: Container(
                               height: 4,
-                              color: Colors.white.withOpacity(0.2),
+                              color: Colors.white.withValues(alpha: 0.2),
                               child: FractionallySizedBox(
                                 alignment: Alignment.centerLeft,
                                 widthFactor: progress.clamp(0.0, 1.0),
@@ -716,7 +716,7 @@ class _ContinueWatchingScreenState extends State<ContinueWatchingScreen> {
                               decoration: BoxDecoration(
                                 color: type == 'live' 
                                     ? Colors.red 
-                                    : AppTheme.primaryGreen.withOpacity(0.9),
+                                    : AppTheme.primaryGreen.withValues(alpha: 0.9),
                                 borderRadius: BorderRadius.circular(isPhone ? 6 : 8),
                               ),
                               child: Text(
@@ -741,7 +741,7 @@ class _ContinueWatchingScreenState extends State<ContinueWatchingScreen> {
                                 vertical: isPhone ? 4 : 6,
                               ),
                               decoration: BoxDecoration(
-                                color: Colors.black.withOpacity(0.7),
+                                color: Colors.black.withValues(alpha: 0.7),
                                 borderRadius: BorderRadius.circular(isPhone ? 6 : 8),
                               ),
                               child: Text(
@@ -781,7 +781,7 @@ class _ContinueWatchingScreenState extends State<ContinueWatchingScreen> {
                             IconButton(
                               icon: Icon(
                                 FontAwesomeIcons.xmark,
-                                color: Colors.white.withOpacity(0.6),
+                                color: Colors.white.withValues(alpha: 0.6),
                                 size: isPhone ? 18 : 20,
                               ),
                               onPressed: () => _removeItem(item['id'] ?? item['url'] ?? ''),
@@ -797,14 +797,14 @@ class _ContinueWatchingScreenState extends State<ContinueWatchingScreen> {
                           children: [
                             Icon(
                               FontAwesomeIcons.clock,
-                              color: Colors.white.withOpacity(0.5),
+                              color: Colors.white.withValues(alpha: 0.5),
                               size: isPhone ? 12 : 14,
                             ),
                             SizedBox(width: isPhone ? 6 : 8),
                             Text(
                               _getTimeAgo(lastWatched),
                               style: TextStyle(
-                                color: Colors.white.withOpacity(0.7),
+                                color: Colors.white.withValues(alpha: 0.7),
                                 fontSize: isPhone ? 12 : 14,
                               ),
                             ),
@@ -812,7 +812,7 @@ class _ContinueWatchingScreenState extends State<ContinueWatchingScreen> {
                               SizedBox(width: isPhone ? 12 : 20),
                               Icon(
                                 FontAwesomeIcons.hourglass,
-                                color: Colors.white.withOpacity(0.5),
+                                color: Colors.white.withValues(alpha: 0.5),
                                 size: isPhone ? 12 : 14,
                               ),
                               SizedBox(width: isPhone ? 6 : 8),
@@ -820,7 +820,7 @@ class _ContinueWatchingScreenState extends State<ContinueWatchingScreen> {
                                 child: Text(
                                   '${_formatDuration(duration - position)} left',
                                   style: TextStyle(
-                                    color: Colors.white.withOpacity(0.7),
+                                    color: Colors.white.withValues(alpha: 0.7),
                                     fontSize: isPhone ? 12 : 14,
                                   ),
                                   maxLines: 1,
@@ -895,7 +895,7 @@ class _ContinueWatchingScreenState extends State<ContinueWatchingScreen> {
                           begin: Alignment.topLeft,
                           end: Alignment.bottomRight,
                           colors: [
-                            AppTheme.primaryGreen.withOpacity(0.3),
+                            AppTheme.primaryGreen.withValues(alpha: 0.3),
                             AppTheme.surfaceDark,
                           ],
                         ),
@@ -923,7 +923,7 @@ class _ContinueWatchingScreenState extends State<ContinueWatchingScreen> {
                                   end: Alignment.bottomCenter,
                                   colors: [
                                     Colors.transparent,
-                                    Colors.black.withOpacity(0.7),
+                                    Colors.black.withValues(alpha: 0.7),
                                   ],
                                 ),
                               ),
@@ -936,11 +936,11 @@ class _ContinueWatchingScreenState extends State<ContinueWatchingScreen> {
                               child: Container(
                                 padding: const EdgeInsets.all(16),
                                 decoration: BoxDecoration(
-                                  color: AppTheme.primaryGreen.withOpacity(0.9),
+                                  color: AppTheme.primaryGreen.withValues(alpha: 0.9),
                                   shape: BoxShape.circle,
                                   boxShadow: [
                                     BoxShadow(
-                                      color: AppTheme.primaryGreen.withOpacity(0.3),
+                                      color: AppTheme.primaryGreen.withValues(alpha: 0.3),
                                       blurRadius: 20,
                                       spreadRadius: 5,
                                     ),
@@ -962,7 +962,7 @@ class _ContinueWatchingScreenState extends State<ContinueWatchingScreen> {
                             right: 0,
                             child: Container(
                               height: 4,
-                              color: Colors.white.withOpacity(0.2),
+                              color: Colors.white.withValues(alpha: 0.2),
                               child: FractionallySizedBox(
                                 alignment: Alignment.centerLeft,
                                 widthFactor: progress.clamp(0.0, 1.0),
@@ -982,7 +982,7 @@ class _ContinueWatchingScreenState extends State<ContinueWatchingScreen> {
                               decoration: BoxDecoration(
                                 color: type == 'live' 
                                     ? Colors.red 
-                                    : AppTheme.primaryGreen.withOpacity(0.9),
+                                    : AppTheme.primaryGreen.withValues(alpha: 0.9),
                                 borderRadius: BorderRadius.circular(8),
                               ),
                               child: Text(
@@ -1004,7 +1004,7 @@ class _ContinueWatchingScreenState extends State<ContinueWatchingScreen> {
                             child: Container(
                               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
                               decoration: BoxDecoration(
-                                color: Colors.black.withOpacity(0.7),
+                                color: Colors.black.withValues(alpha: 0.7),
                                 borderRadius: BorderRadius.circular(8),
                               ),
                               child: Text(
@@ -1152,7 +1152,7 @@ class _ContinueWatchingScreenState extends State<ContinueWatchingScreen> {
           children: [
             Icon(
               FontAwesomeIcons.film,
-              color: Colors.white.withOpacity(0.3),
+              color: Colors.white.withValues(alpha: 0.3),
               size: isPhone ? 40 : 48,
             ),
             SizedBox(height: isPhone ? 8 : 12),
@@ -1161,7 +1161,7 @@ class _ContinueWatchingScreenState extends State<ContinueWatchingScreen> {
               child: Text(
                 title,
                 style: TextStyle(
-                  color: Colors.white.withOpacity(0.5),
+                  color: Colors.white.withValues(alpha: 0.5),
                   fontSize: isPhone ? 12 : 14,
                   fontWeight: FontWeight.w600,
                 ),

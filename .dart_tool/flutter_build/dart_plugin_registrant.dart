@@ -6,28 +6,33 @@
 // @dart = 3.5
 
 import 'dart:io'; // flutter_ignore: dart_io_import.
-import 'package:path_provider_android/path_provider_android.dart';
-import 'package:sqflite_android/sqflite_android.dart';
-import 'package:url_launcher_android/url_launcher_android.dart';
-import 'package:webview_flutter_android/webview_flutter_android.dart';
-import 'package:path_provider_foundation/path_provider_foundation.dart';
-import 'package:sqflite_darwin/sqflite_darwin.dart';
-import 'package:url_launcher_ios/url_launcher_ios.dart';
-import 'package:webview_flutter_wkwebview/webview_flutter_wkwebview.dart';
-import 'package:connectivity_plus/connectivity_plus.dart';
-import 'package:package_info_plus/package_info_plus.dart';
-import 'package:path_provider_linux/path_provider_linux.dart';
-import 'package:url_launcher_linux/url_launcher_linux.dart';
-import 'package:wakelock_plus/wakelock_plus.dart';
-import 'package:path_provider_foundation/path_provider_foundation.dart';
-import 'package:sqflite_darwin/sqflite_darwin.dart';
-import 'package:url_launcher_macos/url_launcher_macos.dart';
-import 'package:wakelock_plus/wakelock_plus.dart';
-import 'package:webview_flutter_wkwebview/webview_flutter_wkwebview.dart';
-import 'package:package_info_plus/package_info_plus.dart';
-import 'package:path_provider_windows/path_provider_windows.dart';
-import 'package:url_launcher_windows/url_launcher_windows.dart';
-import 'package:wakelock_plus/wakelock_plus.dart';
+import 'package:path_provider_android/path_provider_android.dart' as path_provider_android;
+import 'package:sqflite_android/sqflite_android.dart' as sqflite_android;
+import 'package:url_launcher_android/url_launcher_android.dart' as url_launcher_android;
+import 'package:video_player_android/video_player_android.dart' as video_player_android;
+import 'package:webview_flutter_android/webview_flutter_android.dart' as webview_flutter_android;
+import 'package:path_provider_foundation/path_provider_foundation.dart' as path_provider_foundation;
+import 'package:sqflite_darwin/sqflite_darwin.dart' as sqflite_darwin;
+import 'package:url_launcher_ios/url_launcher_ios.dart' as url_launcher_ios;
+import 'package:video_player_avfoundation/video_player_avfoundation.dart' as video_player_avfoundation;
+import 'package:webview_flutter_wkwebview/webview_flutter_wkwebview.dart' as webview_flutter_wkwebview;
+import 'package:connectivity_plus/connectivity_plus.dart' as connectivity_plus;
+import 'package:fvp/fvp.dart' as fvp;
+import 'package:package_info_plus/package_info_plus.dart' as package_info_plus;
+import 'package:path_provider_linux/path_provider_linux.dart' as path_provider_linux;
+import 'package:url_launcher_linux/url_launcher_linux.dart' as url_launcher_linux;
+import 'package:wakelock_plus/wakelock_plus.dart' as wakelock_plus;
+import 'package:path_provider_foundation/path_provider_foundation.dart' as path_provider_foundation;
+import 'package:sqflite_darwin/sqflite_darwin.dart' as sqflite_darwin;
+import 'package:url_launcher_macos/url_launcher_macos.dart' as url_launcher_macos;
+import 'package:video_player_avfoundation/video_player_avfoundation.dart' as video_player_avfoundation;
+import 'package:wakelock_plus/wakelock_plus.dart' as wakelock_plus;
+import 'package:webview_flutter_wkwebview/webview_flutter_wkwebview.dart' as webview_flutter_wkwebview;
+import 'package:fvp/fvp.dart' as fvp;
+import 'package:package_info_plus/package_info_plus.dart' as package_info_plus;
+import 'package:path_provider_windows/path_provider_windows.dart' as path_provider_windows;
+import 'package:url_launcher_windows/url_launcher_windows.dart' as url_launcher_windows;
+import 'package:wakelock_plus/wakelock_plus.dart' as wakelock_plus;
 
 @pragma('vm:entry-point')
 class _PluginRegistrant {
@@ -36,7 +41,7 @@ class _PluginRegistrant {
   static void register() {
     if (Platform.isAndroid) {
       try {
-        PathProviderAndroid.registerWith();
+        path_provider_android.PathProviderAndroid.registerWith();
       } catch (err) {
         print(
           '`path_provider_android` threw an error: $err. '
@@ -45,7 +50,7 @@ class _PluginRegistrant {
       }
 
       try {
-        SqfliteAndroid.registerWith();
+        sqflite_android.SqfliteAndroid.registerWith();
       } catch (err) {
         print(
           '`sqflite_android` threw an error: $err. '
@@ -54,7 +59,7 @@ class _PluginRegistrant {
       }
 
       try {
-        UrlLauncherAndroid.registerWith();
+        url_launcher_android.UrlLauncherAndroid.registerWith();
       } catch (err) {
         print(
           '`url_launcher_android` threw an error: $err. '
@@ -63,7 +68,16 @@ class _PluginRegistrant {
       }
 
       try {
-        AndroidWebViewPlatform.registerWith();
+        video_player_android.AndroidVideoPlayer.registerWith();
+      } catch (err) {
+        print(
+          '`video_player_android` threw an error: $err. '
+          'The app may not function as expected until you remove this plugin from pubspec.yaml'
+        );
+      }
+
+      try {
+        webview_flutter_android.AndroidWebViewPlatform.registerWith();
       } catch (err) {
         print(
           '`webview_flutter_android` threw an error: $err. '
@@ -73,7 +87,7 @@ class _PluginRegistrant {
 
     } else if (Platform.isIOS) {
       try {
-        PathProviderFoundation.registerWith();
+        path_provider_foundation.PathProviderFoundation.registerWith();
       } catch (err) {
         print(
           '`path_provider_foundation` threw an error: $err. '
@@ -82,7 +96,7 @@ class _PluginRegistrant {
       }
 
       try {
-        SqfliteDarwin.registerWith();
+        sqflite_darwin.SqfliteDarwin.registerWith();
       } catch (err) {
         print(
           '`sqflite_darwin` threw an error: $err. '
@@ -91,7 +105,7 @@ class _PluginRegistrant {
       }
 
       try {
-        UrlLauncherIOS.registerWith();
+        url_launcher_ios.UrlLauncherIOS.registerWith();
       } catch (err) {
         print(
           '`url_launcher_ios` threw an error: $err. '
@@ -100,7 +114,16 @@ class _PluginRegistrant {
       }
 
       try {
-        WebKitWebViewPlatform.registerWith();
+        video_player_avfoundation.AVFoundationVideoPlayer.registerWith();
+      } catch (err) {
+        print(
+          '`video_player_avfoundation` threw an error: $err. '
+          'The app may not function as expected until you remove this plugin from pubspec.yaml'
+        );
+      }
+
+      try {
+        webview_flutter_wkwebview.WebKitWebViewPlatform.registerWith();
       } catch (err) {
         print(
           '`webview_flutter_wkwebview` threw an error: $err. '
@@ -110,7 +133,7 @@ class _PluginRegistrant {
 
     } else if (Platform.isLinux) {
       try {
-        ConnectivityPlusLinuxPlugin.registerWith();
+        connectivity_plus.ConnectivityPlusLinuxPlugin.registerWith();
       } catch (err) {
         print(
           '`connectivity_plus` threw an error: $err. '
@@ -119,7 +142,16 @@ class _PluginRegistrant {
       }
 
       try {
-        PackageInfoPlusLinuxPlugin.registerWith();
+        fvp.VideoPlayerRegistrant.registerWith();
+      } catch (err) {
+        print(
+          '`fvp` threw an error: $err. '
+          'The app may not function as expected until you remove this plugin from pubspec.yaml'
+        );
+      }
+
+      try {
+        package_info_plus.PackageInfoPlusLinuxPlugin.registerWith();
       } catch (err) {
         print(
           '`package_info_plus` threw an error: $err. '
@@ -128,7 +160,7 @@ class _PluginRegistrant {
       }
 
       try {
-        PathProviderLinux.registerWith();
+        path_provider_linux.PathProviderLinux.registerWith();
       } catch (err) {
         print(
           '`path_provider_linux` threw an error: $err. '
@@ -137,7 +169,7 @@ class _PluginRegistrant {
       }
 
       try {
-        UrlLauncherLinux.registerWith();
+        url_launcher_linux.UrlLauncherLinux.registerWith();
       } catch (err) {
         print(
           '`url_launcher_linux` threw an error: $err. '
@@ -146,7 +178,7 @@ class _PluginRegistrant {
       }
 
       try {
-        WakelockPlusLinuxPlugin.registerWith();
+        wakelock_plus.WakelockPlusLinuxPlugin.registerWith();
       } catch (err) {
         print(
           '`wakelock_plus` threw an error: $err. '
@@ -156,7 +188,7 @@ class _PluginRegistrant {
 
     } else if (Platform.isMacOS) {
       try {
-        PathProviderFoundation.registerWith();
+        path_provider_foundation.PathProviderFoundation.registerWith();
       } catch (err) {
         print(
           '`path_provider_foundation` threw an error: $err. '
@@ -165,7 +197,7 @@ class _PluginRegistrant {
       }
 
       try {
-        SqfliteDarwin.registerWith();
+        sqflite_darwin.SqfliteDarwin.registerWith();
       } catch (err) {
         print(
           '`sqflite_darwin` threw an error: $err. '
@@ -174,7 +206,7 @@ class _PluginRegistrant {
       }
 
       try {
-        UrlLauncherMacOS.registerWith();
+        url_launcher_macos.UrlLauncherMacOS.registerWith();
       } catch (err) {
         print(
           '`url_launcher_macos` threw an error: $err. '
@@ -183,7 +215,16 @@ class _PluginRegistrant {
       }
 
       try {
-        WakelockPlusMacOSPlugin.registerWith();
+        video_player_avfoundation.AVFoundationVideoPlayer.registerWith();
+      } catch (err) {
+        print(
+          '`video_player_avfoundation` threw an error: $err. '
+          'The app may not function as expected until you remove this plugin from pubspec.yaml'
+        );
+      }
+
+      try {
+        wakelock_plus.WakelockPlusMacOSPlugin.registerWith();
       } catch (err) {
         print(
           '`wakelock_plus` threw an error: $err. '
@@ -192,7 +233,7 @@ class _PluginRegistrant {
       }
 
       try {
-        WebKitWebViewPlatform.registerWith();
+        webview_flutter_wkwebview.WebKitWebViewPlatform.registerWith();
       } catch (err) {
         print(
           '`webview_flutter_wkwebview` threw an error: $err. '
@@ -202,7 +243,16 @@ class _PluginRegistrant {
 
     } else if (Platform.isWindows) {
       try {
-        PackageInfoPlusWindowsPlugin.registerWith();
+        fvp.VideoPlayerRegistrant.registerWith();
+      } catch (err) {
+        print(
+          '`fvp` threw an error: $err. '
+          'The app may not function as expected until you remove this plugin from pubspec.yaml'
+        );
+      }
+
+      try {
+        package_info_plus.PackageInfoPlusWindowsPlugin.registerWith();
       } catch (err) {
         print(
           '`package_info_plus` threw an error: $err. '
@@ -211,7 +261,7 @@ class _PluginRegistrant {
       }
 
       try {
-        PathProviderWindows.registerWith();
+        path_provider_windows.PathProviderWindows.registerWith();
       } catch (err) {
         print(
           '`path_provider_windows` threw an error: $err. '
@@ -220,7 +270,7 @@ class _PluginRegistrant {
       }
 
       try {
-        UrlLauncherWindows.registerWith();
+        url_launcher_windows.UrlLauncherWindows.registerWith();
       } catch (err) {
         print(
           '`url_launcher_windows` threw an error: $err. '
@@ -229,7 +279,7 @@ class _PluginRegistrant {
       }
 
       try {
-        WakelockPlusWindowsPlugin.registerWith();
+        wakelock_plus.WakelockPlusWindowsPlugin.registerWith();
       } catch (err) {
         print(
           '`wakelock_plus` threw an error: $err. '

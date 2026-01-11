@@ -248,7 +248,7 @@ class _MenuScreenState extends State<MenuScreen> {
           center: Alignment.topRight,
           radius: 1.5,
           colors: [
-            AppTheme.primaryGreen.withOpacity(0.05),
+            AppTheme.primaryGreen.withValues(alpha: 0.05),
             Colors.transparent,
           ],
         ),
@@ -271,15 +271,15 @@ class _MenuScreenState extends State<MenuScreen> {
         Container(
           padding: EdgeInsets.all(isMobile ? (isSmallScreen ? 12 : 14).toDouble() : 16.0),
           decoration: BoxDecoration(
-            color: AppTheme.primaryGreen.withOpacity(0.1),
+            color: AppTheme.primaryGreen.withValues(alpha: 0.1),
             shape: BoxShape.circle,
             border: Border.all(
-              color: AppTheme.primaryGreen.withOpacity(0.3),
+              color: AppTheme.primaryGreen.withValues(alpha: 0.3),
               width: 2,
             ),
             boxShadow: [
               BoxShadow(
-                color: AppTheme.primaryGreen.withOpacity(0.2),
+                color: AppTheme.primaryGreen.withValues(alpha: 0.2),
                 blurRadius: 20,
                 spreadRadius: 2,
               ),
@@ -311,7 +311,7 @@ class _MenuScreenState extends State<MenuScreen> {
           'Premium IPTV Experience',
           textAlign: TextAlign.center,
           style: TextStyle(
-            color: Colors.white.withOpacity(0.7),
+            color: Colors.white.withValues(alpha: 0.7),
             fontSize: subtitleSize,
             fontWeight: FontWeight.w500,
             letterSpacing: 0.5,
@@ -485,7 +485,7 @@ class _MenuScreenState extends State<MenuScreen> {
               borderRadius: BorderRadius.circular(16),
               focusColor: Colors.transparent,
               hoverColor: Colors.transparent,
-              splashColor: color.withOpacity(0.1),
+              splashColor: color.withValues(alpha: 0.1),
               child: ClipRRect(
                 borderRadius: BorderRadius.circular(16),
                 child: BackdropFilter(
@@ -496,18 +496,18 @@ class _MenuScreenState extends State<MenuScreen> {
                     height: cardHeight is num ? cardHeight.toDouble() : cardHeight,
                     decoration: BoxDecoration(
                       color: isFocused 
-                          ? color.withOpacity(0.2)
-                          : AppTheme.surfaceDark.withOpacity(0.9),
+                          ? color.withValues(alpha: 0.2)
+                          : AppTheme.surfaceDark.withValues(alpha: 0.9),
                       borderRadius: BorderRadius.circular(16),
                       border: Border.all(
                         color: isFocused 
-                            ? color.withOpacity(0.8)
-                            : color.withOpacity(0.3),
+                            ? color.withValues(alpha: 0.8)
+                            : color.withValues(alpha: 0.3),
                         width: isFocused ? 3.0 : 1.5,
                       ),
                       boxShadow: [
                         BoxShadow(
-                          color: color.withOpacity(isFocused ? 0.4 : 0.2),
+                          color: color.withValues(alpha: isFocused ? 0.4 : 0.2),
                           blurRadius: isFocused ? 30 : 20,
                           spreadRadius: isFocused ? 5 : 2,
                           offset: const Offset(0, 4),
@@ -522,10 +522,10 @@ class _MenuScreenState extends State<MenuScreen> {
                           duration: const Duration(milliseconds: 200),
                           padding: EdgeInsets.all(isMobile ? (isSmallScreen ? 2.w : 2.5.w) : (isTablet ? 2.w : 10.0)),
                           decoration: BoxDecoration(
-                            color: color.withOpacity(isFocused ? 0.3 : 0.15),
+                            color: color.withValues(alpha: isFocused ? 0.3 : 0.15),
                             shape: BoxShape.circle,
                             border: Border.all(
-                              color: color.withOpacity(isFocused ? 0.8 : 0.4),
+                              color: color.withValues(alpha: isFocused ? 0.8 : 0.4),
                               width: isFocused ? 2.5 : 2,
                             ),
                           ),
@@ -560,7 +560,7 @@ class _MenuScreenState extends State<MenuScreen> {
                             subtitle,
                             textAlign: TextAlign.center,
                             style: TextStyle(
-                              color: Colors.white.withOpacity(isFocused ? 0.9 : 0.7),
+                              color: Colors.white.withValues(alpha: isFocused ? 0.9 : 0.7),
                               fontSize: subtitleFontSize is num ? subtitleFontSize.toDouble() : subtitleFontSize,
                               fontWeight: FontWeight.w500,
                             ),
@@ -606,18 +606,18 @@ class _MenuScreenState extends State<MenuScreen> {
               height: isMobile ? (isSmallScreen ? 5.h : 6.h) : 52,
               decoration: BoxDecoration(
                 color: isFocused 
-                    ? AppTheme.primaryGreen.withOpacity(0.2)
+                    ? AppTheme.primaryGreen.withValues(alpha: 0.2)
                     : Colors.transparent,
                 borderRadius: BorderRadius.circular(12),
                 border: Border.all(
                   color: isFocused 
-                      ? AppTheme.primaryGreen.withOpacity(0.8)
-                      : Colors.white.withOpacity(0.2),
+                      ? AppTheme.primaryGreen.withValues(alpha: 0.8)
+                      : Colors.white.withValues(alpha: 0.2),
                   width: isFocused ? 2.5 : 1.5,
                 ),
                 boxShadow: isFocused ? [
                   BoxShadow(
-                    color: AppTheme.primaryGreen.withOpacity(0.3),
+                    color: AppTheme.primaryGreen.withValues(alpha: 0.3),
                     blurRadius: 20,
                     spreadRadius: 2,
                   ),
@@ -632,14 +632,14 @@ class _MenuScreenState extends State<MenuScreen> {
                   size: isMobile ? 16 : (isTablet ? 18 : 20),
                   color: isFocused 
                       ? Colors.white
-                      : Colors.white.withOpacity(0.9),
+                      : Colors.white.withValues(alpha: 0.9),
                 ),
                 label: Text(
                   'List Playlists',
                   style: TextStyle(
                     color: isFocused 
                         ? Colors.white
-                        : Colors.white.withOpacity(0.9),
+                        : Colors.white.withValues(alpha: 0.9),
                     fontWeight: isFocused ? FontWeight.bold : FontWeight.w600,
                     fontSize: isMobile ? (isSmallScreen ? 14.sp : 15.sp) : 16,
                     letterSpacing: 0.5,
@@ -671,7 +671,7 @@ class _MenuScreenState extends State<MenuScreen> {
         text: TextSpan(
           text: 'By using this application, You must agree to ',
           style: TextStyle(
-            color: Colors.white.withOpacity(0.6),
+            color: Colors.white.withValues(alpha: 0.6),
             fontSize: isMobile ? (isSmallScreen ? 10.sp : 11.sp) : (isTablet ? 12 : 13),
             fontWeight: FontWeight.w400,
           ),

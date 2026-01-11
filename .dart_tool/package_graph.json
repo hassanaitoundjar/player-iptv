@@ -18,6 +18,7 @@
         "flutter_bloc",
         "flutter_rating_bar",
         "font_awesome_flutter",
+        "fvp",
         "get",
         "get_storage",
         "google_fonts",
@@ -32,6 +33,7 @@
         "rxdart",
         "screen_brightness",
         "url_launcher",
+        "video_player",
         "volume_controller",
         "wakelock_plus"
       ],
@@ -43,7 +45,7 @@
     },
     {
       "name": "win32",
-      "version": "5.15.0",
+      "version": "5.10.1",
       "dependencies": [
         "ffi"
       ]
@@ -84,6 +86,33 @@
         "stream_channel",
         "test_api",
         "vector_math"
+      ]
+    },
+    {
+      "name": "video_player",
+      "version": "2.10.1",
+      "dependencies": [
+        "flutter",
+        "html",
+        "video_player_android",
+        "video_player_avfoundation",
+        "video_player_platform_interface",
+        "video_player_web"
+      ]
+    },
+    {
+      "name": "fvp",
+      "version": "0.35.1",
+      "dependencies": [
+        "ffi",
+        "flutter",
+        "http",
+        "logging",
+        "path",
+        "path_provider",
+        "plugin_platform_interface",
+        "video_player",
+        "video_player_platform_interface"
       ]
     },
     {
@@ -136,21 +165,20 @@
     },
     {
       "name": "media_kit_video",
-      "version": "1.2.5",
+      "version": "2.0.1",
       "dependencies": [
         "flutter",
         "media_kit",
         "plugin_platform_interface",
-        "screen_brightness",
         "synchronized",
         "universal_platform",
-        "volume_controller",
-        "wakelock_plus"
+        "wakelock_plus",
+        "web"
       ]
     },
     {
       "name": "media_kit",
-      "version": "1.2.2",
+      "version": "1.2.6",
       "dependencies": [
         "collection",
         "http",
@@ -172,7 +200,7 @@
     },
     {
       "name": "audio_service",
-      "version": "0.18.18",
+      "version": "0.18.17",
       "dependencies": [
         "audio_service_platform_interface",
         "audio_service_web",
@@ -206,7 +234,7 @@
     },
     {
       "name": "url_launcher",
-      "version": "6.3.2",
+      "version": "6.3.1",
       "dependencies": [
         "flutter",
         "url_launcher_android",
@@ -297,7 +325,7 @@
     },
     {
       "name": "google_fonts",
-      "version": "6.3.2",
+      "version": "6.3.0",
       "dependencies": [
         "crypto",
         "flutter",
@@ -334,7 +362,7 @@
     },
     {
       "name": "font_awesome_flutter",
-      "version": "10.12.0",
+      "version": "10.7.0",
       "dependencies": [
         "flutter"
       ]
@@ -358,7 +386,7 @@
     },
     {
       "name": "ffi",
-      "version": "2.1.4",
+      "version": "2.1.3",
       "dependencies": []
     },
     {
@@ -401,7 +429,7 @@
     },
     {
       "name": "checked_yaml",
-      "version": "2.0.4",
+      "version": "2.0.3",
       "dependencies": [
         "json_annotation",
         "source_span",
@@ -427,7 +455,7 @@
     },
     {
       "name": "meta",
-      "version": "1.16.0",
+      "version": "1.17.0",
       "dependencies": []
     },
     {
@@ -484,7 +512,7 @@
     },
     {
       "name": "test_api",
-      "version": "0.7.6",
+      "version": "0.7.7",
       "dependencies": [
         "async",
         "boolean_selector",
@@ -496,6 +524,82 @@
         "string_scanner",
         "term_glyph"
       ]
+    },
+    {
+      "name": "video_player_web",
+      "version": "2.4.0",
+      "dependencies": [
+        "flutter",
+        "flutter_web_plugins",
+        "video_player_platform_interface",
+        "web"
+      ]
+    },
+    {
+      "name": "video_player_platform_interface",
+      "version": "6.6.0",
+      "dependencies": [
+        "flutter",
+        "plugin_platform_interface"
+      ]
+    },
+    {
+      "name": "video_player_avfoundation",
+      "version": "2.8.8",
+      "dependencies": [
+        "flutter",
+        "video_player_platform_interface"
+      ]
+    },
+    {
+      "name": "video_player_android",
+      "version": "2.8.22",
+      "dependencies": [
+        "flutter",
+        "video_player_platform_interface"
+      ]
+    },
+    {
+      "name": "html",
+      "version": "0.15.6",
+      "dependencies": [
+        "csslib",
+        "source_span"
+      ]
+    },
+    {
+      "name": "http",
+      "version": "1.6.0",
+      "dependencies": [
+        "async",
+        "http_parser",
+        "meta",
+        "web"
+      ]
+    },
+    {
+      "name": "path_provider",
+      "version": "2.1.5",
+      "dependencies": [
+        "flutter",
+        "path_provider_android",
+        "path_provider_foundation",
+        "path_provider_linux",
+        "path_provider_platform_interface",
+        "path_provider_windows"
+      ]
+    },
+    {
+      "name": "plugin_platform_interface",
+      "version": "2.1.8",
+      "dependencies": [
+        "meta"
+      ]
+    },
+    {
+      "name": "logging",
+      "version": "1.3.0",
+      "dependencies": []
     },
     {
       "name": "nm",
@@ -527,7 +631,7 @@
     },
     {
       "name": "webview_flutter",
-      "version": "4.13.0",
+      "version": "4.10.0",
       "dependencies": [
         "flutter",
         "webview_flutter_android",
@@ -537,7 +641,7 @@
     },
     {
       "name": "webview_flutter_wkwebview",
-      "version": "3.23.3",
+      "version": "3.22.0",
       "dependencies": [
         "flutter",
         "meta",
@@ -547,10 +651,9 @@
     },
     {
       "name": "webview_flutter_android",
-      "version": "4.10.6",
+      "version": "4.3.2",
       "dependencies": [
         "flutter",
-        "meta",
         "webview_flutter_platform_interface"
       ]
     },
@@ -571,7 +674,7 @@
     },
     {
       "name": "http_parser",
-      "version": "4.1.2",
+      "version": "4.0.2",
       "dependencies": [
         "collection",
         "source_span",
@@ -581,7 +684,7 @@
     },
     {
       "name": "async",
-      "version": "2.13.0",
+      "version": "2.11.0",
       "dependencies": [
         "collection",
         "meta"
@@ -626,20 +729,13 @@
       ]
     },
     {
-      "name": "plugin_platform_interface",
-      "version": "2.1.8",
-      "dependencies": [
-        "meta"
-      ]
-    },
-    {
       "name": "universal_platform",
       "version": "1.1.0",
       "dependencies": []
     },
     {
       "name": "synchronized",
-      "version": "3.4.0",
+      "version": "3.3.0+3",
       "dependencies": []
     },
     {
@@ -652,29 +748,11 @@
       ]
     },
     {
-      "name": "uri_parser",
-      "version": "3.0.0",
-      "dependencies": [
-        "path",
-        "safe_local_storage"
-      ]
-    },
-    {
       "name": "safe_local_storage",
       "version": "2.0.1",
       "dependencies": [
         "path",
         "synchronized"
-      ]
-    },
-    {
-      "name": "http",
-      "version": "1.6.0",
-      "dependencies": [
-        "async",
-        "http_parser",
-        "meta",
-        "web"
       ]
     },
     {
@@ -702,7 +780,7 @@
     },
     {
       "name": "audio_session",
-      "version": "0.2.2",
+      "version": "0.1.25",
       "dependencies": [
         "flutter",
         "flutter_web_plugins",
@@ -772,7 +850,7 @@
     },
     {
       "name": "url_launcher_windows",
-      "version": "3.1.5",
+      "version": "3.1.4",
       "dependencies": [
         "flutter",
         "url_launcher_platform_interface"
@@ -780,7 +858,7 @@
     },
     {
       "name": "url_launcher_web",
-      "version": "2.4.1",
+      "version": "2.3.3",
       "dependencies": [
         "flutter",
         "flutter_web_plugins",
@@ -798,14 +876,6 @@
     },
     {
       "name": "url_launcher_macos",
-      "version": "3.2.5",
-      "dependencies": [
-        "flutter",
-        "url_launcher_platform_interface"
-      ]
-    },
-    {
-      "name": "url_launcher_linux",
       "version": "3.2.2",
       "dependencies": [
         "flutter",
@@ -813,8 +883,16 @@
       ]
     },
     {
+      "name": "url_launcher_linux",
+      "version": "3.2.1",
+      "dependencies": [
+        "flutter",
+        "url_launcher_platform_interface"
+      ]
+    },
+    {
       "name": "url_launcher_ios",
-      "version": "6.3.6",
+      "version": "6.3.3",
       "dependencies": [
         "flutter",
         "url_launcher_platform_interface"
@@ -822,22 +900,10 @@
     },
     {
       "name": "url_launcher_android",
-      "version": "6.3.25",
+      "version": "6.3.14",
       "dependencies": [
         "flutter",
         "url_launcher_platform_interface"
-      ]
-    },
-    {
-      "name": "path_provider",
-      "version": "2.1.5",
-      "dependencies": [
-        "flutter",
-        "path_provider_android",
-        "path_provider_foundation",
-        "path_provider_linux",
-        "path_provider_platform_interface",
-        "path_provider_windows"
       ]
     },
     {
@@ -909,7 +975,7 @@
     },
     {
       "name": "flutter_svg",
-      "version": "2.2.2",
+      "version": "2.1.0",
       "dependencies": [
         "flutter",
         "http",
@@ -962,14 +1028,14 @@
     },
     {
       "name": "string_scanner",
-      "version": "1.4.1",
+      "version": "1.2.0",
       "dependencies": [
         "source_span"
       ]
     },
     {
       "name": "source_span",
-      "version": "1.10.1",
+      "version": "1.10.0",
       "dependencies": [
         "collection",
         "path",
@@ -978,7 +1044,7 @@
     },
     {
       "name": "xml",
-      "version": "6.6.1",
+      "version": "6.5.0",
       "dependencies": [
         "collection",
         "meta",
@@ -1016,56 +1082,22 @@
     },
     {
       "name": "term_glyph",
-      "version": "1.2.2",
+      "version": "1.2.1",
       "dependencies": []
     },
     {
       "name": "boolean_selector",
-      "version": "2.1.2",
+      "version": "2.1.1",
       "dependencies": [
         "source_span",
         "string_scanner"
       ]
     },
     {
-      "name": "webview_flutter_platform_interface",
-      "version": "2.14.0",
+      "name": "csslib",
+      "version": "1.0.2",
       "dependencies": [
-        "flutter",
-        "meta",
-        "plugin_platform_interface"
-      ]
-    },
-    {
-      "name": "typed_data",
-      "version": "1.4.0",
-      "dependencies": [
-        "collection"
-      ]
-    },
-    {
-      "name": "fixnum",
-      "version": "1.1.1",
-      "dependencies": []
-    },
-    {
-      "name": "sqflite",
-      "version": "2.4.2",
-      "dependencies": [
-        "flutter",
-        "path",
-        "sqflite_android",
-        "sqflite_common",
-        "sqflite_darwin",
-        "sqflite_platform_interface"
-      ]
-    },
-    {
-      "name": "file",
-      "version": "7.0.1",
-      "dependencies": [
-        "meta",
-        "path"
+        "source_span"
       ]
     },
     {
@@ -1100,7 +1132,7 @@
     },
     {
       "name": "path_provider_foundation",
-      "version": "2.4.4",
+      "version": "2.4.1",
       "dependencies": [
         "flutter",
         "path_provider_platform_interface"
@@ -1108,10 +1140,51 @@
     },
     {
       "name": "path_provider_android",
-      "version": "2.2.21",
+      "version": "2.2.15",
       "dependencies": [
         "flutter",
         "path_provider_platform_interface"
+      ]
+    },
+    {
+      "name": "webview_flutter_platform_interface",
+      "version": "2.13.0",
+      "dependencies": [
+        "flutter",
+        "meta",
+        "plugin_platform_interface"
+      ]
+    },
+    {
+      "name": "typed_data",
+      "version": "1.4.0",
+      "dependencies": [
+        "collection"
+      ]
+    },
+    {
+      "name": "fixnum",
+      "version": "1.1.1",
+      "dependencies": []
+    },
+    {
+      "name": "sqflite",
+      "version": "2.4.1",
+      "dependencies": [
+        "flutter",
+        "path",
+        "sqflite_android",
+        "sqflite_common",
+        "sqflite_darwin",
+        "sqflite_platform_interface"
+      ]
+    },
+    {
+      "name": "file",
+      "version": "7.0.1",
+      "dependencies": [
+        "meta",
+        "path"
       ]
     },
     {
@@ -1132,7 +1205,7 @@
     },
     {
       "name": "vector_graphics_compiler",
-      "version": "1.1.19",
+      "version": "1.1.16",
       "dependencies": [
         "args",
         "meta",
@@ -1149,7 +1222,7 @@
     },
     {
       "name": "vector_graphics",
-      "version": "1.1.19",
+      "version": "1.1.18",
       "dependencies": [
         "flutter",
         "http",
@@ -1158,9 +1231,8 @@
     },
     {
       "name": "petitparser",
-      "version": "7.0.1",
+      "version": "6.0.2",
       "dependencies": [
-        "collection",
         "meta"
       ]
     },
@@ -1175,12 +1247,25 @@
     },
     {
       "name": "vm_service",
-      "version": "15.0.2",
+      "version": "14.2.5",
       "dependencies": []
     },
     {
+      "name": "platform",
+      "version": "3.1.6",
+      "dependencies": []
+    },
+    {
+      "name": "xdg_directories",
+      "version": "1.1.0",
+      "dependencies": [
+        "meta",
+        "path"
+      ]
+    },
+    {
       "name": "sqflite_common",
-      "version": "2.5.6",
+      "version": "2.5.4+6",
       "dependencies": [
         "meta",
         "path",
@@ -1200,7 +1285,7 @@
     },
     {
       "name": "sqflite_darwin",
-      "version": "2.4.2",
+      "version": "2.4.1+1",
       "dependencies": [
         "flutter",
         "meta",
@@ -1211,7 +1296,7 @@
     },
     {
       "name": "sqflite_android",
-      "version": "2.4.2+2",
+      "version": "2.4.0",
       "dependencies": [
         "flutter",
         "path",
@@ -1220,24 +1305,18 @@
       ]
     },
     {
-      "name": "platform",
-      "version": "3.1.6",
-      "dependencies": []
-    },
-    {
-      "name": "xdg_directories",
-      "version": "1.1.0",
-      "dependencies": [
-        "meta",
-        "path"
-      ]
-    },
-    {
       "name": "path_parsing",
       "version": "1.1.0",
       "dependencies": [
         "meta",
         "vector_math"
+      ]
+    },
+    {
+      "name": "uri_parser",
+      "version": "3.0.2",
+      "dependencies": [
+        "path"
       ]
     }
   ],

@@ -39,13 +39,13 @@ include CMakeFiles/rules.ninja
 #############################################
 # Logical path to working directory; prefix for absolute paths.
 
-cmake_ninja_workdir = /home/zerobug/dev/iptv_smarters_pro/netiptv/build/linux/x64/debug/
+cmake_ninja_workdir = /home/laradev/backup/netiptv/build/linux/x64/debug/
 
 #############################################
 # Utility command for edit_cache
 
 build CMakeFiles/edit_cache.util: CUSTOM_COMMAND
-  COMMAND = cd /home/zerobug/dev/iptv_smarters_pro/netiptv/build/linux/x64/debug && /usr/bin/ccmake -S/home/zerobug/dev/iptv_smarters_pro/netiptv/linux -B/home/zerobug/dev/iptv_smarters_pro/netiptv/build/linux/x64/debug
+  COMMAND = cd /home/laradev/backup/netiptv/build/linux/x64/debug && /usr/bin/ccmake -S/home/laradev/backup/netiptv/linux -B/home/laradev/backup/netiptv/build/linux/x64/debug
   DESC = Running CMake cache editor...
   pool = console
   restat = 1
@@ -57,7 +57,7 @@ build edit_cache: phony CMakeFiles/edit_cache.util
 # Utility command for rebuild_cache
 
 build CMakeFiles/rebuild_cache.util: CUSTOM_COMMAND
-  COMMAND = cd /home/zerobug/dev/iptv_smarters_pro/netiptv/build/linux/x64/debug && /usr/bin/cmake --regenerate-during-build -S/home/zerobug/dev/iptv_smarters_pro/netiptv/linux -B/home/zerobug/dev/iptv_smarters_pro/netiptv/build/linux/x64/debug
+  COMMAND = cd /home/laradev/backup/netiptv/build/linux/x64/debug && /usr/bin/cmake --regenerate-during-build -S/home/laradev/backup/netiptv/linux -B/home/laradev/backup/netiptv/build/linux/x64/debug
   DESC = Running CMake to regenerate build system...
   pool = console
   restat = 1
@@ -75,7 +75,7 @@ build list_install_components: phony
 # Utility command for install
 
 build CMakeFiles/install.util: CUSTOM_COMMAND all
-  COMMAND = cd /home/zerobug/dev/iptv_smarters_pro/netiptv/build/linux/x64/debug && /usr/bin/cmake -P cmake_install.cmake
+  COMMAND = cd /home/laradev/backup/netiptv/build/linux/x64/debug && /usr/bin/cmake -P cmake_install.cmake
   DESC = Install the project...
   pool = console
   restat = 1
@@ -87,7 +87,7 @@ build install: phony CMakeFiles/install.util
 # Utility command for install/local
 
 build CMakeFiles/install/local.util: CUSTOM_COMMAND all
-  COMMAND = cd /home/zerobug/dev/iptv_smarters_pro/netiptv/build/linux/x64/debug && /usr/bin/cmake -DCMAKE_INSTALL_LOCAL_ONLY=1 -P cmake_install.cmake
+  COMMAND = cd /home/laradev/backup/netiptv/build/linux/x64/debug && /usr/bin/cmake -DCMAKE_INSTALL_LOCAL_ONLY=1 -P cmake_install.cmake
   DESC = Installing only the local directory...
   pool = console
   restat = 1
@@ -99,7 +99,7 @@ build install/local: phony CMakeFiles/install/local.util
 # Utility command for install/strip
 
 build CMakeFiles/install/strip.util: CUSTOM_COMMAND all
-  COMMAND = cd /home/zerobug/dev/iptv_smarters_pro/netiptv/build/linux/x64/debug && /usr/bin/cmake -DCMAKE_INSTALL_DO_STRIP=1 -P cmake_install.cmake
+  COMMAND = cd /home/laradev/backup/netiptv/build/linux/x64/debug && /usr/bin/cmake -DCMAKE_INSTALL_DO_STRIP=1 -P cmake_install.cmake
   DESC = Installing the project stripped...
   pool = console
   restat = 1
@@ -108,21 +108,21 @@ build install/strip: phony CMakeFiles/install/strip.util
 
 # =============================================================================
 # Write statements declared in CMakeLists.txt:
-# /home/zerobug/dev/iptv_smarters_pro/netiptv/linux/CMakeLists.txt
+# /home/laradev/backup/netiptv/linux/CMakeLists.txt
 # =============================================================================
 
 
 #############################################
 # Utility command for flutter_assemble
 
-build flutter/flutter_assemble: phony flutter/CMakeFiles/flutter_assemble /home/zerobug/dev/iptv_smarters_pro/netiptv/linux/flutter/ephemeral/libflutter_linux_gtk.so /home/zerobug/dev/iptv_smarters_pro/netiptv/linux/flutter/ephemeral/flutter_linux/fl_basic_message_channel.h /home/zerobug/dev/iptv_smarters_pro/netiptv/linux/flutter/ephemeral/flutter_linux/fl_binary_codec.h /home/zerobug/dev/iptv_smarters_pro/netiptv/linux/flutter/ephemeral/flutter_linux/fl_binary_messenger.h /home/zerobug/dev/iptv_smarters_pro/netiptv/linux/flutter/ephemeral/flutter_linux/fl_dart_project.h /home/zerobug/dev/iptv_smarters_pro/netiptv/linux/flutter/ephemeral/flutter_linux/fl_engine.h /home/zerobug/dev/iptv_smarters_pro/netiptv/linux/flutter/ephemeral/flutter_linux/fl_json_message_codec.h /home/zerobug/dev/iptv_smarters_pro/netiptv/linux/flutter/ephemeral/flutter_linux/fl_json_method_codec.h /home/zerobug/dev/iptv_smarters_pro/netiptv/linux/flutter/ephemeral/flutter_linux/fl_message_codec.h /home/zerobug/dev/iptv_smarters_pro/netiptv/linux/flutter/ephemeral/flutter_linux/fl_method_call.h /home/zerobug/dev/iptv_smarters_pro/netiptv/linux/flutter/ephemeral/flutter_linux/fl_method_channel.h /home/zerobug/dev/iptv_smarters_pro/netiptv/linux/flutter/ephemeral/flutter_linux/fl_method_codec.h /home/zerobug/dev/iptv_smarters_pro/netiptv/linux/flutter/ephemeral/flutter_linux/fl_method_response.h /home/zerobug/dev/iptv_smarters_pro/netiptv/linux/flutter/ephemeral/flutter_linux/fl_plugin_registrar.h /home/zerobug/dev/iptv_smarters_pro/netiptv/linux/flutter/ephemeral/flutter_linux/fl_plugin_registry.h /home/zerobug/dev/iptv_smarters_pro/netiptv/linux/flutter/ephemeral/flutter_linux/fl_standard_message_codec.h /home/zerobug/dev/iptv_smarters_pro/netiptv/linux/flutter/ephemeral/flutter_linux/fl_standard_method_codec.h /home/zerobug/dev/iptv_smarters_pro/netiptv/linux/flutter/ephemeral/flutter_linux/fl_string_codec.h /home/zerobug/dev/iptv_smarters_pro/netiptv/linux/flutter/ephemeral/flutter_linux/fl_value.h /home/zerobug/dev/iptv_smarters_pro/netiptv/linux/flutter/ephemeral/flutter_linux/fl_view.h /home/zerobug/dev/iptv_smarters_pro/netiptv/linux/flutter/ephemeral/flutter_linux/flutter_linux.h flutter/_phony_
+build flutter/flutter_assemble: phony flutter/CMakeFiles/flutter_assemble /home/laradev/backup/netiptv/linux/flutter/ephemeral/libflutter_linux_gtk.so /home/laradev/backup/netiptv/linux/flutter/ephemeral/flutter_linux/fl_basic_message_channel.h /home/laradev/backup/netiptv/linux/flutter/ephemeral/flutter_linux/fl_binary_codec.h /home/laradev/backup/netiptv/linux/flutter/ephemeral/flutter_linux/fl_binary_messenger.h /home/laradev/backup/netiptv/linux/flutter/ephemeral/flutter_linux/fl_dart_project.h /home/laradev/backup/netiptv/linux/flutter/ephemeral/flutter_linux/fl_engine.h /home/laradev/backup/netiptv/linux/flutter/ephemeral/flutter_linux/fl_json_message_codec.h /home/laradev/backup/netiptv/linux/flutter/ephemeral/flutter_linux/fl_json_method_codec.h /home/laradev/backup/netiptv/linux/flutter/ephemeral/flutter_linux/fl_message_codec.h /home/laradev/backup/netiptv/linux/flutter/ephemeral/flutter_linux/fl_method_call.h /home/laradev/backup/netiptv/linux/flutter/ephemeral/flutter_linux/fl_method_channel.h /home/laradev/backup/netiptv/linux/flutter/ephemeral/flutter_linux/fl_method_codec.h /home/laradev/backup/netiptv/linux/flutter/ephemeral/flutter_linux/fl_method_response.h /home/laradev/backup/netiptv/linux/flutter/ephemeral/flutter_linux/fl_plugin_registrar.h /home/laradev/backup/netiptv/linux/flutter/ephemeral/flutter_linux/fl_plugin_registry.h /home/laradev/backup/netiptv/linux/flutter/ephemeral/flutter_linux/fl_standard_message_codec.h /home/laradev/backup/netiptv/linux/flutter/ephemeral/flutter_linux/fl_standard_method_codec.h /home/laradev/backup/netiptv/linux/flutter/ephemeral/flutter_linux/fl_string_codec.h /home/laradev/backup/netiptv/linux/flutter/ephemeral/flutter_linux/fl_value.h /home/laradev/backup/netiptv/linux/flutter/ephemeral/flutter_linux/fl_view.h /home/laradev/backup/netiptv/linux/flutter/ephemeral/flutter_linux/flutter_linux.h flutter/_phony_
 
 
 #############################################
 # Utility command for edit_cache
 
 build flutter/CMakeFiles/edit_cache.util: CUSTOM_COMMAND
-  COMMAND = cd /home/zerobug/dev/iptv_smarters_pro/netiptv/build/linux/x64/debug/flutter && /usr/bin/ccmake -S/home/zerobug/dev/iptv_smarters_pro/netiptv/linux -B/home/zerobug/dev/iptv_smarters_pro/netiptv/build/linux/x64/debug
+  COMMAND = cd /home/laradev/backup/netiptv/build/linux/x64/debug/flutter && /usr/bin/ccmake -S/home/laradev/backup/netiptv/linux -B/home/laradev/backup/netiptv/build/linux/x64/debug
   DESC = Running CMake cache editor...
   pool = console
   restat = 1
@@ -134,7 +134,7 @@ build flutter/edit_cache: phony flutter/CMakeFiles/edit_cache.util
 # Utility command for rebuild_cache
 
 build flutter/CMakeFiles/rebuild_cache.util: CUSTOM_COMMAND
-  COMMAND = cd /home/zerobug/dev/iptv_smarters_pro/netiptv/build/linux/x64/debug/flutter && /usr/bin/cmake --regenerate-during-build -S/home/zerobug/dev/iptv_smarters_pro/netiptv/linux -B/home/zerobug/dev/iptv_smarters_pro/netiptv/build/linux/x64/debug
+  COMMAND = cd /home/laradev/backup/netiptv/build/linux/x64/debug/flutter && /usr/bin/cmake --regenerate-during-build -S/home/laradev/backup/netiptv/linux -B/home/laradev/backup/netiptv/build/linux/x64/debug
   DESC = Running CMake to regenerate build system...
   pool = console
   restat = 1
@@ -152,7 +152,7 @@ build flutter/list_install_components: phony
 # Utility command for install
 
 build flutter/CMakeFiles/install.util: CUSTOM_COMMAND flutter/all
-  COMMAND = cd /home/zerobug/dev/iptv_smarters_pro/netiptv/build/linux/x64/debug/flutter && /usr/bin/cmake -P cmake_install.cmake
+  COMMAND = cd /home/laradev/backup/netiptv/build/linux/x64/debug/flutter && /usr/bin/cmake -P cmake_install.cmake
   DESC = Install the project...
   pool = console
   restat = 1
@@ -164,7 +164,7 @@ build flutter/install: phony flutter/CMakeFiles/install.util
 # Utility command for install/local
 
 build flutter/CMakeFiles/install/local.util: CUSTOM_COMMAND flutter/all
-  COMMAND = cd /home/zerobug/dev/iptv_smarters_pro/netiptv/build/linux/x64/debug/flutter && /usr/bin/cmake -DCMAKE_INSTALL_LOCAL_ONLY=1 -P cmake_install.cmake
+  COMMAND = cd /home/laradev/backup/netiptv/build/linux/x64/debug/flutter && /usr/bin/cmake -DCMAKE_INSTALL_LOCAL_ONLY=1 -P cmake_install.cmake
   DESC = Installing only the local directory...
   pool = console
   restat = 1
@@ -176,7 +176,7 @@ build flutter/install/local: phony flutter/CMakeFiles/install/local.util
 # Utility command for install/strip
 
 build flutter/CMakeFiles/install/strip.util: CUSTOM_COMMAND flutter/all
-  COMMAND = cd /home/zerobug/dev/iptv_smarters_pro/netiptv/build/linux/x64/debug/flutter && /usr/bin/cmake -DCMAKE_INSTALL_DO_STRIP=1 -P cmake_install.cmake
+  COMMAND = cd /home/laradev/backup/netiptv/build/linux/x64/debug/flutter && /usr/bin/cmake -DCMAKE_INSTALL_DO_STRIP=1 -P cmake_install.cmake
   DESC = Installing the project stripped...
   pool = console
   restat = 1
@@ -187,20 +187,20 @@ build flutter/install/strip: phony flutter/CMakeFiles/install/strip.util
 #############################################
 # Phony custom command for flutter/CMakeFiles/flutter_assemble
 
-build flutter/CMakeFiles/flutter_assemble | ${cmake_ninja_workdir}flutter/CMakeFiles/flutter_assemble: phony /home/zerobug/dev/iptv_smarters_pro/netiptv/linux/flutter/ephemeral/libflutter_linux_gtk.so /home/zerobug/dev/iptv_smarters_pro/netiptv/linux/flutter/ephemeral/flutter_linux/fl_basic_message_channel.h /home/zerobug/dev/iptv_smarters_pro/netiptv/linux/flutter/ephemeral/flutter_linux/fl_binary_codec.h /home/zerobug/dev/iptv_smarters_pro/netiptv/linux/flutter/ephemeral/flutter_linux/fl_binary_messenger.h /home/zerobug/dev/iptv_smarters_pro/netiptv/linux/flutter/ephemeral/flutter_linux/fl_dart_project.h /home/zerobug/dev/iptv_smarters_pro/netiptv/linux/flutter/ephemeral/flutter_linux/fl_engine.h /home/zerobug/dev/iptv_smarters_pro/netiptv/linux/flutter/ephemeral/flutter_linux/fl_json_message_codec.h /home/zerobug/dev/iptv_smarters_pro/netiptv/linux/flutter/ephemeral/flutter_linux/fl_json_method_codec.h /home/zerobug/dev/iptv_smarters_pro/netiptv/linux/flutter/ephemeral/flutter_linux/fl_message_codec.h /home/zerobug/dev/iptv_smarters_pro/netiptv/linux/flutter/ephemeral/flutter_linux/fl_method_call.h /home/zerobug/dev/iptv_smarters_pro/netiptv/linux/flutter/ephemeral/flutter_linux/fl_method_channel.h /home/zerobug/dev/iptv_smarters_pro/netiptv/linux/flutter/ephemeral/flutter_linux/fl_method_codec.h /home/zerobug/dev/iptv_smarters_pro/netiptv/linux/flutter/ephemeral/flutter_linux/fl_method_response.h /home/zerobug/dev/iptv_smarters_pro/netiptv/linux/flutter/ephemeral/flutter_linux/fl_plugin_registrar.h /home/zerobug/dev/iptv_smarters_pro/netiptv/linux/flutter/ephemeral/flutter_linux/fl_plugin_registry.h /home/zerobug/dev/iptv_smarters_pro/netiptv/linux/flutter/ephemeral/flutter_linux/fl_standard_message_codec.h /home/zerobug/dev/iptv_smarters_pro/netiptv/linux/flutter/ephemeral/flutter_linux/fl_standard_method_codec.h /home/zerobug/dev/iptv_smarters_pro/netiptv/linux/flutter/ephemeral/flutter_linux/fl_string_codec.h /home/zerobug/dev/iptv_smarters_pro/netiptv/linux/flutter/ephemeral/flutter_linux/fl_value.h /home/zerobug/dev/iptv_smarters_pro/netiptv/linux/flutter/ephemeral/flutter_linux/fl_view.h /home/zerobug/dev/iptv_smarters_pro/netiptv/linux/flutter/ephemeral/flutter_linux/flutter_linux.h
+build flutter/CMakeFiles/flutter_assemble | ${cmake_ninja_workdir}flutter/CMakeFiles/flutter_assemble: phony /home/laradev/backup/netiptv/linux/flutter/ephemeral/libflutter_linux_gtk.so /home/laradev/backup/netiptv/linux/flutter/ephemeral/flutter_linux/fl_basic_message_channel.h /home/laradev/backup/netiptv/linux/flutter/ephemeral/flutter_linux/fl_binary_codec.h /home/laradev/backup/netiptv/linux/flutter/ephemeral/flutter_linux/fl_binary_messenger.h /home/laradev/backup/netiptv/linux/flutter/ephemeral/flutter_linux/fl_dart_project.h /home/laradev/backup/netiptv/linux/flutter/ephemeral/flutter_linux/fl_engine.h /home/laradev/backup/netiptv/linux/flutter/ephemeral/flutter_linux/fl_json_message_codec.h /home/laradev/backup/netiptv/linux/flutter/ephemeral/flutter_linux/fl_json_method_codec.h /home/laradev/backup/netiptv/linux/flutter/ephemeral/flutter_linux/fl_message_codec.h /home/laradev/backup/netiptv/linux/flutter/ephemeral/flutter_linux/fl_method_call.h /home/laradev/backup/netiptv/linux/flutter/ephemeral/flutter_linux/fl_method_channel.h /home/laradev/backup/netiptv/linux/flutter/ephemeral/flutter_linux/fl_method_codec.h /home/laradev/backup/netiptv/linux/flutter/ephemeral/flutter_linux/fl_method_response.h /home/laradev/backup/netiptv/linux/flutter/ephemeral/flutter_linux/fl_plugin_registrar.h /home/laradev/backup/netiptv/linux/flutter/ephemeral/flutter_linux/fl_plugin_registry.h /home/laradev/backup/netiptv/linux/flutter/ephemeral/flutter_linux/fl_standard_message_codec.h /home/laradev/backup/netiptv/linux/flutter/ephemeral/flutter_linux/fl_standard_method_codec.h /home/laradev/backup/netiptv/linux/flutter/ephemeral/flutter_linux/fl_string_codec.h /home/laradev/backup/netiptv/linux/flutter/ephemeral/flutter_linux/fl_value.h /home/laradev/backup/netiptv/linux/flutter/ephemeral/flutter_linux/fl_view.h /home/laradev/backup/netiptv/linux/flutter/ephemeral/flutter_linux/flutter_linux.h
 
 
 #############################################
-# Custom command for /home/zerobug/dev/iptv_smarters_pro/netiptv/linux/flutter/ephemeral/libflutter_linux_gtk.so
+# Custom command for /home/laradev/backup/netiptv/linux/flutter/ephemeral/libflutter_linux_gtk.so
 
-build /home/zerobug/dev/iptv_smarters_pro/netiptv/linux/flutter/ephemeral/libflutter_linux_gtk.so /home/zerobug/dev/iptv_smarters_pro/netiptv/linux/flutter/ephemeral/flutter_linux/fl_basic_message_channel.h /home/zerobug/dev/iptv_smarters_pro/netiptv/linux/flutter/ephemeral/flutter_linux/fl_binary_codec.h /home/zerobug/dev/iptv_smarters_pro/netiptv/linux/flutter/ephemeral/flutter_linux/fl_binary_messenger.h /home/zerobug/dev/iptv_smarters_pro/netiptv/linux/flutter/ephemeral/flutter_linux/fl_dart_project.h /home/zerobug/dev/iptv_smarters_pro/netiptv/linux/flutter/ephemeral/flutter_linux/fl_engine.h /home/zerobug/dev/iptv_smarters_pro/netiptv/linux/flutter/ephemeral/flutter_linux/fl_json_message_codec.h /home/zerobug/dev/iptv_smarters_pro/netiptv/linux/flutter/ephemeral/flutter_linux/fl_json_method_codec.h /home/zerobug/dev/iptv_smarters_pro/netiptv/linux/flutter/ephemeral/flutter_linux/fl_message_codec.h /home/zerobug/dev/iptv_smarters_pro/netiptv/linux/flutter/ephemeral/flutter_linux/fl_method_call.h /home/zerobug/dev/iptv_smarters_pro/netiptv/linux/flutter/ephemeral/flutter_linux/fl_method_channel.h /home/zerobug/dev/iptv_smarters_pro/netiptv/linux/flutter/ephemeral/flutter_linux/fl_method_codec.h /home/zerobug/dev/iptv_smarters_pro/netiptv/linux/flutter/ephemeral/flutter_linux/fl_method_response.h /home/zerobug/dev/iptv_smarters_pro/netiptv/linux/flutter/ephemeral/flutter_linux/fl_plugin_registrar.h /home/zerobug/dev/iptv_smarters_pro/netiptv/linux/flutter/ephemeral/flutter_linux/fl_plugin_registry.h /home/zerobug/dev/iptv_smarters_pro/netiptv/linux/flutter/ephemeral/flutter_linux/fl_standard_message_codec.h /home/zerobug/dev/iptv_smarters_pro/netiptv/linux/flutter/ephemeral/flutter_linux/fl_standard_method_codec.h /home/zerobug/dev/iptv_smarters_pro/netiptv/linux/flutter/ephemeral/flutter_linux/fl_string_codec.h /home/zerobug/dev/iptv_smarters_pro/netiptv/linux/flutter/ephemeral/flutter_linux/fl_value.h /home/zerobug/dev/iptv_smarters_pro/netiptv/linux/flutter/ephemeral/flutter_linux/fl_view.h /home/zerobug/dev/iptv_smarters_pro/netiptv/linux/flutter/ephemeral/flutter_linux/flutter_linux.h flutter/_phony_ | ${cmake_ninja_workdir}flutter/_phony_: CUSTOM_COMMAND
-  COMMAND = cd /home/zerobug/dev/iptv_smarters_pro/netiptv/build/linux/x64/debug/flutter && /usr/bin/cmake -E env FLUTTER_ROOT=/home/zerobug/.flutter PROJECT_DIR=/home/zerobug/dev/iptv_smarters_pro/netiptv DART_DEFINES=RkxVVFRFUl9WRVJTSU9OPTMuMzUuNw==,RkxVVFRFUl9DSEFOTkVMPXN0YWJsZQ==,RkxVVFRFUl9HSVRfVVJMPWh0dHBzOi8vZ2l0aHViLmNvbS9mbHV0dGVyL2ZsdXR0ZXIuZ2l0,RkxVVFRFUl9GUkFNRVdPUktfUkVWSVNJT049YWRjOTAxMDYyNQ==,RkxVVFRFUl9FTkdJTkVfUkVWSVNJT049MDM1MzE2NTY1YQ==,RkxVVFRFUl9EQVJUX1ZFUlNJT049My45LjI= DART_OBFUSCATION=false TRACK_WIDGET_CREATION=true TREE_SHAKE_ICONS=false PACKAGE_CONFIG=/home/zerobug/dev/iptv_smarters_pro/netiptv/.dart_tool/package_config.json FLUTTER_TARGET=/home/zerobug/dev/iptv_smarters_pro/netiptv/lib/main.dart /home/zerobug/.flutter/packages/flutter_tools/bin/tool_backend.sh linux-x64 Debug
-  DESC = Generating /home/zerobug/dev/iptv_smarters_pro/netiptv/linux/flutter/ephemeral/libflutter_linux_gtk.so, /home/zerobug/dev/iptv_smarters_pro/netiptv/linux/flutter/ephemeral/flutter_linux/fl_basic_message_channel.h, /home/zerobug/dev/iptv_smarters_pro/netiptv/linux/flutter/ephemeral/flutter_linux/fl_binary_codec.h, /home/zerobug/dev/iptv_smarters_pro/netiptv/linux/flutter/ephemeral/flutter_linux/fl_binary_messenger.h, /home/zerobug/dev/iptv_smarters_pro/netiptv/linux/flutter/ephemeral/flutter_linux/fl_dart_project.h, /home/zerobug/dev/iptv_smarters_pro/netiptv/linux/flutter/ephemeral/flutter_linux/fl_engine.h, /home/zerobug/dev/iptv_smarters_pro/netiptv/linux/flutter/ephemeral/flutter_linux/fl_json_message_codec.h, /home/zerobug/dev/iptv_smarters_pro/netiptv/linux/flutter/ephemeral/flutter_linux/fl_json_method_codec.h, /home/zerobug/dev/iptv_smarters_pro/netiptv/linux/flutter/ephemeral/flutter_linux/fl_message_codec.h, /home/zerobug/dev/iptv_smarters_pro/netiptv/linux/flutter/ephemeral/flutter_linux/fl_method_call.h, /home/zerobug/dev/iptv_smarters_pro/netiptv/linux/flutter/ephemeral/flutter_linux/fl_method_channel.h, /home/zerobug/dev/iptv_smarters_pro/netiptv/linux/flutter/ephemeral/flutter_linux/fl_method_codec.h, /home/zerobug/dev/iptv_smarters_pro/netiptv/linux/flutter/ephemeral/flutter_linux/fl_method_response.h, /home/zerobug/dev/iptv_smarters_pro/netiptv/linux/flutter/ephemeral/flutter_linux/fl_plugin_registrar.h, /home/zerobug/dev/iptv_smarters_pro/netiptv/linux/flutter/ephemeral/flutter_linux/fl_plugin_registry.h, /home/zerobug/dev/iptv_smarters_pro/netiptv/linux/flutter/ephemeral/flutter_linux/fl_standard_message_codec.h, /home/zerobug/dev/iptv_smarters_pro/netiptv/linux/flutter/ephemeral/flutter_linux/fl_standard_method_codec.h, /home/zerobug/dev/iptv_smarters_pro/netiptv/linux/flutter/ephemeral/flutter_linux/fl_string_codec.h, /home/zerobug/dev/iptv_smarters_pro/netiptv/linux/flutter/ephemeral/flutter_linux/fl_value.h, /home/zerobug/dev/iptv_smarters_pro/netiptv/linux/flutter/ephemeral/flutter_linux/fl_view.h, /home/zerobug/dev/iptv_smarters_pro/netiptv/linux/flutter/ephemeral/flutter_linux/flutter_linux.h, _phony_
+build /home/laradev/backup/netiptv/linux/flutter/ephemeral/libflutter_linux_gtk.so /home/laradev/backup/netiptv/linux/flutter/ephemeral/flutter_linux/fl_basic_message_channel.h /home/laradev/backup/netiptv/linux/flutter/ephemeral/flutter_linux/fl_binary_codec.h /home/laradev/backup/netiptv/linux/flutter/ephemeral/flutter_linux/fl_binary_messenger.h /home/laradev/backup/netiptv/linux/flutter/ephemeral/flutter_linux/fl_dart_project.h /home/laradev/backup/netiptv/linux/flutter/ephemeral/flutter_linux/fl_engine.h /home/laradev/backup/netiptv/linux/flutter/ephemeral/flutter_linux/fl_json_message_codec.h /home/laradev/backup/netiptv/linux/flutter/ephemeral/flutter_linux/fl_json_method_codec.h /home/laradev/backup/netiptv/linux/flutter/ephemeral/flutter_linux/fl_message_codec.h /home/laradev/backup/netiptv/linux/flutter/ephemeral/flutter_linux/fl_method_call.h /home/laradev/backup/netiptv/linux/flutter/ephemeral/flutter_linux/fl_method_channel.h /home/laradev/backup/netiptv/linux/flutter/ephemeral/flutter_linux/fl_method_codec.h /home/laradev/backup/netiptv/linux/flutter/ephemeral/flutter_linux/fl_method_response.h /home/laradev/backup/netiptv/linux/flutter/ephemeral/flutter_linux/fl_plugin_registrar.h /home/laradev/backup/netiptv/linux/flutter/ephemeral/flutter_linux/fl_plugin_registry.h /home/laradev/backup/netiptv/linux/flutter/ephemeral/flutter_linux/fl_standard_message_codec.h /home/laradev/backup/netiptv/linux/flutter/ephemeral/flutter_linux/fl_standard_method_codec.h /home/laradev/backup/netiptv/linux/flutter/ephemeral/flutter_linux/fl_string_codec.h /home/laradev/backup/netiptv/linux/flutter/ephemeral/flutter_linux/fl_value.h /home/laradev/backup/netiptv/linux/flutter/ephemeral/flutter_linux/fl_view.h /home/laradev/backup/netiptv/linux/flutter/ephemeral/flutter_linux/flutter_linux.h flutter/_phony_ | ${cmake_ninja_workdir}flutter/_phony_: CUSTOM_COMMAND
+  COMMAND = cd /home/laradev/backup/netiptv/build/linux/x64/debug/flutter && /usr/bin/cmake -E env FLUTTER_ROOT=/home/laradev/development/flutter PROJECT_DIR=/home/laradev/backup/netiptv DART_DEFINES=RkxVVFRFUl9WRVJTSU9OPTMuMzguMw==,RkxVVFRFUl9DSEFOTkVMPXN0YWJsZQ==,RkxVVFRFUl9HSVRfVVJMPWh0dHBzOi8vZ2l0aHViLmNvbS9mbHV0dGVyL2ZsdXR0ZXIuZ2l0,RkxVVFRFUl9GUkFNRVdPUktfUkVWSVNJT049MTkwNzRkMTJmNw==,RkxVVFRFUl9FTkdJTkVfUkVWSVNJT049MTNlNjU4NzI1ZA==,RkxVVFRFUl9EQVJUX1ZFUlNJT049My4xMC4x DART_OBFUSCATION=false TRACK_WIDGET_CREATION=true TREE_SHAKE_ICONS=false PACKAGE_CONFIG=/home/laradev/backup/netiptv/.dart_tool/package_config.json FLUTTER_TARGET=/home/laradev/backup/netiptv/lib/main.dart /home/laradev/development/flutter/packages/flutter_tools/bin/tool_backend.sh linux-x64 Debug
+  DESC = Generating /home/laradev/backup/netiptv/linux/flutter/ephemeral/libflutter_linux_gtk.so, /home/laradev/backup/netiptv/linux/flutter/ephemeral/flutter_linux/fl_basic_message_channel.h, /home/laradev/backup/netiptv/linux/flutter/ephemeral/flutter_linux/fl_binary_codec.h, /home/laradev/backup/netiptv/linux/flutter/ephemeral/flutter_linux/fl_binary_messenger.h, /home/laradev/backup/netiptv/linux/flutter/ephemeral/flutter_linux/fl_dart_project.h, /home/laradev/backup/netiptv/linux/flutter/ephemeral/flutter_linux/fl_engine.h, /home/laradev/backup/netiptv/linux/flutter/ephemeral/flutter_linux/fl_json_message_codec.h, /home/laradev/backup/netiptv/linux/flutter/ephemeral/flutter_linux/fl_json_method_codec.h, /home/laradev/backup/netiptv/linux/flutter/ephemeral/flutter_linux/fl_message_codec.h, /home/laradev/backup/netiptv/linux/flutter/ephemeral/flutter_linux/fl_method_call.h, /home/laradev/backup/netiptv/linux/flutter/ephemeral/flutter_linux/fl_method_channel.h, /home/laradev/backup/netiptv/linux/flutter/ephemeral/flutter_linux/fl_method_codec.h, /home/laradev/backup/netiptv/linux/flutter/ephemeral/flutter_linux/fl_method_response.h, /home/laradev/backup/netiptv/linux/flutter/ephemeral/flutter_linux/fl_plugin_registrar.h, /home/laradev/backup/netiptv/linux/flutter/ephemeral/flutter_linux/fl_plugin_registry.h, /home/laradev/backup/netiptv/linux/flutter/ephemeral/flutter_linux/fl_standard_message_codec.h, /home/laradev/backup/netiptv/linux/flutter/ephemeral/flutter_linux/fl_standard_method_codec.h, /home/laradev/backup/netiptv/linux/flutter/ephemeral/flutter_linux/fl_string_codec.h, /home/laradev/backup/netiptv/linux/flutter/ephemeral/flutter_linux/fl_value.h, /home/laradev/backup/netiptv/linux/flutter/ephemeral/flutter_linux/fl_view.h, /home/laradev/backup/netiptv/linux/flutter/ephemeral/flutter_linux/flutter_linux.h, _phony_
   restat = 1
 
 # =============================================================================
 # Write statements declared in CMakeLists.txt:
-# /home/zerobug/dev/iptv_smarters_pro/netiptv/linux/CMakeLists.txt
+# /home/laradev/backup/netiptv/linux/CMakeLists.txt
 # =============================================================================
 
 # =============================================================================
@@ -210,34 +210,34 @@ build /home/zerobug/dev/iptv_smarters_pro/netiptv/linux/flutter/ephemeral/libflu
 #############################################
 # Order-only phony target for evoflix
 
-build cmake_object_order_depends_target_evoflix: phony || cmake_object_order_depends_target_media_kit_libs_linux_plugin cmake_object_order_depends_target_media_kit_video_plugin cmake_object_order_depends_target_url_launcher_linux_plugin flutter/flutter_assemble
+build cmake_object_order_depends_target_evoflix: phony || cmake_object_order_depends_target_fvp_plugin cmake_object_order_depends_target_media_kit_libs_linux_plugin cmake_object_order_depends_target_media_kit_video_plugin cmake_object_order_depends_target_url_launcher_linux_plugin flutter/flutter_assemble
 
-build runner/CMakeFiles/evoflix.dir/main.cc.o: CXX_COMPILER__evoflix_unscanned_Debug /home/zerobug/dev/iptv_smarters_pro/netiptv/linux/runner/main.cc || cmake_object_order_depends_target_evoflix
+build runner/CMakeFiles/evoflix.dir/main.cc.o: CXX_COMPILER__evoflix_unscanned_Debug /home/laradev/backup/netiptv/linux/runner/main.cc || cmake_object_order_depends_target_evoflix
   CONFIG = Debug
   DEFINES = -DAPPLICATION_ID=\"com.example.evoflix\"
   DEP_FILE = runner/CMakeFiles/evoflix.dir/main.cc.o.d
   FLAGS = -g -Wall -Werror -pthread
-  INCLUDES = -I/home/zerobug/dev/iptv_smarters_pro/netiptv/linux -I/home/zerobug/dev/iptv_smarters_pro/netiptv/linux/flutter/ephemeral -I/home/zerobug/dev/iptv_smarters_pro/netiptv/linux/flutter/ephemeral/.plugin_symlinks/media_kit_libs_linux/linux/include -I/home/zerobug/dev/iptv_smarters_pro/netiptv/linux/flutter/ephemeral/.plugin_symlinks/media_kit_video/linux/include -I/home/zerobug/dev/iptv_smarters_pro/netiptv/linux/flutter/ephemeral/.plugin_symlinks/url_launcher_linux/linux/include -isystem /usr/include/gtk-3.0 -isystem /usr/include/pango-1.0 -isystem /usr/include/cloudproviders -isystem /usr/include/cairo -isystem /usr/include/gdk-pixbuf-2.0 -isystem /usr/include/glycin-2 -isystem /usr/include/at-spi2-atk/2.0 -isystem /usr/include/at-spi-2.0 -isystem /usr/include/atk-1.0 -isystem /usr/include/dbus-1.0 -isystem /usr/lib/dbus-1.0/include -isystem /usr/include/fribidi -isystem /usr/include/pixman-1 -isystem /usr/include/harfbuzz -isystem /usr/include/freetype2 -isystem /usr/include/libpng16 -isystem /usr/include/gio-unix-2.0 -isystem /usr/include/glib-2.0 -isystem /usr/lib/glib-2.0/include -isystem /usr/include/libmount -isystem /usr/include/blkid -isystem /usr/include/sysprof-6
+  INCLUDES = -I/home/laradev/backup/netiptv/linux -I/home/laradev/backup/netiptv/linux/flutter/ephemeral -I/home/laradev/backup/netiptv/linux/flutter/ephemeral/.plugin_symlinks/fvp/linux/include -I/home/laradev/backup/netiptv/linux/flutter/ephemeral/.plugin_symlinks/media_kit_libs_linux/linux/include -I/home/laradev/backup/netiptv/linux/flutter/ephemeral/.plugin_symlinks/media_kit_video/linux/include -I/home/laradev/backup/netiptv/linux/flutter/ephemeral/.plugin_symlinks/url_launcher_linux/linux/include -isystem /usr/include/gtk-3.0 -isystem /usr/include/pango-1.0 -isystem /usr/include/cloudproviders -isystem /usr/include/cairo -isystem /usr/include/gdk-pixbuf-2.0 -isystem /usr/include/glycin-2 -isystem /usr/include/at-spi2-atk/2.0 -isystem /usr/include/at-spi-2.0 -isystem /usr/include/atk-1.0 -isystem /usr/include/dbus-1.0 -isystem /usr/lib/dbus-1.0/include -isystem /usr/include/fribidi -isystem /usr/include/pixman-1 -isystem /usr/include/harfbuzz -isystem /usr/include/freetype2 -isystem /usr/include/libpng16 -isystem /usr/include/gio-unix-2.0 -isystem /usr/include/glib-2.0 -isystem /usr/lib/glib-2.0/include -isystem /usr/include/libmount -isystem /usr/include/blkid -isystem /usr/include/sysprof-6
   OBJECT_DIR = runner/CMakeFiles/evoflix.dir
   OBJECT_FILE_DIR = runner/CMakeFiles/evoflix.dir
   TARGET_SUPPORT_DIR = runner/CMakeFiles/evoflix.dir
 
-build runner/CMakeFiles/evoflix.dir/my_application.cc.o: CXX_COMPILER__evoflix_unscanned_Debug /home/zerobug/dev/iptv_smarters_pro/netiptv/linux/runner/my_application.cc || cmake_object_order_depends_target_evoflix
+build runner/CMakeFiles/evoflix.dir/my_application.cc.o: CXX_COMPILER__evoflix_unscanned_Debug /home/laradev/backup/netiptv/linux/runner/my_application.cc || cmake_object_order_depends_target_evoflix
   CONFIG = Debug
   DEFINES = -DAPPLICATION_ID=\"com.example.evoflix\"
   DEP_FILE = runner/CMakeFiles/evoflix.dir/my_application.cc.o.d
   FLAGS = -g -Wall -Werror -pthread
-  INCLUDES = -I/home/zerobug/dev/iptv_smarters_pro/netiptv/linux -I/home/zerobug/dev/iptv_smarters_pro/netiptv/linux/flutter/ephemeral -I/home/zerobug/dev/iptv_smarters_pro/netiptv/linux/flutter/ephemeral/.plugin_symlinks/media_kit_libs_linux/linux/include -I/home/zerobug/dev/iptv_smarters_pro/netiptv/linux/flutter/ephemeral/.plugin_symlinks/media_kit_video/linux/include -I/home/zerobug/dev/iptv_smarters_pro/netiptv/linux/flutter/ephemeral/.plugin_symlinks/url_launcher_linux/linux/include -isystem /usr/include/gtk-3.0 -isystem /usr/include/pango-1.0 -isystem /usr/include/cloudproviders -isystem /usr/include/cairo -isystem /usr/include/gdk-pixbuf-2.0 -isystem /usr/include/glycin-2 -isystem /usr/include/at-spi2-atk/2.0 -isystem /usr/include/at-spi-2.0 -isystem /usr/include/atk-1.0 -isystem /usr/include/dbus-1.0 -isystem /usr/lib/dbus-1.0/include -isystem /usr/include/fribidi -isystem /usr/include/pixman-1 -isystem /usr/include/harfbuzz -isystem /usr/include/freetype2 -isystem /usr/include/libpng16 -isystem /usr/include/gio-unix-2.0 -isystem /usr/include/glib-2.0 -isystem /usr/lib/glib-2.0/include -isystem /usr/include/libmount -isystem /usr/include/blkid -isystem /usr/include/sysprof-6
+  INCLUDES = -I/home/laradev/backup/netiptv/linux -I/home/laradev/backup/netiptv/linux/flutter/ephemeral -I/home/laradev/backup/netiptv/linux/flutter/ephemeral/.plugin_symlinks/fvp/linux/include -I/home/laradev/backup/netiptv/linux/flutter/ephemeral/.plugin_symlinks/media_kit_libs_linux/linux/include -I/home/laradev/backup/netiptv/linux/flutter/ephemeral/.plugin_symlinks/media_kit_video/linux/include -I/home/laradev/backup/netiptv/linux/flutter/ephemeral/.plugin_symlinks/url_launcher_linux/linux/include -isystem /usr/include/gtk-3.0 -isystem /usr/include/pango-1.0 -isystem /usr/include/cloudproviders -isystem /usr/include/cairo -isystem /usr/include/gdk-pixbuf-2.0 -isystem /usr/include/glycin-2 -isystem /usr/include/at-spi2-atk/2.0 -isystem /usr/include/at-spi-2.0 -isystem /usr/include/atk-1.0 -isystem /usr/include/dbus-1.0 -isystem /usr/lib/dbus-1.0/include -isystem /usr/include/fribidi -isystem /usr/include/pixman-1 -isystem /usr/include/harfbuzz -isystem /usr/include/freetype2 -isystem /usr/include/libpng16 -isystem /usr/include/gio-unix-2.0 -isystem /usr/include/glib-2.0 -isystem /usr/lib/glib-2.0/include -isystem /usr/include/libmount -isystem /usr/include/blkid -isystem /usr/include/sysprof-6
   OBJECT_DIR = runner/CMakeFiles/evoflix.dir
   OBJECT_FILE_DIR = runner/CMakeFiles/evoflix.dir
   TARGET_SUPPORT_DIR = runner/CMakeFiles/evoflix.dir
 
-build runner/CMakeFiles/evoflix.dir/__/flutter/generated_plugin_registrant.cc.o: CXX_COMPILER__evoflix_unscanned_Debug /home/zerobug/dev/iptv_smarters_pro/netiptv/linux/flutter/generated_plugin_registrant.cc || cmake_object_order_depends_target_evoflix
+build runner/CMakeFiles/evoflix.dir/__/flutter/generated_plugin_registrant.cc.o: CXX_COMPILER__evoflix_unscanned_Debug /home/laradev/backup/netiptv/linux/flutter/generated_plugin_registrant.cc || cmake_object_order_depends_target_evoflix
   CONFIG = Debug
   DEFINES = -DAPPLICATION_ID=\"com.example.evoflix\"
   DEP_FILE = runner/CMakeFiles/evoflix.dir/__/flutter/generated_plugin_registrant.cc.o.d
   FLAGS = -g -Wall -Werror -pthread
-  INCLUDES = -I/home/zerobug/dev/iptv_smarters_pro/netiptv/linux -I/home/zerobug/dev/iptv_smarters_pro/netiptv/linux/flutter/ephemeral -I/home/zerobug/dev/iptv_smarters_pro/netiptv/linux/flutter/ephemeral/.plugin_symlinks/media_kit_libs_linux/linux/include -I/home/zerobug/dev/iptv_smarters_pro/netiptv/linux/flutter/ephemeral/.plugin_symlinks/media_kit_video/linux/include -I/home/zerobug/dev/iptv_smarters_pro/netiptv/linux/flutter/ephemeral/.plugin_symlinks/url_launcher_linux/linux/include -isystem /usr/include/gtk-3.0 -isystem /usr/include/pango-1.0 -isystem /usr/include/cloudproviders -isystem /usr/include/cairo -isystem /usr/include/gdk-pixbuf-2.0 -isystem /usr/include/glycin-2 -isystem /usr/include/at-spi2-atk/2.0 -isystem /usr/include/at-spi-2.0 -isystem /usr/include/atk-1.0 -isystem /usr/include/dbus-1.0 -isystem /usr/lib/dbus-1.0/include -isystem /usr/include/fribidi -isystem /usr/include/pixman-1 -isystem /usr/include/harfbuzz -isystem /usr/include/freetype2 -isystem /usr/include/libpng16 -isystem /usr/include/gio-unix-2.0 -isystem /usr/include/glib-2.0 -isystem /usr/lib/glib-2.0/include -isystem /usr/include/libmount -isystem /usr/include/blkid -isystem /usr/include/sysprof-6
+  INCLUDES = -I/home/laradev/backup/netiptv/linux -I/home/laradev/backup/netiptv/linux/flutter/ephemeral -I/home/laradev/backup/netiptv/linux/flutter/ephemeral/.plugin_symlinks/fvp/linux/include -I/home/laradev/backup/netiptv/linux/flutter/ephemeral/.plugin_symlinks/media_kit_libs_linux/linux/include -I/home/laradev/backup/netiptv/linux/flutter/ephemeral/.plugin_symlinks/media_kit_video/linux/include -I/home/laradev/backup/netiptv/linux/flutter/ephemeral/.plugin_symlinks/url_launcher_linux/linux/include -isystem /usr/include/gtk-3.0 -isystem /usr/include/pango-1.0 -isystem /usr/include/cloudproviders -isystem /usr/include/cairo -isystem /usr/include/gdk-pixbuf-2.0 -isystem /usr/include/glycin-2 -isystem /usr/include/at-spi2-atk/2.0 -isystem /usr/include/at-spi-2.0 -isystem /usr/include/atk-1.0 -isystem /usr/include/dbus-1.0 -isystem /usr/lib/dbus-1.0/include -isystem /usr/include/fribidi -isystem /usr/include/pixman-1 -isystem /usr/include/harfbuzz -isystem /usr/include/freetype2 -isystem /usr/include/libpng16 -isystem /usr/include/gio-unix-2.0 -isystem /usr/include/glib-2.0 -isystem /usr/lib/glib-2.0/include -isystem /usr/include/libmount -isystem /usr/include/blkid -isystem /usr/include/sysprof-6
   OBJECT_DIR = runner/CMakeFiles/evoflix.dir
   OBJECT_FILE_DIR = runner/CMakeFiles/evoflix.dir/__/flutter
   TARGET_SUPPORT_DIR = runner/CMakeFiles/evoflix.dir
@@ -250,12 +250,12 @@ build runner/CMakeFiles/evoflix.dir/__/flutter/generated_plugin_registrant.cc.o:
 #############################################
 # Link the executable intermediates_do_not_run/evoflix
 
-build intermediates_do_not_run/evoflix: CXX_EXECUTABLE_LINKER__evoflix_Debug runner/CMakeFiles/evoflix.dir/main.cc.o runner/CMakeFiles/evoflix.dir/my_application.cc.o runner/CMakeFiles/evoflix.dir/__/flutter/generated_plugin_registrant.cc.o | plugins/media_kit_libs_linux/libmedia_kit_libs_linux_plugin.so plugins/media_kit_video/libmedia_kit_video_plugin.so plugins/url_launcher_linux/liburl_launcher_linux_plugin.so /home/zerobug/dev/iptv_smarters_pro/netiptv/linux/flutter/ephemeral/libflutter_linux_gtk.so /usr/lib/libgtk-3.so /usr/lib/libgdk-3.so /usr/lib/libz.so /usr/lib/libpangocairo-1.0.so /usr/lib/libcairo-gobject.so /usr/lib/libgdk_pixbuf-2.0.so /usr/lib/libatk-1.0.so /usr/lib/libpango-1.0.so /usr/lib/libcairo.so /usr/lib/libharfbuzz.so /usr/lib/libgio-2.0.so /usr/lib/libgobject-2.0.so /usr/lib/libglib-2.0.so || flutter/flutter_assemble plugins/media_kit_libs_linux/libmedia_kit_libs_linux_plugin.so plugins/media_kit_video/libmedia_kit_video_plugin.so plugins/url_launcher_linux/liburl_launcher_linux_plugin.so
+build intermediates_do_not_run/evoflix: CXX_EXECUTABLE_LINKER__evoflix_Debug runner/CMakeFiles/evoflix.dir/main.cc.o runner/CMakeFiles/evoflix.dir/my_application.cc.o runner/CMakeFiles/evoflix.dir/__/flutter/generated_plugin_registrant.cc.o | plugins/fvp/libfvp_plugin.so plugins/media_kit_libs_linux/libmedia_kit_libs_linux_plugin.so plugins/media_kit_video/libmedia_kit_video_plugin.so plugins/url_launcher_linux/liburl_launcher_linux_plugin.so /home/laradev/backup/netiptv/linux/flutter/ephemeral/libflutter_linux_gtk.so /usr/lib/libgtk-3.so /usr/lib/libgdk-3.so /usr/lib/libz.so /usr/lib/libpangocairo-1.0.so /usr/lib/libcairo-gobject.so /usr/lib/libgdk_pixbuf-2.0.so /usr/lib/libatk-1.0.so /usr/lib/libpango-1.0.so /usr/lib/libcairo.so /usr/lib/libharfbuzz.so /usr/lib/libgio-2.0.so /usr/lib/libgobject-2.0.so /usr/lib/libglib-2.0.so || flutter/flutter_assemble plugins/fvp/libfvp_plugin.so plugins/media_kit_libs_linux/libmedia_kit_libs_linux_plugin.so plugins/media_kit_video/libmedia_kit_video_plugin.so plugins/url_launcher_linux/liburl_launcher_linux_plugin.so
   CONFIG = Debug
   DEP_FILE = runner/CMakeFiles/evoflix.dir/link.d
   FLAGS = -g
   LINK_FLAGS = -Xlinker --dependency-file=runner/CMakeFiles/evoflix.dir/link.d
-  LINK_LIBRARIES = -Wl,-rpath,/home/zerobug/dev/iptv_smarters_pro/netiptv/build/linux/x64/debug/plugins/media_kit_libs_linux:/home/zerobug/dev/iptv_smarters_pro/netiptv/build/linux/x64/debug/plugins/media_kit_video:/home/zerobug/dev/iptv_smarters_pro/netiptv/build/linux/x64/debug/plugins/url_launcher_linux:/home/zerobug/dev/iptv_smarters_pro/netiptv/linux/flutter/ephemeral:  plugins/media_kit_libs_linux/libmedia_kit_libs_linux_plugin.so  plugins/media_kit_video/libmedia_kit_video_plugin.so  plugins/url_launcher_linux/liburl_launcher_linux_plugin.so  /home/zerobug/dev/iptv_smarters_pro/netiptv/linux/flutter/ephemeral/libflutter_linux_gtk.so  /usr/lib/libgtk-3.so  /usr/lib/libgdk-3.so  /usr/lib/libz.so  /usr/lib/libpangocairo-1.0.so  /usr/lib/libcairo-gobject.so  /usr/lib/libgdk_pixbuf-2.0.so  /usr/lib/libatk-1.0.so  /usr/lib/libpango-1.0.so  /usr/lib/libcairo.so  /usr/lib/libharfbuzz.so  /usr/lib/libgio-2.0.so  /usr/lib/libgobject-2.0.so  /usr/lib/libglib-2.0.so
+  LINK_LIBRARIES = -Wl,-rpath,/home/laradev/backup/netiptv/build/linux/x64/debug/plugins/fvp:/home/laradev/backup/netiptv/build/linux/x64/debug/plugins/media_kit_libs_linux:/home/laradev/backup/netiptv/build/linux/x64/debug/plugins/media_kit_video:/home/laradev/backup/netiptv/build/linux/x64/debug/plugins/url_launcher_linux:/home/laradev/backup/netiptv/linux/flutter/ephemeral:/home/laradev/backup/netiptv/linux/flutter/ephemeral/.plugin_symlinks/fvp/linux/mdk-sdk/lib/amd64:  plugins/fvp/libfvp_plugin.so  plugins/media_kit_libs_linux/libmedia_kit_libs_linux_plugin.so  plugins/media_kit_video/libmedia_kit_video_plugin.so  plugins/url_launcher_linux/liburl_launcher_linux_plugin.so  /home/laradev/backup/netiptv/linux/flutter/ephemeral/libflutter_linux_gtk.so  /usr/lib/libgtk-3.so  /usr/lib/libgdk-3.so  /usr/lib/libz.so  /usr/lib/libpangocairo-1.0.so  /usr/lib/libcairo-gobject.so  /usr/lib/libgdk_pixbuf-2.0.so  /usr/lib/libatk-1.0.so  /usr/lib/libpango-1.0.so  /usr/lib/libcairo.so  /usr/lib/libharfbuzz.so  /usr/lib/libgio-2.0.so  /usr/lib/libgobject-2.0.so  /usr/lib/libglib-2.0.so  -Wl,--unresolved-symbols=ignore-in-shared-libs  -Wl,-rpath-link,/home/laradev/backup/netiptv/linux/flutter/ephemeral/.plugin_symlinks/fvp/linux/mdk-sdk/lib/amd64
   OBJECT_DIR = runner/CMakeFiles/evoflix.dir
   POST_BUILD = :
   PRE_LINK = :
@@ -268,7 +268,7 @@ build intermediates_do_not_run/evoflix: CXX_EXECUTABLE_LINKER__evoflix_Debug run
 # Utility command for edit_cache
 
 build runner/CMakeFiles/edit_cache.util: CUSTOM_COMMAND
-  COMMAND = cd /home/zerobug/dev/iptv_smarters_pro/netiptv/build/linux/x64/debug/runner && /usr/bin/ccmake -S/home/zerobug/dev/iptv_smarters_pro/netiptv/linux -B/home/zerobug/dev/iptv_smarters_pro/netiptv/build/linux/x64/debug
+  COMMAND = cd /home/laradev/backup/netiptv/build/linux/x64/debug/runner && /usr/bin/ccmake -S/home/laradev/backup/netiptv/linux -B/home/laradev/backup/netiptv/build/linux/x64/debug
   DESC = Running CMake cache editor...
   pool = console
   restat = 1
@@ -280,7 +280,7 @@ build runner/edit_cache: phony runner/CMakeFiles/edit_cache.util
 # Utility command for rebuild_cache
 
 build runner/CMakeFiles/rebuild_cache.util: CUSTOM_COMMAND
-  COMMAND = cd /home/zerobug/dev/iptv_smarters_pro/netiptv/build/linux/x64/debug/runner && /usr/bin/cmake --regenerate-during-build -S/home/zerobug/dev/iptv_smarters_pro/netiptv/linux -B/home/zerobug/dev/iptv_smarters_pro/netiptv/build/linux/x64/debug
+  COMMAND = cd /home/laradev/backup/netiptv/build/linux/x64/debug/runner && /usr/bin/cmake --regenerate-during-build -S/home/laradev/backup/netiptv/linux -B/home/laradev/backup/netiptv/build/linux/x64/debug
   DESC = Running CMake to regenerate build system...
   pool = console
   restat = 1
@@ -298,7 +298,7 @@ build runner/list_install_components: phony
 # Utility command for install
 
 build runner/CMakeFiles/install.util: CUSTOM_COMMAND runner/all
-  COMMAND = cd /home/zerobug/dev/iptv_smarters_pro/netiptv/build/linux/x64/debug/runner && /usr/bin/cmake -P cmake_install.cmake
+  COMMAND = cd /home/laradev/backup/netiptv/build/linux/x64/debug/runner && /usr/bin/cmake -P cmake_install.cmake
   DESC = Install the project...
   pool = console
   restat = 1
@@ -310,7 +310,7 @@ build runner/install: phony runner/CMakeFiles/install.util
 # Utility command for install/local
 
 build runner/CMakeFiles/install/local.util: CUSTOM_COMMAND runner/all
-  COMMAND = cd /home/zerobug/dev/iptv_smarters_pro/netiptv/build/linux/x64/debug/runner && /usr/bin/cmake -DCMAKE_INSTALL_LOCAL_ONLY=1 -P cmake_install.cmake
+  COMMAND = cd /home/laradev/backup/netiptv/build/linux/x64/debug/runner && /usr/bin/cmake -DCMAKE_INSTALL_LOCAL_ONLY=1 -P cmake_install.cmake
   DESC = Installing only the local directory...
   pool = console
   restat = 1
@@ -322,7 +322,7 @@ build runner/install/local: phony runner/CMakeFiles/install/local.util
 # Utility command for install/strip
 
 build runner/CMakeFiles/install/strip.util: CUSTOM_COMMAND runner/all
-  COMMAND = cd /home/zerobug/dev/iptv_smarters_pro/netiptv/build/linux/x64/debug/runner && /usr/bin/cmake -DCMAKE_INSTALL_DO_STRIP=1 -P cmake_install.cmake
+  COMMAND = cd /home/laradev/backup/netiptv/build/linux/x64/debug/runner && /usr/bin/cmake -DCMAKE_INSTALL_DO_STRIP=1 -P cmake_install.cmake
   DESC = Installing the project stripped...
   pool = console
   restat = 1
@@ -331,7 +331,130 @@ build runner/install/strip: phony runner/CMakeFiles/install/strip.util
 
 # =============================================================================
 # Write statements declared in CMakeLists.txt:
-# /home/zerobug/dev/iptv_smarters_pro/netiptv/linux/flutter/generated_plugins.cmake
+# /home/laradev/backup/netiptv/linux/flutter/generated_plugins.cmake
+# =============================================================================
+
+# =============================================================================
+# Object build statements for SHARED_LIBRARY target fvp_plugin
+
+
+#############################################
+# Order-only phony target for fvp_plugin
+
+build cmake_object_order_depends_target_fvp_plugin: phony || flutter/flutter_assemble
+
+build plugins/fvp/CMakeFiles/fvp_plugin.dir/fvp_plugin.cc.o: CXX_COMPILER__fvp_plugin_unscanned_Debug /home/laradev/backup/netiptv/linux/flutter/ephemeral/.plugin_symlinks/fvp/linux/fvp_plugin.cc || cmake_object_order_depends_target_fvp_plugin
+  CONFIG = Debug
+  DEFINES = -DFLUTTER_PLUGIN_IMPL -Dfvp_plugin_EXPORTS
+  DEP_FILE = plugins/fvp/CMakeFiles/fvp_plugin.dir/fvp_plugin.cc.o.d
+  FLAGS = -g -std=gnu++20 -fPIC -fvisibility=hidden -Wall -Werror -fno-rtti -fno-exceptions -ffunction-sections -fdata-sections -Wno-unused-function -pthread
+  INCLUDES = -I/home/laradev/backup/netiptv/linux/flutter/ephemeral -isystem /usr/include/gtk-3.0 -isystem /usr/include/pango-1.0 -isystem /usr/include/cloudproviders -isystem /usr/include/cairo -isystem /usr/include/gdk-pixbuf-2.0 -isystem /usr/include/glycin-2 -isystem /usr/include/at-spi2-atk/2.0 -isystem /usr/include/at-spi-2.0 -isystem /usr/include/atk-1.0 -isystem /usr/include/dbus-1.0 -isystem /usr/lib/dbus-1.0/include -isystem /usr/include/fribidi -isystem /usr/include/pixman-1 -isystem /usr/include/harfbuzz -isystem /usr/include/freetype2 -isystem /usr/include/libpng16 -isystem /usr/include/gio-unix-2.0 -isystem /usr/include/glib-2.0 -isystem /usr/lib/glib-2.0/include -isystem /usr/include/libmount -isystem /usr/include/blkid -isystem /usr/include/sysprof-6 -isystem /home/laradev/backup/netiptv/linux/flutter/ephemeral/.plugin_symlinks/fvp/linux/mdk-sdk/include
+  OBJECT_DIR = plugins/fvp/CMakeFiles/fvp_plugin.dir
+  OBJECT_FILE_DIR = plugins/fvp/CMakeFiles/fvp_plugin.dir
+  TARGET_SUPPORT_DIR = plugins/fvp/CMakeFiles/fvp_plugin.dir
+
+build plugins/fvp/CMakeFiles/fvp_plugin.dir/__/lib/src/callbacks.cpp.o: CXX_COMPILER__fvp_plugin_unscanned_Debug /home/laradev/backup/netiptv/linux/flutter/ephemeral/.plugin_symlinks/fvp/lib/src/callbacks.cpp || cmake_object_order_depends_target_fvp_plugin
+  CONFIG = Debug
+  DEFINES = -DFLUTTER_PLUGIN_IMPL -Dfvp_plugin_EXPORTS
+  DEP_FILE = plugins/fvp/CMakeFiles/fvp_plugin.dir/__/lib/src/callbacks.cpp.o.d
+  FLAGS = -g -std=gnu++20 -fPIC -fvisibility=hidden -Wall -Werror -fno-rtti -fno-exceptions -ffunction-sections -fdata-sections -Wno-unused-function -pthread
+  INCLUDES = -I/home/laradev/backup/netiptv/linux/flutter/ephemeral -isystem /usr/include/gtk-3.0 -isystem /usr/include/pango-1.0 -isystem /usr/include/cloudproviders -isystem /usr/include/cairo -isystem /usr/include/gdk-pixbuf-2.0 -isystem /usr/include/glycin-2 -isystem /usr/include/at-spi2-atk/2.0 -isystem /usr/include/at-spi-2.0 -isystem /usr/include/atk-1.0 -isystem /usr/include/dbus-1.0 -isystem /usr/lib/dbus-1.0/include -isystem /usr/include/fribidi -isystem /usr/include/pixman-1 -isystem /usr/include/harfbuzz -isystem /usr/include/freetype2 -isystem /usr/include/libpng16 -isystem /usr/include/gio-unix-2.0 -isystem /usr/include/glib-2.0 -isystem /usr/lib/glib-2.0/include -isystem /usr/include/libmount -isystem /usr/include/blkid -isystem /usr/include/sysprof-6 -isystem /home/laradev/backup/netiptv/linux/flutter/ephemeral/.plugin_symlinks/fvp/linux/mdk-sdk/include
+  OBJECT_DIR = plugins/fvp/CMakeFiles/fvp_plugin.dir
+  OBJECT_FILE_DIR = plugins/fvp/CMakeFiles/fvp_plugin.dir/__/lib/src
+  TARGET_SUPPORT_DIR = plugins/fvp/CMakeFiles/fvp_plugin.dir
+
+
+# =============================================================================
+# Link build statements for SHARED_LIBRARY target fvp_plugin
+
+
+#############################################
+# Link the shared library plugins/fvp/libfvp_plugin.so
+
+build plugins/fvp/libfvp_plugin.so: CXX_SHARED_LIBRARY_LINKER__fvp_plugin_Debug plugins/fvp/CMakeFiles/fvp_plugin.dir/fvp_plugin.cc.o plugins/fvp/CMakeFiles/fvp_plugin.dir/__/lib/src/callbacks.cpp.o | /home/laradev/backup/netiptv/linux/flutter/ephemeral/.plugin_symlinks/fvp/linux/mdk-sdk/lib/amd64/libmdk.so /home/laradev/backup/netiptv/linux/flutter/ephemeral/libflutter_linux_gtk.so /usr/lib/libgtk-3.so /usr/lib/libgdk-3.so /usr/lib/libz.so /usr/lib/libpangocairo-1.0.so /usr/lib/libcairo-gobject.so /usr/lib/libgdk_pixbuf-2.0.so /usr/lib/libatk-1.0.so /usr/lib/libpango-1.0.so /usr/lib/libcairo.so /usr/lib/libharfbuzz.so /usr/lib/libgio-2.0.so /usr/lib/libgobject-2.0.so /usr/lib/libglib-2.0.so || flutter/flutter_assemble
+  CONFIG = Debug
+  DEP_FILE = plugins/fvp/CMakeFiles/fvp_plugin.dir/link.d
+  LANGUAGE_COMPILE_FLAGS = -g
+  LINK_FLAGS = -shared -Wl,--enable-new-dtags -Wl,-z,origin -Xlinker --dependency-file=plugins/fvp/CMakeFiles/fvp_plugin.dir/link.d
+  LINK_LIBRARIES = -Wl,-rpath,"\$$ORIGIN:/home/laradev/backup/netiptv/linux/flutter/ephemeral/.plugin_symlinks/fvp/linux/mdk-sdk/lib/amd64:/home/laradev/backup/netiptv/linux/flutter/ephemeral"  -Wl,--gc-sections  /home/laradev/backup/netiptv/linux/flutter/ephemeral/.plugin_symlinks/fvp/linux/mdk-sdk/lib/amd64/libmdk.so  /home/laradev/backup/netiptv/linux/flutter/ephemeral/libflutter_linux_gtk.so  /usr/lib/libgtk-3.so  /usr/lib/libgdk-3.so  /usr/lib/libz.so  /usr/lib/libpangocairo-1.0.so  /usr/lib/libcairo-gobject.so  /usr/lib/libgdk_pixbuf-2.0.so  /usr/lib/libatk-1.0.so  /usr/lib/libpango-1.0.so  /usr/lib/libcairo.so  /usr/lib/libharfbuzz.so  /usr/lib/libgio-2.0.so  /usr/lib/libgobject-2.0.so  /usr/lib/libglib-2.0.so  -Wl,-rpath-link,/home/laradev/backup/netiptv/linux/flutter/ephemeral/.plugin_symlinks/fvp/linux/mdk-sdk/lib/amd64
+  OBJECT_DIR = plugins/fvp/CMakeFiles/fvp_plugin.dir
+  POST_BUILD = :
+  PRE_LINK = :
+  SONAME = libfvp_plugin.so
+  SONAME_FLAG = -Wl,-soname,
+  TARGET_FILE = plugins/fvp/libfvp_plugin.so
+  TARGET_PDB = fvp_plugin.so.dbg
+  TARGET_SUPPORT_DIR = plugins/fvp/CMakeFiles/fvp_plugin.dir
+
+
+#############################################
+# Utility command for edit_cache
+
+build plugins/fvp/CMakeFiles/edit_cache.util: CUSTOM_COMMAND
+  COMMAND = cd /home/laradev/backup/netiptv/build/linux/x64/debug/plugins/fvp && /usr/bin/ccmake -S/home/laradev/backup/netiptv/linux -B/home/laradev/backup/netiptv/build/linux/x64/debug
+  DESC = Running CMake cache editor...
+  pool = console
+  restat = 1
+
+build plugins/fvp/edit_cache: phony plugins/fvp/CMakeFiles/edit_cache.util
+
+
+#############################################
+# Utility command for rebuild_cache
+
+build plugins/fvp/CMakeFiles/rebuild_cache.util: CUSTOM_COMMAND
+  COMMAND = cd /home/laradev/backup/netiptv/build/linux/x64/debug/plugins/fvp && /usr/bin/cmake --regenerate-during-build -S/home/laradev/backup/netiptv/linux -B/home/laradev/backup/netiptv/build/linux/x64/debug
+  DESC = Running CMake to regenerate build system...
+  pool = console
+  restat = 1
+
+build plugins/fvp/rebuild_cache: phony plugins/fvp/CMakeFiles/rebuild_cache.util
+
+
+#############################################
+# Utility command for list_install_components
+
+build plugins/fvp/list_install_components: phony
+
+
+#############################################
+# Utility command for install
+
+build plugins/fvp/CMakeFiles/install.util: CUSTOM_COMMAND plugins/fvp/all
+  COMMAND = cd /home/laradev/backup/netiptv/build/linux/x64/debug/plugins/fvp && /usr/bin/cmake -P cmake_install.cmake
+  DESC = Install the project...
+  pool = console
+  restat = 1
+
+build plugins/fvp/install: phony plugins/fvp/CMakeFiles/install.util
+
+
+#############################################
+# Utility command for install/local
+
+build plugins/fvp/CMakeFiles/install/local.util: CUSTOM_COMMAND plugins/fvp/all
+  COMMAND = cd /home/laradev/backup/netiptv/build/linux/x64/debug/plugins/fvp && /usr/bin/cmake -DCMAKE_INSTALL_LOCAL_ONLY=1 -P cmake_install.cmake
+  DESC = Installing only the local directory...
+  pool = console
+  restat = 1
+
+build plugins/fvp/install/local: phony plugins/fvp/CMakeFiles/install/local.util
+
+
+#############################################
+# Utility command for install/strip
+
+build plugins/fvp/CMakeFiles/install/strip.util: CUSTOM_COMMAND plugins/fvp/all
+  COMMAND = cd /home/laradev/backup/netiptv/build/linux/x64/debug/plugins/fvp && /usr/bin/cmake -DCMAKE_INSTALL_DO_STRIP=1 -P cmake_install.cmake
+  DESC = Installing the project stripped...
+  pool = console
+  restat = 1
+
+build plugins/fvp/install/strip: phony plugins/fvp/CMakeFiles/install/strip.util
+
+# =============================================================================
+# Write statements declared in CMakeLists.txt:
+# /home/laradev/backup/netiptv/linux/flutter/generated_plugins.cmake
 # =============================================================================
 
 
@@ -349,12 +472,12 @@ build plugins/media_kit_libs_linux/MIMALLOC_TARGET: phony plugins/media_kit_libs
 
 build cmake_object_order_depends_target_media_kit_libs_linux_plugin: phony || flutter/flutter_assemble
 
-build plugins/media_kit_libs_linux/CMakeFiles/media_kit_libs_linux_plugin.dir/media_kit_libs_linux_plugin.cc.o: CXX_COMPILER__media_kit_libs_linux_plugin_unscanned_Debug /home/zerobug/dev/iptv_smarters_pro/netiptv/linux/flutter/ephemeral/.plugin_symlinks/media_kit_libs_linux/linux/media_kit_libs_linux_plugin.cc || cmake_object_order_depends_target_media_kit_libs_linux_plugin
+build plugins/media_kit_libs_linux/CMakeFiles/media_kit_libs_linux_plugin.dir/media_kit_libs_linux_plugin.cc.o: CXX_COMPILER__media_kit_libs_linux_plugin_unscanned_Debug /home/laradev/backup/netiptv/linux/flutter/ephemeral/.plugin_symlinks/media_kit_libs_linux/linux/media_kit_libs_linux_plugin.cc || cmake_object_order_depends_target_media_kit_libs_linux_plugin
   CONFIG = Debug
   DEFINES = -DFLUTTER_PLUGIN_IMPL -Dmedia_kit_libs_linux_plugin_EXPORTS
   DEP_FILE = plugins/media_kit_libs_linux/CMakeFiles/media_kit_libs_linux_plugin.dir/media_kit_libs_linux_plugin.cc.o.d
   FLAGS = -g -fPIC -fvisibility=hidden -Wall -Werror -pthread
-  INCLUDES = -I/home/zerobug/dev/iptv_smarters_pro/netiptv/linux/flutter/ephemeral -isystem /usr/include/gtk-3.0 -isystem /usr/include/pango-1.0 -isystem /usr/include/cloudproviders -isystem /usr/include/cairo -isystem /usr/include/gdk-pixbuf-2.0 -isystem /usr/include/glycin-2 -isystem /usr/include/at-spi2-atk/2.0 -isystem /usr/include/at-spi-2.0 -isystem /usr/include/atk-1.0 -isystem /usr/include/dbus-1.0 -isystem /usr/lib/dbus-1.0/include -isystem /usr/include/fribidi -isystem /usr/include/pixman-1 -isystem /usr/include/harfbuzz -isystem /usr/include/freetype2 -isystem /usr/include/libpng16 -isystem /usr/include/gio-unix-2.0 -isystem /usr/include/glib-2.0 -isystem /usr/lib/glib-2.0/include -isystem /usr/include/libmount -isystem /usr/include/blkid -isystem /usr/include/sysprof-6
+  INCLUDES = -I/home/laradev/backup/netiptv/linux/flutter/ephemeral -isystem /usr/include/gtk-3.0 -isystem /usr/include/pango-1.0 -isystem /usr/include/cloudproviders -isystem /usr/include/cairo -isystem /usr/include/gdk-pixbuf-2.0 -isystem /usr/include/glycin-2 -isystem /usr/include/at-spi2-atk/2.0 -isystem /usr/include/at-spi-2.0 -isystem /usr/include/atk-1.0 -isystem /usr/include/dbus-1.0 -isystem /usr/lib/dbus-1.0/include -isystem /usr/include/fribidi -isystem /usr/include/pixman-1 -isystem /usr/include/harfbuzz -isystem /usr/include/freetype2 -isystem /usr/include/libpng16 -isystem /usr/include/gio-unix-2.0 -isystem /usr/include/glib-2.0 -isystem /usr/lib/glib-2.0/include -isystem /usr/include/libmount -isystem /usr/include/blkid -isystem /usr/include/sysprof-6
   OBJECT_DIR = plugins/media_kit_libs_linux/CMakeFiles/media_kit_libs_linux_plugin.dir
   OBJECT_FILE_DIR = plugins/media_kit_libs_linux/CMakeFiles/media_kit_libs_linux_plugin.dir
   TARGET_SUPPORT_DIR = plugins/media_kit_libs_linux/CMakeFiles/media_kit_libs_linux_plugin.dir
@@ -367,12 +490,12 @@ build plugins/media_kit_libs_linux/CMakeFiles/media_kit_libs_linux_plugin.dir/me
 #############################################
 # Link the shared library plugins/media_kit_libs_linux/libmedia_kit_libs_linux_plugin.so
 
-build plugins/media_kit_libs_linux/libmedia_kit_libs_linux_plugin.so: CXX_SHARED_LIBRARY_LINKER__media_kit_libs_linux_plugin_Debug plugins/media_kit_libs_linux/CMakeFiles/media_kit_libs_linux_plugin.dir/media_kit_libs_linux_plugin.cc.o | /home/zerobug/dev/iptv_smarters_pro/netiptv/linux/flutter/ephemeral/libflutter_linux_gtk.so /usr/lib/libgtk-3.so /usr/lib/libgdk-3.so /usr/lib/libz.so /usr/lib/libpangocairo-1.0.so /usr/lib/libcairo-gobject.so /usr/lib/libgdk_pixbuf-2.0.so /usr/lib/libatk-1.0.so /usr/lib/libpango-1.0.so /usr/lib/libcairo.so /usr/lib/libharfbuzz.so /usr/lib/libgio-2.0.so /usr/lib/libgobject-2.0.so /usr/lib/libglib-2.0.so || flutter/flutter_assemble
+build plugins/media_kit_libs_linux/libmedia_kit_libs_linux_plugin.so: CXX_SHARED_LIBRARY_LINKER__media_kit_libs_linux_plugin_Debug plugins/media_kit_libs_linux/CMakeFiles/media_kit_libs_linux_plugin.dir/media_kit_libs_linux_plugin.cc.o | /home/laradev/backup/netiptv/linux/flutter/ephemeral/libflutter_linux_gtk.so /usr/lib/libgtk-3.so /usr/lib/libgdk-3.so /usr/lib/libz.so /usr/lib/libpangocairo-1.0.so /usr/lib/libcairo-gobject.so /usr/lib/libgdk_pixbuf-2.0.so /usr/lib/libatk-1.0.so /usr/lib/libpango-1.0.so /usr/lib/libcairo.so /usr/lib/libharfbuzz.so /usr/lib/libgio-2.0.so /usr/lib/libgobject-2.0.so /usr/lib/libglib-2.0.so || flutter/flutter_assemble
   CONFIG = Debug
   DEP_FILE = plugins/media_kit_libs_linux/CMakeFiles/media_kit_libs_linux_plugin.dir/link.d
   LANGUAGE_COMPILE_FLAGS = -g
   LINK_FLAGS = -shared -Xlinker --dependency-file=plugins/media_kit_libs_linux/CMakeFiles/media_kit_libs_linux_plugin.dir/link.d
-  LINK_LIBRARIES = -Wl,-rpath,/home/zerobug/dev/iptv_smarters_pro/netiptv/linux/flutter/ephemeral  /home/zerobug/dev/iptv_smarters_pro/netiptv/linux/flutter/ephemeral/libflutter_linux_gtk.so  /usr/lib/libgtk-3.so  /usr/lib/libgdk-3.so  /usr/lib/libz.so  /usr/lib/libpangocairo-1.0.so  /usr/lib/libcairo-gobject.so  /usr/lib/libgdk_pixbuf-2.0.so  /usr/lib/libatk-1.0.so  /usr/lib/libpango-1.0.so  /usr/lib/libcairo.so  /usr/lib/libharfbuzz.so  /usr/lib/libgio-2.0.so  /usr/lib/libgobject-2.0.so  /usr/lib/libglib-2.0.so
+  LINK_LIBRARIES = -Wl,-rpath,/home/laradev/backup/netiptv/linux/flutter/ephemeral  /home/laradev/backup/netiptv/linux/flutter/ephemeral/libflutter_linux_gtk.so  /usr/lib/libgtk-3.so  /usr/lib/libgdk-3.so  /usr/lib/libz.so  /usr/lib/libpangocairo-1.0.so  /usr/lib/libcairo-gobject.so  /usr/lib/libgdk_pixbuf-2.0.so  /usr/lib/libatk-1.0.so  /usr/lib/libpango-1.0.so  /usr/lib/libcairo.so  /usr/lib/libharfbuzz.so  /usr/lib/libgio-2.0.so  /usr/lib/libgobject-2.0.so  /usr/lib/libglib-2.0.so
   OBJECT_DIR = plugins/media_kit_libs_linux/CMakeFiles/media_kit_libs_linux_plugin.dir
   POST_BUILD = :
   PRE_LINK = :
@@ -387,7 +510,7 @@ build plugins/media_kit_libs_linux/libmedia_kit_libs_linux_plugin.so: CXX_SHARED
 # Utility command for edit_cache
 
 build plugins/media_kit_libs_linux/CMakeFiles/edit_cache.util: CUSTOM_COMMAND
-  COMMAND = cd /home/zerobug/dev/iptv_smarters_pro/netiptv/build/linux/x64/debug/plugins/media_kit_libs_linux && /usr/bin/ccmake -S/home/zerobug/dev/iptv_smarters_pro/netiptv/linux -B/home/zerobug/dev/iptv_smarters_pro/netiptv/build/linux/x64/debug
+  COMMAND = cd /home/laradev/backup/netiptv/build/linux/x64/debug/plugins/media_kit_libs_linux && /usr/bin/ccmake -S/home/laradev/backup/netiptv/linux -B/home/laradev/backup/netiptv/build/linux/x64/debug
   DESC = Running CMake cache editor...
   pool = console
   restat = 1
@@ -399,7 +522,7 @@ build plugins/media_kit_libs_linux/edit_cache: phony plugins/media_kit_libs_linu
 # Utility command for rebuild_cache
 
 build plugins/media_kit_libs_linux/CMakeFiles/rebuild_cache.util: CUSTOM_COMMAND
-  COMMAND = cd /home/zerobug/dev/iptv_smarters_pro/netiptv/build/linux/x64/debug/plugins/media_kit_libs_linux && /usr/bin/cmake --regenerate-during-build -S/home/zerobug/dev/iptv_smarters_pro/netiptv/linux -B/home/zerobug/dev/iptv_smarters_pro/netiptv/build/linux/x64/debug
+  COMMAND = cd /home/laradev/backup/netiptv/build/linux/x64/debug/plugins/media_kit_libs_linux && /usr/bin/cmake --regenerate-during-build -S/home/laradev/backup/netiptv/linux -B/home/laradev/backup/netiptv/build/linux/x64/debug
   DESC = Running CMake to regenerate build system...
   pool = console
   restat = 1
@@ -417,7 +540,7 @@ build plugins/media_kit_libs_linux/list_install_components: phony
 # Utility command for install
 
 build plugins/media_kit_libs_linux/CMakeFiles/install.util: CUSTOM_COMMAND plugins/media_kit_libs_linux/all
-  COMMAND = cd /home/zerobug/dev/iptv_smarters_pro/netiptv/build/linux/x64/debug/plugins/media_kit_libs_linux && /usr/bin/cmake -P cmake_install.cmake
+  COMMAND = cd /home/laradev/backup/netiptv/build/linux/x64/debug/plugins/media_kit_libs_linux && /usr/bin/cmake -P cmake_install.cmake
   DESC = Install the project...
   pool = console
   restat = 1
@@ -429,7 +552,7 @@ build plugins/media_kit_libs_linux/install: phony plugins/media_kit_libs_linux/C
 # Utility command for install/local
 
 build plugins/media_kit_libs_linux/CMakeFiles/install/local.util: CUSTOM_COMMAND plugins/media_kit_libs_linux/all
-  COMMAND = cd /home/zerobug/dev/iptv_smarters_pro/netiptv/build/linux/x64/debug/plugins/media_kit_libs_linux && /usr/bin/cmake -DCMAKE_INSTALL_LOCAL_ONLY=1 -P cmake_install.cmake
+  COMMAND = cd /home/laradev/backup/netiptv/build/linux/x64/debug/plugins/media_kit_libs_linux && /usr/bin/cmake -DCMAKE_INSTALL_LOCAL_ONLY=1 -P cmake_install.cmake
   DESC = Installing only the local directory...
   pool = console
   restat = 1
@@ -441,7 +564,7 @@ build plugins/media_kit_libs_linux/install/local: phony plugins/media_kit_libs_l
 # Utility command for install/strip
 
 build plugins/media_kit_libs_linux/CMakeFiles/install/strip.util: CUSTOM_COMMAND plugins/media_kit_libs_linux/all
-  COMMAND = cd /home/zerobug/dev/iptv_smarters_pro/netiptv/build/linux/x64/debug/plugins/media_kit_libs_linux && /usr/bin/cmake -DCMAKE_INSTALL_DO_STRIP=1 -P cmake_install.cmake
+  COMMAND = cd /home/laradev/backup/netiptv/build/linux/x64/debug/plugins/media_kit_libs_linux && /usr/bin/cmake -DCMAKE_INSTALL_DO_STRIP=1 -P cmake_install.cmake
   DESC = Installing the project stripped...
   pool = console
   restat = 1
@@ -456,7 +579,7 @@ build plugins/media_kit_libs_linux/CMakeFiles/MIMALLOC_TARGET | ${cmake_ninja_wo
 
 # =============================================================================
 # Write statements declared in CMakeLists.txt:
-# /home/zerobug/dev/iptv_smarters_pro/netiptv/linux/flutter/generated_plugins.cmake
+# /home/laradev/backup/netiptv/linux/flutter/generated_plugins.cmake
 # =============================================================================
 
 # =============================================================================
@@ -468,62 +591,62 @@ build plugins/media_kit_libs_linux/CMakeFiles/MIMALLOC_TARGET | ${cmake_ninja_wo
 
 build cmake_object_order_depends_target_media_kit_video_plugin: phony || flutter/flutter_assemble
 
-build plugins/media_kit_video/CMakeFiles/media_kit_video_plugin.dir/media_kit_video_plugin.cc.o: CXX_COMPILER__media_kit_video_plugin_unscanned_Debug /home/zerobug/dev/iptv_smarters_pro/netiptv/linux/flutter/ephemeral/.plugin_symlinks/media_kit_video/linux/media_kit_video_plugin.cc || cmake_object_order_depends_target_media_kit_video_plugin
+build plugins/media_kit_video/CMakeFiles/media_kit_video_plugin.dir/media_kit_video_plugin.cc.o: CXX_COMPILER__media_kit_video_plugin_unscanned_Debug /home/laradev/backup/netiptv/linux/flutter/ephemeral/.plugin_symlinks/media_kit_video/linux/media_kit_video_plugin.cc || cmake_object_order_depends_target_media_kit_video_plugin
   CONFIG = Debug
   DEFINES = -DFLUTTER_PLUGIN_IMPL -Dmedia_kit_video_plugin_EXPORTS
   DEP_FILE = plugins/media_kit_video/CMakeFiles/media_kit_video_plugin.dir/media_kit_video_plugin.cc.o.d
   FLAGS = -g -std=gnu++17 -fPIC -fvisibility=hidden -Wall -Werror -pthread
-  INCLUDES = -I/home/zerobug/dev/iptv_smarters_pro/netiptv/linux/flutter/ephemeral -isystem /usr/include/gtk-3.0 -isystem /usr/include/pango-1.0 -isystem /usr/include/cloudproviders -isystem /usr/include/cairo -isystem /usr/include/gdk-pixbuf-2.0 -isystem /usr/include/glycin-2 -isystem /usr/include/at-spi2-atk/2.0 -isystem /usr/include/at-spi-2.0 -isystem /usr/include/atk-1.0 -isystem /usr/include/dbus-1.0 -isystem /usr/lib/dbus-1.0/include -isystem /usr/include/fribidi -isystem /usr/include/pixman-1 -isystem /usr/include/harfbuzz -isystem /usr/include/freetype2 -isystem /usr/include/libpng16 -isystem /usr/include/gio-unix-2.0 -isystem /usr/include/glib-2.0 -isystem /usr/lib/glib-2.0/include -isystem /usr/include/libmount -isystem /usr/include/blkid -isystem /usr/include/sysprof-6
+  INCLUDES = -I/home/laradev/backup/netiptv/linux/flutter/ephemeral -isystem /usr/include/gtk-3.0 -isystem /usr/include/pango-1.0 -isystem /usr/include/cloudproviders -isystem /usr/include/cairo -isystem /usr/include/gdk-pixbuf-2.0 -isystem /usr/include/glycin-2 -isystem /usr/include/at-spi2-atk/2.0 -isystem /usr/include/at-spi-2.0 -isystem /usr/include/atk-1.0 -isystem /usr/include/dbus-1.0 -isystem /usr/lib/dbus-1.0/include -isystem /usr/include/fribidi -isystem /usr/include/pixman-1 -isystem /usr/include/harfbuzz -isystem /usr/include/freetype2 -isystem /usr/include/libpng16 -isystem /usr/include/gio-unix-2.0 -isystem /usr/include/glib-2.0 -isystem /usr/lib/glib-2.0/include -isystem /usr/include/libmount -isystem /usr/include/blkid -isystem /usr/include/sysprof-6
   OBJECT_DIR = plugins/media_kit_video/CMakeFiles/media_kit_video_plugin.dir
   OBJECT_FILE_DIR = plugins/media_kit_video/CMakeFiles/media_kit_video_plugin.dir
   TARGET_SUPPORT_DIR = plugins/media_kit_video/CMakeFiles/media_kit_video_plugin.dir
 
-build plugins/media_kit_video/CMakeFiles/media_kit_video_plugin.dir/texture_gl.cc.o: CXX_COMPILER__media_kit_video_plugin_unscanned_Debug /home/zerobug/dev/iptv_smarters_pro/netiptv/linux/flutter/ephemeral/.plugin_symlinks/media_kit_video/linux/texture_gl.cc || cmake_object_order_depends_target_media_kit_video_plugin
+build plugins/media_kit_video/CMakeFiles/media_kit_video_plugin.dir/texture_gl.cc.o: CXX_COMPILER__media_kit_video_plugin_unscanned_Debug /home/laradev/backup/netiptv/linux/flutter/ephemeral/.plugin_symlinks/media_kit_video/linux/texture_gl.cc || cmake_object_order_depends_target_media_kit_video_plugin
   CONFIG = Debug
   DEFINES = -DFLUTTER_PLUGIN_IMPL -Dmedia_kit_video_plugin_EXPORTS
   DEP_FILE = plugins/media_kit_video/CMakeFiles/media_kit_video_plugin.dir/texture_gl.cc.o.d
   FLAGS = -g -std=gnu++17 -fPIC -fvisibility=hidden -Wall -Werror -pthread
-  INCLUDES = -I/home/zerobug/dev/iptv_smarters_pro/netiptv/linux/flutter/ephemeral -isystem /usr/include/gtk-3.0 -isystem /usr/include/pango-1.0 -isystem /usr/include/cloudproviders -isystem /usr/include/cairo -isystem /usr/include/gdk-pixbuf-2.0 -isystem /usr/include/glycin-2 -isystem /usr/include/at-spi2-atk/2.0 -isystem /usr/include/at-spi-2.0 -isystem /usr/include/atk-1.0 -isystem /usr/include/dbus-1.0 -isystem /usr/lib/dbus-1.0/include -isystem /usr/include/fribidi -isystem /usr/include/pixman-1 -isystem /usr/include/harfbuzz -isystem /usr/include/freetype2 -isystem /usr/include/libpng16 -isystem /usr/include/gio-unix-2.0 -isystem /usr/include/glib-2.0 -isystem /usr/lib/glib-2.0/include -isystem /usr/include/libmount -isystem /usr/include/blkid -isystem /usr/include/sysprof-6
+  INCLUDES = -I/home/laradev/backup/netiptv/linux/flutter/ephemeral -isystem /usr/include/gtk-3.0 -isystem /usr/include/pango-1.0 -isystem /usr/include/cloudproviders -isystem /usr/include/cairo -isystem /usr/include/gdk-pixbuf-2.0 -isystem /usr/include/glycin-2 -isystem /usr/include/at-spi2-atk/2.0 -isystem /usr/include/at-spi-2.0 -isystem /usr/include/atk-1.0 -isystem /usr/include/dbus-1.0 -isystem /usr/lib/dbus-1.0/include -isystem /usr/include/fribidi -isystem /usr/include/pixman-1 -isystem /usr/include/harfbuzz -isystem /usr/include/freetype2 -isystem /usr/include/libpng16 -isystem /usr/include/gio-unix-2.0 -isystem /usr/include/glib-2.0 -isystem /usr/lib/glib-2.0/include -isystem /usr/include/libmount -isystem /usr/include/blkid -isystem /usr/include/sysprof-6
   OBJECT_DIR = plugins/media_kit_video/CMakeFiles/media_kit_video_plugin.dir
   OBJECT_FILE_DIR = plugins/media_kit_video/CMakeFiles/media_kit_video_plugin.dir
   TARGET_SUPPORT_DIR = plugins/media_kit_video/CMakeFiles/media_kit_video_plugin.dir
 
-build plugins/media_kit_video/CMakeFiles/media_kit_video_plugin.dir/texture_sw.cc.o: CXX_COMPILER__media_kit_video_plugin_unscanned_Debug /home/zerobug/dev/iptv_smarters_pro/netiptv/linux/flutter/ephemeral/.plugin_symlinks/media_kit_video/linux/texture_sw.cc || cmake_object_order_depends_target_media_kit_video_plugin
+build plugins/media_kit_video/CMakeFiles/media_kit_video_plugin.dir/texture_sw.cc.o: CXX_COMPILER__media_kit_video_plugin_unscanned_Debug /home/laradev/backup/netiptv/linux/flutter/ephemeral/.plugin_symlinks/media_kit_video/linux/texture_sw.cc || cmake_object_order_depends_target_media_kit_video_plugin
   CONFIG = Debug
   DEFINES = -DFLUTTER_PLUGIN_IMPL -Dmedia_kit_video_plugin_EXPORTS
   DEP_FILE = plugins/media_kit_video/CMakeFiles/media_kit_video_plugin.dir/texture_sw.cc.o.d
   FLAGS = -g -std=gnu++17 -fPIC -fvisibility=hidden -Wall -Werror -pthread
-  INCLUDES = -I/home/zerobug/dev/iptv_smarters_pro/netiptv/linux/flutter/ephemeral -isystem /usr/include/gtk-3.0 -isystem /usr/include/pango-1.0 -isystem /usr/include/cloudproviders -isystem /usr/include/cairo -isystem /usr/include/gdk-pixbuf-2.0 -isystem /usr/include/glycin-2 -isystem /usr/include/at-spi2-atk/2.0 -isystem /usr/include/at-spi-2.0 -isystem /usr/include/atk-1.0 -isystem /usr/include/dbus-1.0 -isystem /usr/lib/dbus-1.0/include -isystem /usr/include/fribidi -isystem /usr/include/pixman-1 -isystem /usr/include/harfbuzz -isystem /usr/include/freetype2 -isystem /usr/include/libpng16 -isystem /usr/include/gio-unix-2.0 -isystem /usr/include/glib-2.0 -isystem /usr/lib/glib-2.0/include -isystem /usr/include/libmount -isystem /usr/include/blkid -isystem /usr/include/sysprof-6
+  INCLUDES = -I/home/laradev/backup/netiptv/linux/flutter/ephemeral -isystem /usr/include/gtk-3.0 -isystem /usr/include/pango-1.0 -isystem /usr/include/cloudproviders -isystem /usr/include/cairo -isystem /usr/include/gdk-pixbuf-2.0 -isystem /usr/include/glycin-2 -isystem /usr/include/at-spi2-atk/2.0 -isystem /usr/include/at-spi-2.0 -isystem /usr/include/atk-1.0 -isystem /usr/include/dbus-1.0 -isystem /usr/lib/dbus-1.0/include -isystem /usr/include/fribidi -isystem /usr/include/pixman-1 -isystem /usr/include/harfbuzz -isystem /usr/include/freetype2 -isystem /usr/include/libpng16 -isystem /usr/include/gio-unix-2.0 -isystem /usr/include/glib-2.0 -isystem /usr/lib/glib-2.0/include -isystem /usr/include/libmount -isystem /usr/include/blkid -isystem /usr/include/sysprof-6
   OBJECT_DIR = plugins/media_kit_video/CMakeFiles/media_kit_video_plugin.dir
   OBJECT_FILE_DIR = plugins/media_kit_video/CMakeFiles/media_kit_video_plugin.dir
   TARGET_SUPPORT_DIR = plugins/media_kit_video/CMakeFiles/media_kit_video_plugin.dir
 
-build plugins/media_kit_video/CMakeFiles/media_kit_video_plugin.dir/video_output_manager.cc.o: CXX_COMPILER__media_kit_video_plugin_unscanned_Debug /home/zerobug/dev/iptv_smarters_pro/netiptv/linux/flutter/ephemeral/.plugin_symlinks/media_kit_video/linux/video_output_manager.cc || cmake_object_order_depends_target_media_kit_video_plugin
+build plugins/media_kit_video/CMakeFiles/media_kit_video_plugin.dir/video_output_manager.cc.o: CXX_COMPILER__media_kit_video_plugin_unscanned_Debug /home/laradev/backup/netiptv/linux/flutter/ephemeral/.plugin_symlinks/media_kit_video/linux/video_output_manager.cc || cmake_object_order_depends_target_media_kit_video_plugin
   CONFIG = Debug
   DEFINES = -DFLUTTER_PLUGIN_IMPL -Dmedia_kit_video_plugin_EXPORTS
   DEP_FILE = plugins/media_kit_video/CMakeFiles/media_kit_video_plugin.dir/video_output_manager.cc.o.d
   FLAGS = -g -std=gnu++17 -fPIC -fvisibility=hidden -Wall -Werror -pthread
-  INCLUDES = -I/home/zerobug/dev/iptv_smarters_pro/netiptv/linux/flutter/ephemeral -isystem /usr/include/gtk-3.0 -isystem /usr/include/pango-1.0 -isystem /usr/include/cloudproviders -isystem /usr/include/cairo -isystem /usr/include/gdk-pixbuf-2.0 -isystem /usr/include/glycin-2 -isystem /usr/include/at-spi2-atk/2.0 -isystem /usr/include/at-spi-2.0 -isystem /usr/include/atk-1.0 -isystem /usr/include/dbus-1.0 -isystem /usr/lib/dbus-1.0/include -isystem /usr/include/fribidi -isystem /usr/include/pixman-1 -isystem /usr/include/harfbuzz -isystem /usr/include/freetype2 -isystem /usr/include/libpng16 -isystem /usr/include/gio-unix-2.0 -isystem /usr/include/glib-2.0 -isystem /usr/lib/glib-2.0/include -isystem /usr/include/libmount -isystem /usr/include/blkid -isystem /usr/include/sysprof-6
+  INCLUDES = -I/home/laradev/backup/netiptv/linux/flutter/ephemeral -isystem /usr/include/gtk-3.0 -isystem /usr/include/pango-1.0 -isystem /usr/include/cloudproviders -isystem /usr/include/cairo -isystem /usr/include/gdk-pixbuf-2.0 -isystem /usr/include/glycin-2 -isystem /usr/include/at-spi2-atk/2.0 -isystem /usr/include/at-spi-2.0 -isystem /usr/include/atk-1.0 -isystem /usr/include/dbus-1.0 -isystem /usr/lib/dbus-1.0/include -isystem /usr/include/fribidi -isystem /usr/include/pixman-1 -isystem /usr/include/harfbuzz -isystem /usr/include/freetype2 -isystem /usr/include/libpng16 -isystem /usr/include/gio-unix-2.0 -isystem /usr/include/glib-2.0 -isystem /usr/lib/glib-2.0/include -isystem /usr/include/libmount -isystem /usr/include/blkid -isystem /usr/include/sysprof-6
   OBJECT_DIR = plugins/media_kit_video/CMakeFiles/media_kit_video_plugin.dir
   OBJECT_FILE_DIR = plugins/media_kit_video/CMakeFiles/media_kit_video_plugin.dir
   TARGET_SUPPORT_DIR = plugins/media_kit_video/CMakeFiles/media_kit_video_plugin.dir
 
-build plugins/media_kit_video/CMakeFiles/media_kit_video_plugin.dir/video_output.cc.o: CXX_COMPILER__media_kit_video_plugin_unscanned_Debug /home/zerobug/dev/iptv_smarters_pro/netiptv/linux/flutter/ephemeral/.plugin_symlinks/media_kit_video/linux/video_output.cc || cmake_object_order_depends_target_media_kit_video_plugin
+build plugins/media_kit_video/CMakeFiles/media_kit_video_plugin.dir/video_output.cc.o: CXX_COMPILER__media_kit_video_plugin_unscanned_Debug /home/laradev/backup/netiptv/linux/flutter/ephemeral/.plugin_symlinks/media_kit_video/linux/video_output.cc || cmake_object_order_depends_target_media_kit_video_plugin
   CONFIG = Debug
   DEFINES = -DFLUTTER_PLUGIN_IMPL -Dmedia_kit_video_plugin_EXPORTS
   DEP_FILE = plugins/media_kit_video/CMakeFiles/media_kit_video_plugin.dir/video_output.cc.o.d
   FLAGS = -g -std=gnu++17 -fPIC -fvisibility=hidden -Wall -Werror -pthread
-  INCLUDES = -I/home/zerobug/dev/iptv_smarters_pro/netiptv/linux/flutter/ephemeral -isystem /usr/include/gtk-3.0 -isystem /usr/include/pango-1.0 -isystem /usr/include/cloudproviders -isystem /usr/include/cairo -isystem /usr/include/gdk-pixbuf-2.0 -isystem /usr/include/glycin-2 -isystem /usr/include/at-spi2-atk/2.0 -isystem /usr/include/at-spi-2.0 -isystem /usr/include/atk-1.0 -isystem /usr/include/dbus-1.0 -isystem /usr/lib/dbus-1.0/include -isystem /usr/include/fribidi -isystem /usr/include/pixman-1 -isystem /usr/include/harfbuzz -isystem /usr/include/freetype2 -isystem /usr/include/libpng16 -isystem /usr/include/gio-unix-2.0 -isystem /usr/include/glib-2.0 -isystem /usr/lib/glib-2.0/include -isystem /usr/include/libmount -isystem /usr/include/blkid -isystem /usr/include/sysprof-6
+  INCLUDES = -I/home/laradev/backup/netiptv/linux/flutter/ephemeral -isystem /usr/include/gtk-3.0 -isystem /usr/include/pango-1.0 -isystem /usr/include/cloudproviders -isystem /usr/include/cairo -isystem /usr/include/gdk-pixbuf-2.0 -isystem /usr/include/glycin-2 -isystem /usr/include/at-spi2-atk/2.0 -isystem /usr/include/at-spi-2.0 -isystem /usr/include/atk-1.0 -isystem /usr/include/dbus-1.0 -isystem /usr/lib/dbus-1.0/include -isystem /usr/include/fribidi -isystem /usr/include/pixman-1 -isystem /usr/include/harfbuzz -isystem /usr/include/freetype2 -isystem /usr/include/libpng16 -isystem /usr/include/gio-unix-2.0 -isystem /usr/include/glib-2.0 -isystem /usr/lib/glib-2.0/include -isystem /usr/include/libmount -isystem /usr/include/blkid -isystem /usr/include/sysprof-6
   OBJECT_DIR = plugins/media_kit_video/CMakeFiles/media_kit_video_plugin.dir
   OBJECT_FILE_DIR = plugins/media_kit_video/CMakeFiles/media_kit_video_plugin.dir
   TARGET_SUPPORT_DIR = plugins/media_kit_video/CMakeFiles/media_kit_video_plugin.dir
 
-build plugins/media_kit_video/CMakeFiles/media_kit_video_plugin.dir/utils.cc.o: CXX_COMPILER__media_kit_video_plugin_unscanned_Debug /home/zerobug/dev/iptv_smarters_pro/netiptv/linux/flutter/ephemeral/.plugin_symlinks/media_kit_video/linux/utils.cc || cmake_object_order_depends_target_media_kit_video_plugin
+build plugins/media_kit_video/CMakeFiles/media_kit_video_plugin.dir/utils.cc.o: CXX_COMPILER__media_kit_video_plugin_unscanned_Debug /home/laradev/backup/netiptv/linux/flutter/ephemeral/.plugin_symlinks/media_kit_video/linux/utils.cc || cmake_object_order_depends_target_media_kit_video_plugin
   CONFIG = Debug
   DEFINES = -DFLUTTER_PLUGIN_IMPL -Dmedia_kit_video_plugin_EXPORTS
   DEP_FILE = plugins/media_kit_video/CMakeFiles/media_kit_video_plugin.dir/utils.cc.o.d
   FLAGS = -g -std=gnu++17 -fPIC -fvisibility=hidden -Wall -Werror -pthread
-  INCLUDES = -I/home/zerobug/dev/iptv_smarters_pro/netiptv/linux/flutter/ephemeral -isystem /usr/include/gtk-3.0 -isystem /usr/include/pango-1.0 -isystem /usr/include/cloudproviders -isystem /usr/include/cairo -isystem /usr/include/gdk-pixbuf-2.0 -isystem /usr/include/glycin-2 -isystem /usr/include/at-spi2-atk/2.0 -isystem /usr/include/at-spi-2.0 -isystem /usr/include/atk-1.0 -isystem /usr/include/dbus-1.0 -isystem /usr/lib/dbus-1.0/include -isystem /usr/include/fribidi -isystem /usr/include/pixman-1 -isystem /usr/include/harfbuzz -isystem /usr/include/freetype2 -isystem /usr/include/libpng16 -isystem /usr/include/gio-unix-2.0 -isystem /usr/include/glib-2.0 -isystem /usr/lib/glib-2.0/include -isystem /usr/include/libmount -isystem /usr/include/blkid -isystem /usr/include/sysprof-6
+  INCLUDES = -I/home/laradev/backup/netiptv/linux/flutter/ephemeral -isystem /usr/include/gtk-3.0 -isystem /usr/include/pango-1.0 -isystem /usr/include/cloudproviders -isystem /usr/include/cairo -isystem /usr/include/gdk-pixbuf-2.0 -isystem /usr/include/glycin-2 -isystem /usr/include/at-spi2-atk/2.0 -isystem /usr/include/at-spi-2.0 -isystem /usr/include/atk-1.0 -isystem /usr/include/dbus-1.0 -isystem /usr/lib/dbus-1.0/include -isystem /usr/include/fribidi -isystem /usr/include/pixman-1 -isystem /usr/include/harfbuzz -isystem /usr/include/freetype2 -isystem /usr/include/libpng16 -isystem /usr/include/gio-unix-2.0 -isystem /usr/include/glib-2.0 -isystem /usr/lib/glib-2.0/include -isystem /usr/include/libmount -isystem /usr/include/blkid -isystem /usr/include/sysprof-6
   OBJECT_DIR = plugins/media_kit_video/CMakeFiles/media_kit_video_plugin.dir
   OBJECT_FILE_DIR = plugins/media_kit_video/CMakeFiles/media_kit_video_plugin.dir
   TARGET_SUPPORT_DIR = plugins/media_kit_video/CMakeFiles/media_kit_video_plugin.dir
@@ -536,12 +659,12 @@ build plugins/media_kit_video/CMakeFiles/media_kit_video_plugin.dir/utils.cc.o: 
 #############################################
 # Link the shared library plugins/media_kit_video/libmedia_kit_video_plugin.so
 
-build plugins/media_kit_video/libmedia_kit_video_plugin.so: CXX_SHARED_LIBRARY_LINKER__media_kit_video_plugin_Debug plugins/media_kit_video/CMakeFiles/media_kit_video_plugin.dir/media_kit_video_plugin.cc.o plugins/media_kit_video/CMakeFiles/media_kit_video_plugin.dir/texture_gl.cc.o plugins/media_kit_video/CMakeFiles/media_kit_video_plugin.dir/texture_sw.cc.o plugins/media_kit_video/CMakeFiles/media_kit_video_plugin.dir/video_output_manager.cc.o plugins/media_kit_video/CMakeFiles/media_kit_video_plugin.dir/video_output.cc.o plugins/media_kit_video/CMakeFiles/media_kit_video_plugin.dir/utils.cc.o | /home/zerobug/dev/iptv_smarters_pro/netiptv/linux/flutter/ephemeral/libflutter_linux_gtk.so /usr/lib/libgtk-3.so /usr/lib/libgdk-3.so /usr/lib/libz.so /usr/lib/libpangocairo-1.0.so /usr/lib/libcairo-gobject.so /usr/lib/libgdk_pixbuf-2.0.so /usr/lib/libatk-1.0.so /usr/lib/libpango-1.0.so /usr/lib/libcairo.so /usr/lib/libharfbuzz.so /usr/lib/libgio-2.0.so /usr/lib/libgobject-2.0.so /usr/lib/libglib-2.0.so /usr/lib/libmpv.so /usr/lib/libepoxy.so || flutter/flutter_assemble
+build plugins/media_kit_video/libmedia_kit_video_plugin.so: CXX_SHARED_LIBRARY_LINKER__media_kit_video_plugin_Debug plugins/media_kit_video/CMakeFiles/media_kit_video_plugin.dir/media_kit_video_plugin.cc.o plugins/media_kit_video/CMakeFiles/media_kit_video_plugin.dir/texture_gl.cc.o plugins/media_kit_video/CMakeFiles/media_kit_video_plugin.dir/texture_sw.cc.o plugins/media_kit_video/CMakeFiles/media_kit_video_plugin.dir/video_output_manager.cc.o plugins/media_kit_video/CMakeFiles/media_kit_video_plugin.dir/video_output.cc.o plugins/media_kit_video/CMakeFiles/media_kit_video_plugin.dir/utils.cc.o | /home/laradev/backup/netiptv/linux/flutter/ephemeral/libflutter_linux_gtk.so /usr/lib/libgtk-3.so /usr/lib/libgdk-3.so /usr/lib/libz.so /usr/lib/libpangocairo-1.0.so /usr/lib/libcairo-gobject.so /usr/lib/libgdk_pixbuf-2.0.so /usr/lib/libatk-1.0.so /usr/lib/libpango-1.0.so /usr/lib/libcairo.so /usr/lib/libharfbuzz.so /usr/lib/libgio-2.0.so /usr/lib/libgobject-2.0.so /usr/lib/libglib-2.0.so /usr/lib/libmpv.so /usr/lib/libepoxy.so || flutter/flutter_assemble
   CONFIG = Debug
   DEP_FILE = plugins/media_kit_video/CMakeFiles/media_kit_video_plugin.dir/link.d
   LANGUAGE_COMPILE_FLAGS = -g
   LINK_FLAGS = -shared -Xlinker --dependency-file=plugins/media_kit_video/CMakeFiles/media_kit_video_plugin.dir/link.d
-  LINK_LIBRARIES = -Wl,-rpath,/home/zerobug/dev/iptv_smarters_pro/netiptv/linux/flutter/ephemeral  /home/zerobug/dev/iptv_smarters_pro/netiptv/linux/flutter/ephemeral/libflutter_linux_gtk.so  /usr/lib/libgtk-3.so  /usr/lib/libgdk-3.so  /usr/lib/libz.so  /usr/lib/libpangocairo-1.0.so  /usr/lib/libcairo-gobject.so  /usr/lib/libgdk_pixbuf-2.0.so  /usr/lib/libatk-1.0.so  /usr/lib/libpango-1.0.so  /usr/lib/libcairo.so  /usr/lib/libharfbuzz.so  /usr/lib/libgio-2.0.so  /usr/lib/libgobject-2.0.so  /usr/lib/libglib-2.0.so  /usr/lib/libmpv.so  /usr/lib/libepoxy.so
+  LINK_LIBRARIES = -Wl,-rpath,/home/laradev/backup/netiptv/linux/flutter/ephemeral  /home/laradev/backup/netiptv/linux/flutter/ephemeral/libflutter_linux_gtk.so  /usr/lib/libgtk-3.so  /usr/lib/libgdk-3.so  /usr/lib/libz.so  /usr/lib/libpangocairo-1.0.so  /usr/lib/libcairo-gobject.so  /usr/lib/libgdk_pixbuf-2.0.so  /usr/lib/libatk-1.0.so  /usr/lib/libpango-1.0.so  /usr/lib/libcairo.so  /usr/lib/libharfbuzz.so  /usr/lib/libgio-2.0.so  /usr/lib/libgobject-2.0.so  /usr/lib/libglib-2.0.so  /usr/lib/libmpv.so  /usr/lib/libepoxy.so
   OBJECT_DIR = plugins/media_kit_video/CMakeFiles/media_kit_video_plugin.dir
   POST_BUILD = :
   PRE_LINK = :
@@ -556,7 +679,7 @@ build plugins/media_kit_video/libmedia_kit_video_plugin.so: CXX_SHARED_LIBRARY_L
 # Utility command for edit_cache
 
 build plugins/media_kit_video/CMakeFiles/edit_cache.util: CUSTOM_COMMAND
-  COMMAND = cd /home/zerobug/dev/iptv_smarters_pro/netiptv/build/linux/x64/debug/plugins/media_kit_video && /usr/bin/ccmake -S/home/zerobug/dev/iptv_smarters_pro/netiptv/linux -B/home/zerobug/dev/iptv_smarters_pro/netiptv/build/linux/x64/debug
+  COMMAND = cd /home/laradev/backup/netiptv/build/linux/x64/debug/plugins/media_kit_video && /usr/bin/ccmake -S/home/laradev/backup/netiptv/linux -B/home/laradev/backup/netiptv/build/linux/x64/debug
   DESC = Running CMake cache editor...
   pool = console
   restat = 1
@@ -568,7 +691,7 @@ build plugins/media_kit_video/edit_cache: phony plugins/media_kit_video/CMakeFil
 # Utility command for rebuild_cache
 
 build plugins/media_kit_video/CMakeFiles/rebuild_cache.util: CUSTOM_COMMAND
-  COMMAND = cd /home/zerobug/dev/iptv_smarters_pro/netiptv/build/linux/x64/debug/plugins/media_kit_video && /usr/bin/cmake --regenerate-during-build -S/home/zerobug/dev/iptv_smarters_pro/netiptv/linux -B/home/zerobug/dev/iptv_smarters_pro/netiptv/build/linux/x64/debug
+  COMMAND = cd /home/laradev/backup/netiptv/build/linux/x64/debug/plugins/media_kit_video && /usr/bin/cmake --regenerate-during-build -S/home/laradev/backup/netiptv/linux -B/home/laradev/backup/netiptv/build/linux/x64/debug
   DESC = Running CMake to regenerate build system...
   pool = console
   restat = 1
@@ -586,7 +709,7 @@ build plugins/media_kit_video/list_install_components: phony
 # Utility command for install
 
 build plugins/media_kit_video/CMakeFiles/install.util: CUSTOM_COMMAND plugins/media_kit_video/all
-  COMMAND = cd /home/zerobug/dev/iptv_smarters_pro/netiptv/build/linux/x64/debug/plugins/media_kit_video && /usr/bin/cmake -P cmake_install.cmake
+  COMMAND = cd /home/laradev/backup/netiptv/build/linux/x64/debug/plugins/media_kit_video && /usr/bin/cmake -P cmake_install.cmake
   DESC = Install the project...
   pool = console
   restat = 1
@@ -598,7 +721,7 @@ build plugins/media_kit_video/install: phony plugins/media_kit_video/CMakeFiles/
 # Utility command for install/local
 
 build plugins/media_kit_video/CMakeFiles/install/local.util: CUSTOM_COMMAND plugins/media_kit_video/all
-  COMMAND = cd /home/zerobug/dev/iptv_smarters_pro/netiptv/build/linux/x64/debug/plugins/media_kit_video && /usr/bin/cmake -DCMAKE_INSTALL_LOCAL_ONLY=1 -P cmake_install.cmake
+  COMMAND = cd /home/laradev/backup/netiptv/build/linux/x64/debug/plugins/media_kit_video && /usr/bin/cmake -DCMAKE_INSTALL_LOCAL_ONLY=1 -P cmake_install.cmake
   DESC = Installing only the local directory...
   pool = console
   restat = 1
@@ -610,7 +733,7 @@ build plugins/media_kit_video/install/local: phony plugins/media_kit_video/CMake
 # Utility command for install/strip
 
 build plugins/media_kit_video/CMakeFiles/install/strip.util: CUSTOM_COMMAND plugins/media_kit_video/all
-  COMMAND = cd /home/zerobug/dev/iptv_smarters_pro/netiptv/build/linux/x64/debug/plugins/media_kit_video && /usr/bin/cmake -DCMAKE_INSTALL_DO_STRIP=1 -P cmake_install.cmake
+  COMMAND = cd /home/laradev/backup/netiptv/build/linux/x64/debug/plugins/media_kit_video && /usr/bin/cmake -DCMAKE_INSTALL_DO_STRIP=1 -P cmake_install.cmake
   DESC = Installing the project stripped...
   pool = console
   restat = 1
@@ -619,7 +742,7 @@ build plugins/media_kit_video/install/strip: phony plugins/media_kit_video/CMake
 
 # =============================================================================
 # Write statements declared in CMakeLists.txt:
-# /home/zerobug/dev/iptv_smarters_pro/netiptv/linux/flutter/generated_plugins.cmake
+# /home/laradev/backup/netiptv/linux/flutter/generated_plugins.cmake
 # =============================================================================
 
 # =============================================================================
@@ -631,22 +754,22 @@ build plugins/media_kit_video/install/strip: phony plugins/media_kit_video/CMake
 
 build cmake_object_order_depends_target_url_launcher_linux_plugin: phony || flutter/flutter_assemble
 
-build plugins/url_launcher_linux/CMakeFiles/url_launcher_linux_plugin.dir/messages.g.cc.o: CXX_COMPILER__url_launcher_linux_plugin_unscanned_Debug /home/zerobug/dev/iptv_smarters_pro/netiptv/linux/flutter/ephemeral/.plugin_symlinks/url_launcher_linux/linux/messages.g.cc || cmake_object_order_depends_target_url_launcher_linux_plugin
+build plugins/url_launcher_linux/CMakeFiles/url_launcher_linux_plugin.dir/messages.g.cc.o: CXX_COMPILER__url_launcher_linux_plugin_unscanned_Debug /home/laradev/backup/netiptv/linux/flutter/ephemeral/.plugin_symlinks/url_launcher_linux/linux/messages.g.cc || cmake_object_order_depends_target_url_launcher_linux_plugin
   CONFIG = Debug
   DEFINES = -DFLUTTER_PLUGIN_IMPL -Durl_launcher_linux_plugin_EXPORTS
   DEP_FILE = plugins/url_launcher_linux/CMakeFiles/url_launcher_linux_plugin.dir/messages.g.cc.o.d
   FLAGS = -g -fPIC -fvisibility=hidden -Wall -Werror -pthread
-  INCLUDES = -I/home/zerobug/dev/iptv_smarters_pro/netiptv/linux/flutter/ephemeral -isystem /usr/include/gtk-3.0 -isystem /usr/include/pango-1.0 -isystem /usr/include/cloudproviders -isystem /usr/include/cairo -isystem /usr/include/gdk-pixbuf-2.0 -isystem /usr/include/glycin-2 -isystem /usr/include/at-spi2-atk/2.0 -isystem /usr/include/at-spi-2.0 -isystem /usr/include/atk-1.0 -isystem /usr/include/dbus-1.0 -isystem /usr/lib/dbus-1.0/include -isystem /usr/include/fribidi -isystem /usr/include/pixman-1 -isystem /usr/include/harfbuzz -isystem /usr/include/freetype2 -isystem /usr/include/libpng16 -isystem /usr/include/gio-unix-2.0 -isystem /usr/include/glib-2.0 -isystem /usr/lib/glib-2.0/include -isystem /usr/include/libmount -isystem /usr/include/blkid -isystem /usr/include/sysprof-6
+  INCLUDES = -I/home/laradev/backup/netiptv/linux/flutter/ephemeral -isystem /usr/include/gtk-3.0 -isystem /usr/include/pango-1.0 -isystem /usr/include/cloudproviders -isystem /usr/include/cairo -isystem /usr/include/gdk-pixbuf-2.0 -isystem /usr/include/glycin-2 -isystem /usr/include/at-spi2-atk/2.0 -isystem /usr/include/at-spi-2.0 -isystem /usr/include/atk-1.0 -isystem /usr/include/dbus-1.0 -isystem /usr/lib/dbus-1.0/include -isystem /usr/include/fribidi -isystem /usr/include/pixman-1 -isystem /usr/include/harfbuzz -isystem /usr/include/freetype2 -isystem /usr/include/libpng16 -isystem /usr/include/gio-unix-2.0 -isystem /usr/include/glib-2.0 -isystem /usr/lib/glib-2.0/include -isystem /usr/include/libmount -isystem /usr/include/blkid -isystem /usr/include/sysprof-6
   OBJECT_DIR = plugins/url_launcher_linux/CMakeFiles/url_launcher_linux_plugin.dir
   OBJECT_FILE_DIR = plugins/url_launcher_linux/CMakeFiles/url_launcher_linux_plugin.dir
   TARGET_SUPPORT_DIR = plugins/url_launcher_linux/CMakeFiles/url_launcher_linux_plugin.dir
 
-build plugins/url_launcher_linux/CMakeFiles/url_launcher_linux_plugin.dir/url_launcher_plugin.cc.o: CXX_COMPILER__url_launcher_linux_plugin_unscanned_Debug /home/zerobug/dev/iptv_smarters_pro/netiptv/linux/flutter/ephemeral/.plugin_symlinks/url_launcher_linux/linux/url_launcher_plugin.cc || cmake_object_order_depends_target_url_launcher_linux_plugin
+build plugins/url_launcher_linux/CMakeFiles/url_launcher_linux_plugin.dir/url_launcher_plugin.cc.o: CXX_COMPILER__url_launcher_linux_plugin_unscanned_Debug /home/laradev/backup/netiptv/linux/flutter/ephemeral/.plugin_symlinks/url_launcher_linux/linux/url_launcher_plugin.cc || cmake_object_order_depends_target_url_launcher_linux_plugin
   CONFIG = Debug
   DEFINES = -DFLUTTER_PLUGIN_IMPL -Durl_launcher_linux_plugin_EXPORTS
   DEP_FILE = plugins/url_launcher_linux/CMakeFiles/url_launcher_linux_plugin.dir/url_launcher_plugin.cc.o.d
   FLAGS = -g -fPIC -fvisibility=hidden -Wall -Werror -pthread
-  INCLUDES = -I/home/zerobug/dev/iptv_smarters_pro/netiptv/linux/flutter/ephemeral -isystem /usr/include/gtk-3.0 -isystem /usr/include/pango-1.0 -isystem /usr/include/cloudproviders -isystem /usr/include/cairo -isystem /usr/include/gdk-pixbuf-2.0 -isystem /usr/include/glycin-2 -isystem /usr/include/at-spi2-atk/2.0 -isystem /usr/include/at-spi-2.0 -isystem /usr/include/atk-1.0 -isystem /usr/include/dbus-1.0 -isystem /usr/lib/dbus-1.0/include -isystem /usr/include/fribidi -isystem /usr/include/pixman-1 -isystem /usr/include/harfbuzz -isystem /usr/include/freetype2 -isystem /usr/include/libpng16 -isystem /usr/include/gio-unix-2.0 -isystem /usr/include/glib-2.0 -isystem /usr/lib/glib-2.0/include -isystem /usr/include/libmount -isystem /usr/include/blkid -isystem /usr/include/sysprof-6
+  INCLUDES = -I/home/laradev/backup/netiptv/linux/flutter/ephemeral -isystem /usr/include/gtk-3.0 -isystem /usr/include/pango-1.0 -isystem /usr/include/cloudproviders -isystem /usr/include/cairo -isystem /usr/include/gdk-pixbuf-2.0 -isystem /usr/include/glycin-2 -isystem /usr/include/at-spi2-atk/2.0 -isystem /usr/include/at-spi-2.0 -isystem /usr/include/atk-1.0 -isystem /usr/include/dbus-1.0 -isystem /usr/lib/dbus-1.0/include -isystem /usr/include/fribidi -isystem /usr/include/pixman-1 -isystem /usr/include/harfbuzz -isystem /usr/include/freetype2 -isystem /usr/include/libpng16 -isystem /usr/include/gio-unix-2.0 -isystem /usr/include/glib-2.0 -isystem /usr/lib/glib-2.0/include -isystem /usr/include/libmount -isystem /usr/include/blkid -isystem /usr/include/sysprof-6
   OBJECT_DIR = plugins/url_launcher_linux/CMakeFiles/url_launcher_linux_plugin.dir
   OBJECT_FILE_DIR = plugins/url_launcher_linux/CMakeFiles/url_launcher_linux_plugin.dir
   TARGET_SUPPORT_DIR = plugins/url_launcher_linux/CMakeFiles/url_launcher_linux_plugin.dir
@@ -659,12 +782,12 @@ build plugins/url_launcher_linux/CMakeFiles/url_launcher_linux_plugin.dir/url_la
 #############################################
 # Link the shared library plugins/url_launcher_linux/liburl_launcher_linux_plugin.so
 
-build plugins/url_launcher_linux/liburl_launcher_linux_plugin.so: CXX_SHARED_LIBRARY_LINKER__url_launcher_linux_plugin_Debug plugins/url_launcher_linux/CMakeFiles/url_launcher_linux_plugin.dir/messages.g.cc.o plugins/url_launcher_linux/CMakeFiles/url_launcher_linux_plugin.dir/url_launcher_plugin.cc.o | /home/zerobug/dev/iptv_smarters_pro/netiptv/linux/flutter/ephemeral/libflutter_linux_gtk.so /usr/lib/libgtk-3.so /usr/lib/libgdk-3.so /usr/lib/libz.so /usr/lib/libpangocairo-1.0.so /usr/lib/libcairo-gobject.so /usr/lib/libgdk_pixbuf-2.0.so /usr/lib/libatk-1.0.so /usr/lib/libpango-1.0.so /usr/lib/libcairo.so /usr/lib/libharfbuzz.so /usr/lib/libgio-2.0.so /usr/lib/libgobject-2.0.so /usr/lib/libglib-2.0.so || flutter/flutter_assemble
+build plugins/url_launcher_linux/liburl_launcher_linux_plugin.so: CXX_SHARED_LIBRARY_LINKER__url_launcher_linux_plugin_Debug plugins/url_launcher_linux/CMakeFiles/url_launcher_linux_plugin.dir/messages.g.cc.o plugins/url_launcher_linux/CMakeFiles/url_launcher_linux_plugin.dir/url_launcher_plugin.cc.o | /home/laradev/backup/netiptv/linux/flutter/ephemeral/libflutter_linux_gtk.so /usr/lib/libgtk-3.so /usr/lib/libgdk-3.so /usr/lib/libz.so /usr/lib/libpangocairo-1.0.so /usr/lib/libcairo-gobject.so /usr/lib/libgdk_pixbuf-2.0.so /usr/lib/libatk-1.0.so /usr/lib/libpango-1.0.so /usr/lib/libcairo.so /usr/lib/libharfbuzz.so /usr/lib/libgio-2.0.so /usr/lib/libgobject-2.0.so /usr/lib/libglib-2.0.so || flutter/flutter_assemble
   CONFIG = Debug
   DEP_FILE = plugins/url_launcher_linux/CMakeFiles/url_launcher_linux_plugin.dir/link.d
   LANGUAGE_COMPILE_FLAGS = -g
   LINK_FLAGS = -shared -Xlinker --dependency-file=plugins/url_launcher_linux/CMakeFiles/url_launcher_linux_plugin.dir/link.d
-  LINK_LIBRARIES = -Wl,-rpath,/home/zerobug/dev/iptv_smarters_pro/netiptv/linux/flutter/ephemeral  /home/zerobug/dev/iptv_smarters_pro/netiptv/linux/flutter/ephemeral/libflutter_linux_gtk.so  /usr/lib/libgtk-3.so  /usr/lib/libgdk-3.so  /usr/lib/libz.so  /usr/lib/libpangocairo-1.0.so  /usr/lib/libcairo-gobject.so  /usr/lib/libgdk_pixbuf-2.0.so  /usr/lib/libatk-1.0.so  /usr/lib/libpango-1.0.so  /usr/lib/libcairo.so  /usr/lib/libharfbuzz.so  /usr/lib/libgio-2.0.so  /usr/lib/libgobject-2.0.so  /usr/lib/libglib-2.0.so
+  LINK_LIBRARIES = -Wl,-rpath,/home/laradev/backup/netiptv/linux/flutter/ephemeral  /home/laradev/backup/netiptv/linux/flutter/ephemeral/libflutter_linux_gtk.so  /usr/lib/libgtk-3.so  /usr/lib/libgdk-3.so  /usr/lib/libz.so  /usr/lib/libpangocairo-1.0.so  /usr/lib/libcairo-gobject.so  /usr/lib/libgdk_pixbuf-2.0.so  /usr/lib/libatk-1.0.so  /usr/lib/libpango-1.0.so  /usr/lib/libcairo.so  /usr/lib/libharfbuzz.so  /usr/lib/libgio-2.0.so  /usr/lib/libgobject-2.0.so  /usr/lib/libglib-2.0.so
   OBJECT_DIR = plugins/url_launcher_linux/CMakeFiles/url_launcher_linux_plugin.dir
   POST_BUILD = :
   PRE_LINK = :
@@ -679,7 +802,7 @@ build plugins/url_launcher_linux/liburl_launcher_linux_plugin.so: CXX_SHARED_LIB
 # Utility command for edit_cache
 
 build plugins/url_launcher_linux/CMakeFiles/edit_cache.util: CUSTOM_COMMAND
-  COMMAND = cd /home/zerobug/dev/iptv_smarters_pro/netiptv/build/linux/x64/debug/plugins/url_launcher_linux && /usr/bin/ccmake -S/home/zerobug/dev/iptv_smarters_pro/netiptv/linux -B/home/zerobug/dev/iptv_smarters_pro/netiptv/build/linux/x64/debug
+  COMMAND = cd /home/laradev/backup/netiptv/build/linux/x64/debug/plugins/url_launcher_linux && /usr/bin/ccmake -S/home/laradev/backup/netiptv/linux -B/home/laradev/backup/netiptv/build/linux/x64/debug
   DESC = Running CMake cache editor...
   pool = console
   restat = 1
@@ -691,7 +814,7 @@ build plugins/url_launcher_linux/edit_cache: phony plugins/url_launcher_linux/CM
 # Utility command for rebuild_cache
 
 build plugins/url_launcher_linux/CMakeFiles/rebuild_cache.util: CUSTOM_COMMAND
-  COMMAND = cd /home/zerobug/dev/iptv_smarters_pro/netiptv/build/linux/x64/debug/plugins/url_launcher_linux && /usr/bin/cmake --regenerate-during-build -S/home/zerobug/dev/iptv_smarters_pro/netiptv/linux -B/home/zerobug/dev/iptv_smarters_pro/netiptv/build/linux/x64/debug
+  COMMAND = cd /home/laradev/backup/netiptv/build/linux/x64/debug/plugins/url_launcher_linux && /usr/bin/cmake --regenerate-during-build -S/home/laradev/backup/netiptv/linux -B/home/laradev/backup/netiptv/build/linux/x64/debug
   DESC = Running CMake to regenerate build system...
   pool = console
   restat = 1
@@ -709,7 +832,7 @@ build plugins/url_launcher_linux/list_install_components: phony
 # Utility command for install
 
 build plugins/url_launcher_linux/CMakeFiles/install.util: CUSTOM_COMMAND plugins/url_launcher_linux/all
-  COMMAND = cd /home/zerobug/dev/iptv_smarters_pro/netiptv/build/linux/x64/debug/plugins/url_launcher_linux && /usr/bin/cmake -P cmake_install.cmake
+  COMMAND = cd /home/laradev/backup/netiptv/build/linux/x64/debug/plugins/url_launcher_linux && /usr/bin/cmake -P cmake_install.cmake
   DESC = Install the project...
   pool = console
   restat = 1
@@ -721,7 +844,7 @@ build plugins/url_launcher_linux/install: phony plugins/url_launcher_linux/CMake
 # Utility command for install/local
 
 build plugins/url_launcher_linux/CMakeFiles/install/local.util: CUSTOM_COMMAND plugins/url_launcher_linux/all
-  COMMAND = cd /home/zerobug/dev/iptv_smarters_pro/netiptv/build/linux/x64/debug/plugins/url_launcher_linux && /usr/bin/cmake -DCMAKE_INSTALL_LOCAL_ONLY=1 -P cmake_install.cmake
+  COMMAND = cd /home/laradev/backup/netiptv/build/linux/x64/debug/plugins/url_launcher_linux && /usr/bin/cmake -DCMAKE_INSTALL_LOCAL_ONLY=1 -P cmake_install.cmake
   DESC = Installing only the local directory...
   pool = console
   restat = 1
@@ -733,7 +856,7 @@ build plugins/url_launcher_linux/install/local: phony plugins/url_launcher_linux
 # Utility command for install/strip
 
 build plugins/url_launcher_linux/CMakeFiles/install/strip.util: CUSTOM_COMMAND plugins/url_launcher_linux/all
-  COMMAND = cd /home/zerobug/dev/iptv_smarters_pro/netiptv/build/linux/x64/debug/plugins/url_launcher_linux && /usr/bin/cmake -DCMAKE_INSTALL_DO_STRIP=1 -P cmake_install.cmake
+  COMMAND = cd /home/laradev/backup/netiptv/build/linux/x64/debug/plugins/url_launcher_linux && /usr/bin/cmake -DCMAKE_INSTALL_DO_STRIP=1 -P cmake_install.cmake
   DESC = Installing the project stripped...
   pool = console
   restat = 1
@@ -748,6 +871,10 @@ build MIMALLOC_TARGET: phony plugins/media_kit_libs_linux/MIMALLOC_TARGET
 build evoflix: phony intermediates_do_not_run/evoflix
 
 build flutter_assemble: phony flutter/flutter_assemble
+
+build fvp_plugin: phony plugins/fvp/libfvp_plugin.so
+
+build libfvp_plugin.so: phony plugins/fvp/libfvp_plugin.so
 
 build libmedia_kit_libs_linux_plugin.so: phony plugins/media_kit_libs_linux/libmedia_kit_libs_linux_plugin.so
 
@@ -767,42 +894,49 @@ build url_launcher_linux_plugin: phony plugins/url_launcher_linux/liburl_launche
 # =============================================================================
 
 #############################################
-# Folder: /home/zerobug/dev/iptv_smarters_pro/netiptv/build/linux/x64/debug
+# Folder: /home/laradev/backup/netiptv/build/linux/x64/debug
 
-build all: phony flutter/all runner/all plugins/media_kit_libs_linux/all plugins/media_kit_video/all plugins/url_launcher_linux/all
+build all: phony flutter/all runner/all plugins/fvp/all plugins/media_kit_libs_linux/all plugins/media_kit_video/all plugins/url_launcher_linux/all
 
 # =============================================================================
 
 #############################################
-# Folder: /home/zerobug/dev/iptv_smarters_pro/netiptv/build/linux/x64/debug/flutter
+# Folder: /home/laradev/backup/netiptv/build/linux/x64/debug/flutter
 
 build flutter/all: phony
 
 # =============================================================================
 
 #############################################
-# Folder: /home/zerobug/dev/iptv_smarters_pro/netiptv/build/linux/x64/debug/plugins/media_kit_libs_linux
+# Folder: /home/laradev/backup/netiptv/build/linux/x64/debug/plugins/fvp
+
+build plugins/fvp/all: phony plugins/fvp/libfvp_plugin.so
+
+# =============================================================================
+
+#############################################
+# Folder: /home/laradev/backup/netiptv/build/linux/x64/debug/plugins/media_kit_libs_linux
 
 build plugins/media_kit_libs_linux/all: phony plugins/media_kit_libs_linux/MIMALLOC_TARGET plugins/media_kit_libs_linux/libmedia_kit_libs_linux_plugin.so
 
 # =============================================================================
 
 #############################################
-# Folder: /home/zerobug/dev/iptv_smarters_pro/netiptv/build/linux/x64/debug/plugins/media_kit_video
+# Folder: /home/laradev/backup/netiptv/build/linux/x64/debug/plugins/media_kit_video
 
 build plugins/media_kit_video/all: phony plugins/media_kit_video/libmedia_kit_video_plugin.so
 
 # =============================================================================
 
 #############################################
-# Folder: /home/zerobug/dev/iptv_smarters_pro/netiptv/build/linux/x64/debug/plugins/url_launcher_linux
+# Folder: /home/laradev/backup/netiptv/build/linux/x64/debug/plugins/url_launcher_linux
 
 build plugins/url_launcher_linux/all: phony plugins/url_launcher_linux/liburl_launcher_linux_plugin.so
 
 # =============================================================================
 
 #############################################
-# Folder: /home/zerobug/dev/iptv_smarters_pro/netiptv/build/linux/x64/debug/runner
+# Folder: /home/laradev/backup/netiptv/build/linux/x64/debug/runner
 
 build runner/all: phony intermediates_do_not_run/evoflix
 
@@ -813,14 +947,14 @@ build runner/all: phony intermediates_do_not_run/evoflix
 #############################################
 # Re-run CMake if any of its inputs changed.
 
-build build.ninja /home/zerobug/dev/iptv_smarters_pro/netiptv/build/linux/x64/debug/cmake_install.cmake /home/zerobug/dev/iptv_smarters_pro/netiptv/build/linux/x64/debug/flutter/cmake_install.cmake /home/zerobug/dev/iptv_smarters_pro/netiptv/build/linux/x64/debug/runner/cmake_install.cmake /home/zerobug/dev/iptv_smarters_pro/netiptv/build/linux/x64/debug/plugins/media_kit_libs_linux/cmake_install.cmake /home/zerobug/dev/iptv_smarters_pro/netiptv/build/linux/x64/debug/plugins/media_kit_video/cmake_install.cmake /home/zerobug/dev/iptv_smarters_pro/netiptv/build/linux/x64/debug/plugins/url_launcher_linux/cmake_install.cmake: RERUN_CMAKE | /home/zerobug/dev/iptv_smarters_pro/netiptv/linux/CMakeLists.txt /home/zerobug/dev/iptv_smarters_pro/netiptv/linux/flutter/CMakeLists.txt /home/zerobug/dev/iptv_smarters_pro/netiptv/linux/flutter/ephemeral/.plugin_symlinks/media_kit_libs_linux/linux/CMakeLists.txt /home/zerobug/dev/iptv_smarters_pro/netiptv/linux/flutter/ephemeral/.plugin_symlinks/media_kit_video/linux/CMakeLists.txt /home/zerobug/dev/iptv_smarters_pro/netiptv/linux/flutter/ephemeral/.plugin_symlinks/url_launcher_linux/linux/CMakeLists.txt /home/zerobug/dev/iptv_smarters_pro/netiptv/linux/flutter/ephemeral/generated_config.cmake /home/zerobug/dev/iptv_smarters_pro/netiptv/linux/flutter/generated_plugins.cmake /home/zerobug/dev/iptv_smarters_pro/netiptv/linux/runner/CMakeLists.txt /usr/share/cmake/Modules/CMakeCXXInformation.cmake /usr/share/cmake/Modules/CMakeCommonLanguageInclude.cmake /usr/share/cmake/Modules/CMakeGenericSystem.cmake /usr/share/cmake/Modules/CMakeInitializeConfigs.cmake /usr/share/cmake/Modules/CMakeLanguageInformation.cmake /usr/share/cmake/Modules/CMakeSystemSpecificInformation.cmake /usr/share/cmake/Modules/CMakeSystemSpecificInitialize.cmake /usr/share/cmake/Modules/Compiler/CMakeCommonCompilerMacros.cmake /usr/share/cmake/Modules/Compiler/Clang-CXX.cmake /usr/share/cmake/Modules/Compiler/Clang.cmake /usr/share/cmake/Modules/Compiler/GNU.cmake /usr/share/cmake/Modules/FindPackageHandleStandardArgs.cmake /usr/share/cmake/Modules/FindPackageMessage.cmake /usr/share/cmake/Modules/FindPkgConfig.cmake /usr/share/cmake/Modules/Internal/CMakeCXXLinkerInformation.cmake /usr/share/cmake/Modules/Internal/CMakeCommonLinkerInformation.cmake /usr/share/cmake/Modules/Linker/GNU-CXX.cmake /usr/share/cmake/Modules/Linker/GNU.cmake /usr/share/cmake/Modules/Platform/Linker/GNU.cmake /usr/share/cmake/Modules/Platform/Linker/Linux-GNU-CXX.cmake /usr/share/cmake/Modules/Platform/Linker/Linux-GNU.cmake /usr/share/cmake/Modules/Platform/Linux-Clang-CXX.cmake /usr/share/cmake/Modules/Platform/Linux-GNU-CXX.cmake /usr/share/cmake/Modules/Platform/Linux-GNU.cmake /usr/share/cmake/Modules/Platform/Linux-Initialize.cmake /usr/share/cmake/Modules/Platform/Linux.cmake /usr/share/cmake/Modules/Platform/UnixPaths.cmake CMakeCache.txt CMakeFiles/4.2.0/CMakeCXXCompiler.cmake CMakeFiles/4.2.0/CMakeSystem.cmake
+build build.ninja /home/laradev/backup/netiptv/build/linux/x64/debug/cmake_install.cmake /home/laradev/backup/netiptv/build/linux/x64/debug/flutter/cmake_install.cmake /home/laradev/backup/netiptv/build/linux/x64/debug/runner/cmake_install.cmake /home/laradev/backup/netiptv/build/linux/x64/debug/plugins/fvp/cmake_install.cmake /home/laradev/backup/netiptv/build/linux/x64/debug/plugins/media_kit_libs_linux/cmake_install.cmake /home/laradev/backup/netiptv/build/linux/x64/debug/plugins/media_kit_video/cmake_install.cmake /home/laradev/backup/netiptv/build/linux/x64/debug/plugins/url_launcher_linux/cmake_install.cmake: RERUN_CMAKE | /home/laradev/backup/netiptv/linux/CMakeLists.txt /home/laradev/backup/netiptv/linux/flutter/CMakeLists.txt /home/laradev/backup/netiptv/linux/flutter/ephemeral/.plugin_symlinks/fvp/cmake/deps.cmake /home/laradev/backup/netiptv/linux/flutter/ephemeral/.plugin_symlinks/fvp/linux/CMakeLists.txt /home/laradev/backup/netiptv/linux/flutter/ephemeral/.plugin_symlinks/fvp/linux/mdk-sdk/lib/cmake/FindMDK.cmake /home/laradev/backup/netiptv/linux/flutter/ephemeral/.plugin_symlinks/media_kit_libs_linux/linux/CMakeLists.txt /home/laradev/backup/netiptv/linux/flutter/ephemeral/.plugin_symlinks/media_kit_video/linux/CMakeLists.txt /home/laradev/backup/netiptv/linux/flutter/ephemeral/.plugin_symlinks/url_launcher_linux/linux/CMakeLists.txt /home/laradev/backup/netiptv/linux/flutter/ephemeral/generated_config.cmake /home/laradev/backup/netiptv/linux/flutter/generated_plugins.cmake /home/laradev/backup/netiptv/linux/runner/CMakeLists.txt /usr/share/cmake/Modules/CMakeCXXInformation.cmake /usr/share/cmake/Modules/CMakeCommonLanguageInclude.cmake /usr/share/cmake/Modules/CMakeGenericSystem.cmake /usr/share/cmake/Modules/CMakeInitializeConfigs.cmake /usr/share/cmake/Modules/CMakeLanguageInformation.cmake /usr/share/cmake/Modules/CMakeSystemSpecificInformation.cmake /usr/share/cmake/Modules/CMakeSystemSpecificInitialize.cmake /usr/share/cmake/Modules/Compiler/CMakeCommonCompilerMacros.cmake /usr/share/cmake/Modules/Compiler/Clang-CXX.cmake /usr/share/cmake/Modules/Compiler/Clang.cmake /usr/share/cmake/Modules/Compiler/GNU.cmake /usr/share/cmake/Modules/FindPackageHandleStandardArgs.cmake /usr/share/cmake/Modules/FindPackageMessage.cmake /usr/share/cmake/Modules/FindPkgConfig.cmake /usr/share/cmake/Modules/Internal/CMakeCXXLinkerInformation.cmake /usr/share/cmake/Modules/Internal/CMakeCommonLinkerInformation.cmake /usr/share/cmake/Modules/Linker/GNU-CXX.cmake /usr/share/cmake/Modules/Linker/GNU.cmake /usr/share/cmake/Modules/Platform/Linker/GNU.cmake /usr/share/cmake/Modules/Platform/Linker/Linux-GNU-CXX.cmake /usr/share/cmake/Modules/Platform/Linker/Linux-GNU.cmake /usr/share/cmake/Modules/Platform/Linux-Clang-CXX.cmake /usr/share/cmake/Modules/Platform/Linux-GNU-CXX.cmake /usr/share/cmake/Modules/Platform/Linux-GNU.cmake /usr/share/cmake/Modules/Platform/Linux-Initialize.cmake /usr/share/cmake/Modules/Platform/Linux.cmake /usr/share/cmake/Modules/Platform/UnixPaths.cmake CMakeCache.txt CMakeFiles/4.2.1/CMakeCXXCompiler.cmake CMakeFiles/4.2.1/CMakeSystem.cmake
   pool = console
 
 
 #############################################
 # A missing CMake input file is not an error.
 
-build /home/zerobug/dev/iptv_smarters_pro/netiptv/linux/CMakeLists.txt /home/zerobug/dev/iptv_smarters_pro/netiptv/linux/flutter/CMakeLists.txt /home/zerobug/dev/iptv_smarters_pro/netiptv/linux/flutter/ephemeral/.plugin_symlinks/media_kit_libs_linux/linux/CMakeLists.txt /home/zerobug/dev/iptv_smarters_pro/netiptv/linux/flutter/ephemeral/.plugin_symlinks/media_kit_video/linux/CMakeLists.txt /home/zerobug/dev/iptv_smarters_pro/netiptv/linux/flutter/ephemeral/.plugin_symlinks/url_launcher_linux/linux/CMakeLists.txt /home/zerobug/dev/iptv_smarters_pro/netiptv/linux/flutter/ephemeral/generated_config.cmake /home/zerobug/dev/iptv_smarters_pro/netiptv/linux/flutter/generated_plugins.cmake /home/zerobug/dev/iptv_smarters_pro/netiptv/linux/runner/CMakeLists.txt /usr/share/cmake/Modules/CMakeCXXInformation.cmake /usr/share/cmake/Modules/CMakeCommonLanguageInclude.cmake /usr/share/cmake/Modules/CMakeGenericSystem.cmake /usr/share/cmake/Modules/CMakeInitializeConfigs.cmake /usr/share/cmake/Modules/CMakeLanguageInformation.cmake /usr/share/cmake/Modules/CMakeSystemSpecificInformation.cmake /usr/share/cmake/Modules/CMakeSystemSpecificInitialize.cmake /usr/share/cmake/Modules/Compiler/CMakeCommonCompilerMacros.cmake /usr/share/cmake/Modules/Compiler/Clang-CXX.cmake /usr/share/cmake/Modules/Compiler/Clang.cmake /usr/share/cmake/Modules/Compiler/GNU.cmake /usr/share/cmake/Modules/FindPackageHandleStandardArgs.cmake /usr/share/cmake/Modules/FindPackageMessage.cmake /usr/share/cmake/Modules/FindPkgConfig.cmake /usr/share/cmake/Modules/Internal/CMakeCXXLinkerInformation.cmake /usr/share/cmake/Modules/Internal/CMakeCommonLinkerInformation.cmake /usr/share/cmake/Modules/Linker/GNU-CXX.cmake /usr/share/cmake/Modules/Linker/GNU.cmake /usr/share/cmake/Modules/Platform/Linker/GNU.cmake /usr/share/cmake/Modules/Platform/Linker/Linux-GNU-CXX.cmake /usr/share/cmake/Modules/Platform/Linker/Linux-GNU.cmake /usr/share/cmake/Modules/Platform/Linux-Clang-CXX.cmake /usr/share/cmake/Modules/Platform/Linux-GNU-CXX.cmake /usr/share/cmake/Modules/Platform/Linux-GNU.cmake /usr/share/cmake/Modules/Platform/Linux-Initialize.cmake /usr/share/cmake/Modules/Platform/Linux.cmake /usr/share/cmake/Modules/Platform/UnixPaths.cmake CMakeCache.txt CMakeFiles/4.2.0/CMakeCXXCompiler.cmake CMakeFiles/4.2.0/CMakeSystem.cmake: phony
+build /home/laradev/backup/netiptv/linux/CMakeLists.txt /home/laradev/backup/netiptv/linux/flutter/CMakeLists.txt /home/laradev/backup/netiptv/linux/flutter/ephemeral/.plugin_symlinks/fvp/cmake/deps.cmake /home/laradev/backup/netiptv/linux/flutter/ephemeral/.plugin_symlinks/fvp/linux/CMakeLists.txt /home/laradev/backup/netiptv/linux/flutter/ephemeral/.plugin_symlinks/fvp/linux/mdk-sdk/lib/cmake/FindMDK.cmake /home/laradev/backup/netiptv/linux/flutter/ephemeral/.plugin_symlinks/media_kit_libs_linux/linux/CMakeLists.txt /home/laradev/backup/netiptv/linux/flutter/ephemeral/.plugin_symlinks/media_kit_video/linux/CMakeLists.txt /home/laradev/backup/netiptv/linux/flutter/ephemeral/.plugin_symlinks/url_launcher_linux/linux/CMakeLists.txt /home/laradev/backup/netiptv/linux/flutter/ephemeral/generated_config.cmake /home/laradev/backup/netiptv/linux/flutter/generated_plugins.cmake /home/laradev/backup/netiptv/linux/runner/CMakeLists.txt /usr/share/cmake/Modules/CMakeCXXInformation.cmake /usr/share/cmake/Modules/CMakeCommonLanguageInclude.cmake /usr/share/cmake/Modules/CMakeGenericSystem.cmake /usr/share/cmake/Modules/CMakeInitializeConfigs.cmake /usr/share/cmake/Modules/CMakeLanguageInformation.cmake /usr/share/cmake/Modules/CMakeSystemSpecificInformation.cmake /usr/share/cmake/Modules/CMakeSystemSpecificInitialize.cmake /usr/share/cmake/Modules/Compiler/CMakeCommonCompilerMacros.cmake /usr/share/cmake/Modules/Compiler/Clang-CXX.cmake /usr/share/cmake/Modules/Compiler/Clang.cmake /usr/share/cmake/Modules/Compiler/GNU.cmake /usr/share/cmake/Modules/FindPackageHandleStandardArgs.cmake /usr/share/cmake/Modules/FindPackageMessage.cmake /usr/share/cmake/Modules/FindPkgConfig.cmake /usr/share/cmake/Modules/Internal/CMakeCXXLinkerInformation.cmake /usr/share/cmake/Modules/Internal/CMakeCommonLinkerInformation.cmake /usr/share/cmake/Modules/Linker/GNU-CXX.cmake /usr/share/cmake/Modules/Linker/GNU.cmake /usr/share/cmake/Modules/Platform/Linker/GNU.cmake /usr/share/cmake/Modules/Platform/Linker/Linux-GNU-CXX.cmake /usr/share/cmake/Modules/Platform/Linker/Linux-GNU.cmake /usr/share/cmake/Modules/Platform/Linux-Clang-CXX.cmake /usr/share/cmake/Modules/Platform/Linux-GNU-CXX.cmake /usr/share/cmake/Modules/Platform/Linux-GNU.cmake /usr/share/cmake/Modules/Platform/Linux-Initialize.cmake /usr/share/cmake/Modules/Platform/Linux.cmake /usr/share/cmake/Modules/Platform/UnixPaths.cmake CMakeCache.txt CMakeFiles/4.2.1/CMakeCXXCompiler.cmake CMakeFiles/4.2.1/CMakeSystem.cmake: phony
 
 
 #############################################

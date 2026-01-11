@@ -156,7 +156,7 @@ class _PinEntryDialogState extends State<PinEntryDialog> {
               Text(
                 widget.subtitle!,
                 style: TextStyle(
-                  color: Colors.white.withOpacity(0.7),
+                  color: Colors.white.withValues(alpha: 0.7),
                   fontSize: isPhone ? 14 : 16,
                 ),
                 textAlign: TextAlign.center,
@@ -184,10 +184,10 @@ class _PinEntryDialogState extends State<PinEntryDialog> {
                 ),
                 margin: EdgeInsets.only(bottom: isPhone ? 16 : 20),
                 decoration: BoxDecoration(
-                  color: Colors.red.withOpacity(0.2),
+                  color: Colors.red.withValues(alpha: 0.2),
                   borderRadius: BorderRadius.circular(8),
                   border: Border.all(
-                    color: Colors.red.withOpacity(0.5),
+                    color: Colors.red.withValues(alpha: 0.5),
                     width: 1,
                   ),
                 ),
@@ -235,20 +235,20 @@ class _PinEntryDialogState extends State<PinEntryDialog> {
                     decoration: InputDecoration(
                       counterText: '',
                       filled: true,
-                      fillColor: Colors.white.withOpacity(0.1),
+                      fillColor: Colors.white.withValues(alpha: 0.1),
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(12),
                         borderSide: BorderSide(
                           color: _focusNodes[index].hasFocus
                               ? AppTheme.primaryGreen
-                              : Colors.white.withOpacity(0.3),
+                              : Colors.white.withValues(alpha: 0.3),
                           width: 2,
                         ),
                       ),
                       enabledBorder: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(12),
                         borderSide: BorderSide(
-                          color: Colors.white.withOpacity(0.3),
+                          color: Colors.white.withValues(alpha: 0.3),
                           width: 2,
                         ),
                       ),
@@ -278,7 +278,7 @@ class _PinEntryDialogState extends State<PinEntryDialog> {
               child: Text(
                 'Cancel',
                 style: TextStyle(
-                  color: Colors.white.withOpacity(0.7),
+                  color: Colors.white.withValues(alpha: 0.7),
                   fontSize: isPhone ? 14 : 16,
                 ),
               ),

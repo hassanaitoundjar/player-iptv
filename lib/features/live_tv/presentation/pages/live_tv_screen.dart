@@ -1,6 +1,5 @@
 import '../../../../core/exports/app_exports.dart';
 import '../../../../core/utils/parental_control_helper.dart';
-import '../../../home/presentation/widgets/app_sidebar.dart';
 
 class LiveTVScreen extends StatefulWidget {
   const LiveTVScreen({super.key});
@@ -15,50 +14,49 @@ class _LiveTVScreenState extends State<LiveTVScreen> {
   final FocusNode _searchFocusNode = FocusNode();
   final ScrollController _categoryScrollController = ScrollController();
   final ScrollController _gridScrollController = ScrollController();
-  
+
   List<CategoryModel> _categories = [];
   List<LiveChannelModel> _channels = [];
   List<LiveChannelModel> _filteredChannels = [];
-  
+
   bool _isLoading = true;
   String? _selectedCategoryId;
   bool _showFavoritesOnly = false;
   String? _connectionError;
-  
+
   // Remote control state
   int _focusedChannelIndex = 0;
-  int _focusedCategoryIndex = -1; // -1 = none, 0 = all, 1 = favorites, 2+ = categories
+  int _focusedCategoryIndex =
+      -1; // -1 = none, 0 = all, 1 = favorites, 2+ = categories
   bool _isSearchFocused = false;
   bool _showSearchClear = false;
-  static const int _gridColumns = 5;
-  static const int _gridColumnsPhone = 4; // 4 columns on phones in portrait
 
   @override
   void initState() {
     super.initState();
-    
+
     _loadUserInfo();
     _loadContent();
-    
+
     // Listen to search focus changes
     _searchFocusNode.addListener(_onSearchFocusChanged);
-    
+
     // Listen to search text changes
     _searchController.addListener(_onSearchTextChanged);
   }
-  
+
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
     // Set orientation after dependencies are available
     _setOrientation();
   }
-  
+
   void _setOrientation() {
     final mediaQuery = MediaQuery.of(context);
     final shortestSide = mediaQuery.size.shortestSide;
     final isPhone = shortestSide < 600;
-    
+
     if (isPhone) {
       // Force portrait on phones
       SystemChrome.setPreferredOrientations([
@@ -73,7 +71,7 @@ class _LiveTVScreenState extends State<LiveTVScreen> {
       ]);
     }
   }
-  
+
   void _onSearchTextChanged() {
     setState(() {
       _showSearchClear = _searchController.text.isNotEmpty;
@@ -97,11 +95,11 @@ class _LiveTVScreenState extends State<LiveTVScreen> {
     ]);
     super.dispose();
   }
-  
+
   bool _isPhone(BuildContext context) {
     return ResponsiveHelper.isPhone(context);
   }
-  
+
   int _getGridColumns(BuildContext context) {
     return ResponsiveHelper.getGridColumns(
       context,
@@ -126,7 +124,7 @@ class _LiveTVScreenState extends State<LiveTVScreen> {
   Future<void> _loadContent() async {
     // First, try to load from cache
     _loadFromCache();
-    
+
     // Then load fresh data from API
     await _loadFromApi();
   }
@@ -136,32 +134,61 @@ class _LiveTVScreenState extends State<LiveTVScreen> {
       // Load categories from cache first (fast)
       final cachedCategories = StorageHelper.getCachedLiveCategories();
       if (cachedCategories != null) {
-        final hiddenCategoryIds = StorageHelper.getHiddenCategories('live').toSet();
+        final hiddenCategoryIds =
+            StorageHelper.getHiddenCategories('live').toSet();
         final visibleCategories = cachedCategories
-            .where((cat) => !hiddenCategoryIds.contains(cat['category_id']?.toString()))
-              .map((json) => CategoryModel.fromJson(json))
-              .toList();
+            .where((cat) =>
+                !hiddenCategoryIds.contains(cat['category_id']?.toString()))
+            .map((json) => CategoryModel.fromJson(json))
+            .where((cat) => !ParentalControlHelper.isAdultContent(
+                  contentName: cat.categoryName,
+                  categoryId: cat.categoryId,
+                  type: 'live',
+                ))
+            .toList();
+
+        // Sort categories: adult categories go to the end
+        visibleCategories.sort((a, b) {
+          final aIsAdult = _isAdultCategory(a.categoryName);
+          final bIsAdult = _isAdultCategory(b.categoryName);
+
+          // If one is adult and the other isn't, adult goes to the end
+          if (aIsAdult && !bIsAdult) return 1;
+          if (!aIsAdult && bIsAdult) return -1;
+
+          // Otherwise, sort alphabetically
+          return a.categoryName
+              .toLowerCase()
+              .compareTo(b.categoryName.toLowerCase());
+        });
+
         setState(() {
           _categories = visibleCategories;
         });
       }
-      
+
       // Load channels from cache
       final cachedChannels = StorageHelper.getCachedLiveChannels();
       if (cachedChannels != null) {
-        final hiddenCategoryIds = StorageHelper.getHiddenCategories('live').toSet();
+        final hiddenCategoryIds =
+            StorageHelper.getHiddenCategories('live').toSet();
         final visibleChannels = cachedChannels
-            .where((channel) => !hiddenCategoryIds.contains(channel['category_id']?.toString()))
-              .map((json) => LiveChannelModel.fromJson(json))
-              .toList();
+            .where((channel) =>
+                !hiddenCategoryIds.contains(channel['category_id']?.toString()))
+            .map((json) => LiveChannelModel.fromJson(json))
+            .where((channel) => !ParentalControlHelper.isAdultContent(
+                  contentName: channel.name,
+                  categoryId: channel.categoryId,
+                  type: 'live',
+                ))
+            .toList();
         setState(() {
           _channels = visibleChannels;
           _filteredChannels = visibleChannels;
           _isLoading = false;
         });
       }
-    } catch (e) {
-    }
+    } catch (e) {}
   }
 
   Future<void> _loadFromApi() async {
@@ -171,26 +198,52 @@ class _LiveTVScreenState extends State<LiveTVScreen> {
         _connectionError = null;
       });
     }
-    
+
     try {
       // Load categories and channels in parallel for faster loading
       final results = await Future.wait([
         _apiService.getLiveCategories(),
         _apiService.getLiveStreams(),
       ]);
-      
+
       final categories = results[0] as List<CategoryModel>;
       final channels = results[1] as List<LiveChannelModel>;
-      
+
       // Filter out hidden categories
-      final hiddenCategoryIds = StorageHelper.getHiddenCategories('live').toSet();
-      final visibleCategories = categories.where((cat) => !hiddenCategoryIds.contains(cat.categoryId)).toList();
-      
-      // Show categories immediately (don't wait for channels to save)
-      setState(() {
-        _categories = visibleCategories;
+      final hiddenCategoryIds =
+          StorageHelper.getHiddenCategories('live').toSet();
+      final visibleCategories = categories
+          .where((cat) =>
+              !hiddenCategoryIds.contains(cat.categoryId) &&
+              !ParentalControlHelper.isAdultContent(
+                contentName: cat.categoryName,
+                categoryId: cat.categoryId,
+                type: 'live',
+              ))
+          .toList();
+
+      // Sort categories: adult categories go to the end
+      visibleCategories.sort((a, b) {
+        final aIsAdult = _isAdultCategory(a.categoryName);
+        final bIsAdult = _isAdultCategory(b.categoryName);
+
+        // If one is adult and the other isn't, adult goes to the end
+        if (aIsAdult && !bIsAdult) return 1;
+        if (!aIsAdult && bIsAdult) return -1;
+
+        // Otherwise, sort alphabetically
+        return a.categoryName
+            .toLowerCase()
+            .compareTo(b.categoryName.toLowerCase());
       });
-      
+
+      // Show categories immediately (don't wait for channels to save)
+      if (mounted) {
+        setState(() {
+          _categories = visibleCategories;
+        });
+      }
+
       // Save to cache in parallel
       await Future.wait([
         StorageHelper.saveLiveCategories(
@@ -200,43 +253,74 @@ class _LiveTVScreenState extends State<LiveTVScreen> {
           channels.map((e) => e.toJson()).toList(),
         ),
       ]);
-      
+
       // Filter out channels from hidden categories (reuse hiddenCategoryIds from above)
-      final visibleChannels = channels.where((channel) => !hiddenCategoryIds.contains(channel.categoryId)).toList();
-      
-      setState(() {
-        _channels = visibleChannels;
-        _filteredChannels = visibleChannels;
-        _isLoading = false;
-        _connectionError = null;
-      });
+      final visibleChannels = channels
+          .where((channel) =>
+              !hiddenCategoryIds.contains(channel.categoryId) &&
+              !ParentalControlHelper.isAdultContent(
+                contentName: channel.name,
+                categoryId: channel.categoryId,
+                type: 'live',
+              ))
+          .toList();
+
+      if (mounted) {
+        setState(() {
+          _channels = visibleChannels;
+          _filteredChannels = visibleChannels;
+          _isLoading = false;
+          _connectionError = null;
+        });
+      }
     } catch (e) {
-      
       // Only show error if we have no cached data
       if (_channels.isEmpty) {
-        setState(() {
-          _isLoading = false;
-          if (ConnectionHelper.isConnectionError(e)) {
-            _connectionError = ConnectionHelper.getErrorMessage(e);
-          }
-        });
+        if (mounted) {
+          setState(() {
+            _isLoading = false;
+            if (ConnectionHelper.isConnectionError(e)) {
+              _connectionError = ConnectionHelper.getErrorMessage(e);
+            }
+          });
+        }
       } else {
         // We have cached data, just stop loading
-        setState(() => _isLoading = false);
+        if (mounted) {
+          setState(() => _isLoading = false);
+        }
       }
     }
   }
 
+  bool _isAdultCategory(String categoryName) {
+    final lowerName = categoryName.toLowerCase();
+    final adultKeywords = [
+      'adult',
+      'xxx',
+      'porn',
+      '18+',
+      '+18',
+      'erotic',
+      'sex',
+      'mature',
+    ];
+
+    return adultKeywords.any((keyword) => lowerName.contains(keyword));
+  }
+
   int _getFavoriteChannelsCount() {
     final favoriteIds = StorageHelper.getFavorites().toSet();
-    return _channels.where((channel) => favoriteIds.contains(channel.streamId)).length;
+    return _channels
+        .where((channel) => favoriteIds.contains(channel.streamId))
+        .length;
   }
 
   void _filterChannels(String? categoryId, {bool favoritesOnly = false}) {
     setState(() {
       _selectedCategoryId = categoryId;
       _showFavoritesOnly = favoritesOnly;
-      
+
       if (favoritesOnly) {
         // Show only favorites - normalize to string for consistent comparison
         final favoriteIds = StorageHelper.getFavorites().toSet();
@@ -251,7 +335,7 @@ class _LiveTVScreenState extends State<LiveTVScreen> {
             .toList();
       }
       _searchChannels(_searchController.text);
-      
+
       // Reset focus to first channel when filtering
       _focusedChannelIndex = 0;
       _scrollToFocusedChannel();
@@ -261,7 +345,7 @@ class _LiveTVScreenState extends State<LiveTVScreen> {
   void _searchChannels(String query) {
     setState(() {
       List<LiveChannelModel> baseChannels;
-      
+
       if (_showFavoritesOnly) {
         // Filter by favorites - normalize to string for consistent comparison
         final favoriteIds = StorageHelper.getFavorites().toSet();
@@ -275,15 +359,16 @@ class _LiveTVScreenState extends State<LiveTVScreen> {
             .where((channel) => channel.categoryId == _selectedCategoryId)
             .toList();
       }
-      
+
       if (query.isEmpty) {
         _filteredChannels = baseChannels;
       } else {
         _filteredChannels = baseChannels
-            .where((channel) => channel.name.toLowerCase().contains(query.toLowerCase()))
+            .where((channel) =>
+                channel.name.toLowerCase().contains(query.toLowerCase()))
             .toList();
       }
-      
+
       // Reset focus to first channel when searching
       _focusedChannelIndex = 0;
       _scrollToFocusedChannel();
@@ -295,40 +380,44 @@ class _LiveTVScreenState extends State<LiveTVScreen> {
     RemoteControlHelper.handleNavigation(
       event: event,
       onKey: (key) {
-    // Handle search input separately
-    if (_isSearchFocused) {
-      if (key == LogicalKeyboardKey.arrowDown || key == LogicalKeyboardKey.escape) {
-        _searchFocusNode.unfocus();
-        setState(() {
-          _focusedCategoryIndex = 0;
-        });
-      }
-      return;
-    }
-    
-    // Navigation in category bar
-    if (_focusedCategoryIndex >= 0) {
-      _handleCategoryNavigation(key);
-      return;
-    }
-    
-    // Navigation in channel grid
-    _handleChannelGridNavigation(key);
+        // Handle search input separately
+        if (_isSearchFocused) {
+          if (key == LogicalKeyboardKey.arrowDown ||
+              key == LogicalKeyboardKey.escape) {
+            _searchFocusNode.unfocus();
+            setState(() {
+              _focusedCategoryIndex = 0;
+            });
+          }
+          return;
+        }
+
+        // Navigation in category bar
+        if (_focusedCategoryIndex >= 0) {
+          _handleCategoryNavigation(key);
+          return;
+        }
+
+        // Navigation in channel grid
+        _handleChannelGridNavigation(key);
       },
     );
   }
 
   void _handleCategoryNavigation(LogicalKeyboardKey key) {
-    final totalCategories = 2 + _categories.length; // All + Favorites + categories
-    
+    final totalCategories =
+        2 + _categories.length; // All + Favorites + categories
+
     if (key == LogicalKeyboardKey.arrowLeft) {
       setState(() {
-        _focusedCategoryIndex = (_focusedCategoryIndex - 1).clamp(0, totalCategories - 1);
+        _focusedCategoryIndex =
+            (_focusedCategoryIndex - 1).clamp(0, totalCategories - 1);
         _scrollToFocusedCategory();
       });
     } else if (key == LogicalKeyboardKey.arrowRight) {
       setState(() {
-        _focusedCategoryIndex = (_focusedCategoryIndex + 1).clamp(0, totalCategories - 1);
+        _focusedCategoryIndex =
+            (_focusedCategoryIndex + 1).clamp(0, totalCategories - 1);
         _scrollToFocusedCategory();
       });
     } else if (key == LogicalKeyboardKey.arrowDown) {
@@ -340,17 +429,18 @@ class _LiveTVScreenState extends State<LiveTVScreen> {
     } else if (key == LogicalKeyboardKey.arrowUp) {
       // Move to search
       _searchFocusNode.requestFocus();
-    } else if (key == LogicalKeyboardKey.select || key == LogicalKeyboardKey.enter) {
+    } else if (key == LogicalKeyboardKey.select ||
+        key == LogicalKeyboardKey.enter) {
       _selectCategory(_focusedCategoryIndex);
     }
   }
 
   void _handleChannelGridNavigation(LogicalKeyboardKey key) {
     if (_filteredChannels.isEmpty) return;
-    
+
     final gridColumns = _getGridColumns(context);
     final totalChannels = _filteredChannels.length;
-    
+
     // Use helper for grid navigation
     final newIndex = RemoteControlHelper.navigateGrid(
       key: key,
@@ -358,22 +448,25 @@ class _LiveTVScreenState extends State<LiveTVScreen> {
       totalItems: totalChannels,
       columns: gridColumns,
     );
-    
+
     if (newIndex != null) {
-        setState(() {
+      setState(() {
         _focusedChannelIndex = newIndex;
-          _scrollToFocusedChannel();
-        });
+        _scrollToFocusedChannel();
+      });
     } else if (key == LogicalKeyboardKey.arrowUp) {
       // Move to category bar when can't go up
-        setState(() {
-          _focusedCategoryIndex = _selectedCategoryId == null 
-              ? (_showFavoritesOnly ? 1 : 0)
-              : _categories.indexWhere((c) => c.categoryId == _selectedCategoryId) + 2;
-        });
+      setState(() {
+        _focusedCategoryIndex = _selectedCategoryId == null
+            ? (_showFavoritesOnly ? 1 : 0)
+            : _categories
+                    .indexWhere((c) => c.categoryId == _selectedCategoryId) +
+                2;
+      });
     } else if (RemoteControlHelper.isSelectionKey(key)) {
       _playChannel(_filteredChannels[_focusedChannelIndex]);
-    } else if (key == LogicalKeyboardKey.keyF || key == LogicalKeyboardKey.mediaRecord) {
+    } else if (key == LogicalKeyboardKey.keyF ||
+        key == LogicalKeyboardKey.mediaRecord) {
       _toggleFavorite(_filteredChannels[_focusedChannelIndex]);
     }
   }
@@ -394,7 +487,7 @@ class _LiveTVScreenState extends State<LiveTVScreen> {
 
   void _scrollToFocusedCategory() {
     if (!_categoryScrollController.hasClients) return;
-    
+
     final itemWidth = ResponsiveHelper.getValue(
       context: context,
       phone: 100.0,
@@ -404,19 +497,19 @@ class _LiveTVScreenState extends State<LiveTVScreen> {
     );
     final padding = ResponsiveHelper.getHorizontalPadding(context);
     final scrollOffset = (_focusedCategoryIndex * itemWidth) - padding;
-    
+
     RemoteControlHelper.smoothScrollTo(
       controller: _categoryScrollController,
       position: scrollOffset,
       duration: const Duration(milliseconds: 250),
       curve: Curves.easeOutCubic,
-      );
+    );
   }
 
   void _scrollToFocusedChannel() {
     if (!_gridScrollController.hasClients || _filteredChannels.isEmpty) return;
-    
-      final isPhone = _isPhone(context);
+
+    final isPhone = _isPhone(context);
     final gridColumns = _getGridColumns(context);
     final itemHeight = ResponsiveHelper.getValue(
       context: context,
@@ -425,18 +518,19 @@ class _LiveTVScreenState extends State<LiveTVScreen> {
       laptop: 240.0,
       tv: 260.0,
     );
-    final spacing = ResponsiveHelper.getSpacing(context, phone: 10.0, tablet: 15.0, laptop: 20.0, tv: 24.0);
+    final spacing = ResponsiveHelper.getSpacing(context,
+        phone: 10.0, tablet: 15.0, laptop: 20.0, tv: 24.0);
     final padding = ResponsiveHelper.getVerticalPadding(context);
-    
-      final currentRow = _focusedChannelIndex ~/ gridColumns;
+
+    final currentRow = _focusedChannelIndex ~/ gridColumns;
     final scrollOffset = (currentRow * (itemHeight + spacing)) - padding;
-      
+
     RemoteControlHelper.smoothScrollTo(
       controller: _gridScrollController,
       position: scrollOffset,
       duration: const Duration(milliseconds: 300),
       curve: Curves.easeOutCubic,
-      );
+    );
   }
 
   void _playChannel(LiveChannelModel channel) async {
@@ -459,7 +553,7 @@ class _LiveTVScreenState extends State<LiveTVScreen> {
       DeviceOrientation.portraitUp,
       DeviceOrientation.portraitDown,
     ]);
-    
+
     // Small delay to ensure orientation is unlocked before navigation
     Future.delayed(const Duration(milliseconds: 50), () {
       Get.toNamed('/player', arguments: {
@@ -486,7 +580,7 @@ class _LiveTVScreenState extends State<LiveTVScreen> {
   @override
   Widget build(BuildContext context) {
     final isPhone = _isPhone(context);
-    
+
     return RawKeyboardListener(
       focusNode: FocusNode(),
       autofocus: true,
@@ -494,25 +588,14 @@ class _LiveTVScreenState extends State<LiveTVScreen> {
       child: Scaffold(
         body: Container(
           color: AppTheme.backgroundDark,
-          child: Row(
+          child: Column(
             children: [
-              // Sidebar Navigation (hidden on phones)
-              if (!isPhone)
-                const AppSidebar(selectedIndex: 1),
-              
-              // Main Content Area
+              // Top Bar (with back button on phones)
+              _buildTopBar(isPhone: isPhone),
+
+              // Content
               Expanded(
-                child: Column(
-                  children: [
-                    // Top Bar (with back button on phones)
-                    _buildTopBar(isPhone: isPhone),
-                    
-                    // Content
-                    Expanded(
-                      child: _isLoading ? _buildLoadingState() : _buildContent(),
-                    ),
-                  ],
-                ),
+                child: _isLoading ? _buildLoadingState() : _buildContent(),
               ),
             ],
           ),
@@ -527,16 +610,16 @@ class _LiveTVScreenState extends State<LiveTVScreen> {
       return Container(
         padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 10),
         decoration: BoxDecoration(
-          color: AppTheme.backgroundDark.withOpacity(0.95),
+          color: AppTheme.backgroundDark.withValues(alpha: 0.95),
           border: Border(
             bottom: BorderSide(
-              color: Colors.white.withOpacity(0.05),
+              color: Colors.white.withValues(alpha: 0.05),
               width: 1,
             ),
           ),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withOpacity(0.3),
+              color: Colors.black.withValues(alpha: 0.3),
               blurRadius: 10,
               offset: const Offset(0, 2),
             ),
@@ -549,7 +632,24 @@ class _LiveTVScreenState extends State<LiveTVScreen> {
             Row(
               children: [
                 // Back Button
-                _buildBackButton(isPhone: isPhone),
+                InkWell(
+                  onTap: () {
+                    Get.offAllNamed('/home');
+                  },
+                  borderRadius: BorderRadius.circular(6),
+                  child: Container(
+                    padding: const EdgeInsets.all(6),
+                    decoration: BoxDecoration(
+                      color: Colors.white.withValues(alpha: 0.1),
+                      borderRadius: BorderRadius.circular(6),
+                    ),
+                    child: const Icon(
+                      FontAwesomeIcons.arrowLeft,
+                      color: Colors.white,
+                      size: 16,
+                    ),
+                  ),
+                ),
                 const SizedBox(width: 10),
                 // Title
                 const Expanded(
@@ -572,7 +672,8 @@ class _LiveTVScreenState extends State<LiveTVScreen> {
                   onPressed: () {
                     Get.toNamed('/epg-timeline', arguments: {
                       'channels': _channels,
-                      'selectedChannel': _filteredChannels.isNotEmpty && _focusedChannelIndex < _filteredChannels.length
+                      'selectedChannel': _filteredChannels.isNotEmpty &&
+                              _focusedChannelIndex < _filteredChannels.length
                           ? _filteredChannels[_focusedChannelIndex]
                           : null,
                     });
@@ -601,7 +702,7 @@ class _LiveTVScreenState extends State<LiveTVScreen> {
             Container(
               height: 32,
               decoration: BoxDecoration(
-                color: Colors.white.withOpacity(0.1),
+                color: Colors.white.withValues(alpha: 0.1),
                 borderRadius: BorderRadius.circular(6),
               ),
               child: TextField(
@@ -612,19 +713,19 @@ class _LiveTVScreenState extends State<LiveTVScreen> {
                 decoration: InputDecoration(
                   hintText: 'Search channels...',
                   hintStyle: TextStyle(
-                    color: Colors.white.withOpacity(0.5),
+                    color: Colors.white.withValues(alpha: 0.5),
                     fontSize: 12,
                   ),
                   prefixIcon: Icon(
                     FontAwesomeIcons.magnifyingGlass,
-                    color: Colors.white.withOpacity(0.7),
+                    color: Colors.white.withValues(alpha: 0.7),
                     size: 14,
                   ),
                   suffixIcon: _showSearchClear
                       ? IconButton(
                           icon: Icon(
                             FontAwesomeIcons.xmark,
-                            color: Colors.white.withOpacity(0.7),
+                            color: Colors.white.withValues(alpha: 0.7),
                             size: 12,
                           ),
                           onPressed: () {
@@ -647,7 +748,7 @@ class _LiveTVScreenState extends State<LiveTVScreen> {
         ),
       );
     }
-    
+
     // For larger screens: use the standard AppTopBar
     return AppTopBar(
       title: 'Live TV',
@@ -658,34 +759,16 @@ class _LiveTVScreenState extends State<LiveTVScreen> {
       onEpg: () {
         Get.toNamed('/epg-timeline', arguments: {
           'channels': _channels,
-          'selectedChannel': _filteredChannels.isNotEmpty && _focusedChannelIndex < _filteredChannels.length
+          'selectedChannel': _filteredChannels.isNotEmpty &&
+                  _focusedChannelIndex < _filteredChannels.length
               ? _filteredChannels[_focusedChannelIndex]
               : null,
         });
       },
       showEpg: true,
       searchFocusNode: _searchFocusNode,
-    );
-  }
-  
-  Widget _buildBackButton({bool isPhone = false}) {
-    return InkWell(
-      onTap: () {
-        Get.offAllNamed('/home');
-      },
-      borderRadius: BorderRadius.circular(isPhone ? 6 : 8),
-      child: Container(
-        padding: EdgeInsets.all(isPhone ? 6 : 10),
-        decoration: BoxDecoration(
-          color: Colors.white.withOpacity(0.1),
-          borderRadius: BorderRadius.circular(isPhone ? 6 : 8),
-        ),
-        child: Icon(
-          FontAwesomeIcons.arrowLeft,
-          color: Colors.white,
-          size: isPhone ? 16 : 20,
-        ),
-      ),
+      showBackButton: true,
+      onBack: () => Get.offAllNamed('/home'),
     );
   }
 
@@ -697,16 +780,15 @@ class _LiveTVScreenState extends State<LiveTVScreen> {
     if (_channels.isEmpty) {
       return _buildEmptyState();
     }
-    
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         // Categories Filter
-        if (_categories.isNotEmpty)
-          _buildCategoryFilter(),
-        
+        if (_categories.isNotEmpty) _buildCategoryFilter(),
+
         // Channel Count & Instructions
-        
+
         // Channels Grid
         Expanded(
           child: _filteredChannels.isEmpty
@@ -737,7 +819,8 @@ class _LiveTVScreenState extends State<LiveTVScreen> {
               onTap: () {
                 Get.toNamed('/epg-timeline', arguments: {
                   'channels': _channels,
-                  'selectedChannel': _filteredChannels.isNotEmpty && _focusedChannelIndex < _filteredChannels.length
+                  'selectedChannel': _filteredChannels.isNotEmpty &&
+                          _focusedChannelIndex < _filteredChannels.length
                       ? _filteredChannels[_focusedChannelIndex]
                       : null,
                 });
@@ -749,7 +832,7 @@ class _LiveTVScreenState extends State<LiveTVScreen> {
                   vertical: isPhone ? 6 : 8,
                 ),
                 decoration: BoxDecoration(
-                  color: AppTheme.primaryGreen.withOpacity(0.2),
+                  color: AppTheme.primaryGreen.withValues(alpha: 0.2),
                   borderRadius: BorderRadius.circular(isPhone ? 8 : 12),
                   border: Border.all(
                     color: AppTheme.primaryGreen,
@@ -780,46 +863,48 @@ class _LiveTVScreenState extends State<LiveTVScreen> {
           ),
           // Categories List
           Expanded(
-      child: ListView(
-        controller: _categoryScrollController,
-        scrollDirection: Axis.horizontal,
-        children: [
-          // All Button
-          _buildCategoryChip(
-            label: 'All (${_channels.length})',
-            isSelected: _selectedCategoryId == null && !_showFavoritesOnly,
-            isFocused: _focusedCategoryIndex == 0,
-            onTap: () => _filterChannels(null, favoritesOnly: false),
-            isPhone: isPhone,
-          ),
-          SizedBox(width: isPhone ? 8 : 12),
-          
-          // Favorites Button
-          _buildCategoryChip(
-            label: 'Favorites (${_getFavoriteChannelsCount()})',
-            isSelected: _showFavoritesOnly,
-            isFocused: _focusedCategoryIndex == 1,
-            onTap: () => _filterChannels(null, favoritesOnly: true),
-            icon: FontAwesomeIcons.heart,
-            isPhone: isPhone,
-          ),
-          SizedBox(width: isPhone ? 8 : 12),
-          
-          // Category Buttons
-          ..._categories.asMap().entries.map((entry) {
-            final index = entry.key;
-            final category = entry.value;
-            return Padding(
-              padding: EdgeInsets.only(right: isPhone ? 8 : 12),
-              child: _buildCategoryChip(
-                label: category.categoryName,
-                isSelected: _selectedCategoryId == category.categoryId,
-                isFocused: _focusedCategoryIndex == index + 2,
-                onTap: () => _filterChannels(category.categoryId, favoritesOnly: false),
-                isPhone: isPhone,
-              ),
-            );
-          }).toList(),
+            child: ListView(
+              controller: _categoryScrollController,
+              scrollDirection: Axis.horizontal,
+              children: [
+                // All Button
+                _buildCategoryChip(
+                  label: 'All (${_channels.length})',
+                  isSelected:
+                      _selectedCategoryId == null && !_showFavoritesOnly,
+                  isFocused: _focusedCategoryIndex == 0,
+                  onTap: () => _filterChannels(null, favoritesOnly: false),
+                  isPhone: isPhone,
+                ),
+                SizedBox(width: isPhone ? 8 : 12),
+
+                // Favorites Button
+                _buildCategoryChip(
+                  label: 'Favorites (${_getFavoriteChannelsCount()})',
+                  isSelected: _showFavoritesOnly,
+                  isFocused: _focusedCategoryIndex == 1,
+                  onTap: () => _filterChannels(null, favoritesOnly: true),
+                  icon: FontAwesomeIcons.heart,
+                  isPhone: isPhone,
+                ),
+                SizedBox(width: isPhone ? 8 : 12),
+
+                // Category Buttons
+                ..._categories.asMap().entries.map((entry) {
+                  final index = entry.key;
+                  final category = entry.value;
+                  return Padding(
+                    padding: EdgeInsets.only(right: isPhone ? 8 : 12),
+                    child: _buildCategoryChip(
+                      label: category.categoryName,
+                      isSelected: _selectedCategoryId == category.categoryId,
+                      isFocused: _focusedCategoryIndex == index + 2,
+                      onTap: () => _filterChannels(category.categoryId,
+                          favoritesOnly: false),
+                      isPhone: isPhone,
+                    ),
+                  );
+                }).toList(),
               ],
             ),
           ),
@@ -846,9 +931,11 @@ class _LiveTVScreenState extends State<LiveTVScreen> {
           vertical: isPhone ? 6 : 10,
         ),
         decoration: BoxDecoration(
-          color: isSelected 
-              ? AppTheme.primaryGreen 
-              : (isFocused ? Colors.white.withOpacity(0.15) : Colors.white.withOpacity(0.05)),
+          color: isSelected
+              ? AppTheme.primaryGreen
+              : (isFocused
+                  ? Colors.white.withValues(alpha: 0.15)
+                  : Colors.white.withValues(alpha: 0.05)),
           borderRadius: BorderRadius.circular(isPhone ? 16 : 20),
           border: Border.all(
             color: isFocused ? AppTheme.primaryGreen : Colors.transparent,
@@ -880,15 +967,14 @@ class _LiveTVScreenState extends State<LiveTVScreen> {
     );
   }
 
- 
-
   Widget _buildChannelsGrid() {
     final isPhone = _isPhone(context);
     final columns = _getGridColumns(context);
     final horizontalPadding = ResponsiveHelper.getHorizontalPadding(context);
     final verticalPadding = ResponsiveHelper.getVerticalPadding(context);
-    final spacing = ResponsiveHelper.getSpacing(context, phone: 10.0, tablet: 15.0, laptop: 20.0, tv: 24.0);
-    
+    final spacing = ResponsiveHelper.getSpacing(context,
+        phone: 10.0, tablet: 15.0, laptop: 20.0, tv: 24.0);
+
     return GridView.builder(
       controller: _gridScrollController,
       padding: EdgeInsets.symmetric(
@@ -910,15 +996,16 @@ class _LiveTVScreenState extends State<LiveTVScreen> {
       itemCount: _filteredChannels.length,
       itemBuilder: (context, index) {
         final channel = _filteredChannels[index];
-        final isFocused = !_isSearchFocused && 
-                         _focusedCategoryIndex < 0 && 
-                         _focusedChannelIndex == index;
+        final isFocused = !_isSearchFocused &&
+            _focusedCategoryIndex < 0 &&
+            _focusedChannelIndex == index;
         return _buildChannelCard(channel, isFocused, isPhone: isPhone);
       },
     );
   }
 
-  Widget _buildChannelCard(LiveChannelModel channel, bool isFocused, {bool isPhone = false}) {
+  Widget _buildChannelCard(LiveChannelModel channel, bool isFocused,
+      {bool isPhone = false}) {
     final isFavorite = StorageHelper.isFavorite(channel.streamId);
     final isAdultContent = ParentalControlHelper.isParentalControlEnabled() &&
         ParentalControlHelper.isAdultContent(
@@ -926,25 +1013,26 @@ class _LiveTVScreenState extends State<LiveTVScreen> {
           categoryId: channel.categoryId,
           type: 'live',
         );
-    
+
     return InkWell(
       onTap: () => _playChannel(channel),
       borderRadius: BorderRadius.circular(isPhone ? 8 : 12),
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 300),
         curve: Curves.easeOutCubic,
-        transform: Matrix4.identity()..scale(
-          RemoteControlHelper.getFocusScale(
-            isFocused,
-            scale: ResponsiveHelper.getValue(
-              context: context,
-              phone: 1.03,
-              tablet: 1.04,
-              laptop: 1.05,
-              tv: 1.06,
+        transform: Matrix4.identity()
+          ..scale(
+            RemoteControlHelper.getFocusScale(
+              isFocused,
+              scale: ResponsiveHelper.getValue(
+                context: context,
+                phone: 1.03,
+                tablet: 1.04,
+                laptop: 1.05,
+                tv: 1.06,
+              ),
             ),
           ),
-        ),
         decoration: BoxDecoration(
           color: AppTheme.surfaceDark,
           borderRadius: BorderRadius.circular(isPhone ? 8 : 12),
@@ -980,7 +1068,7 @@ class _LiveTVScreenState extends State<LiveTVScreen> {
             Expanded(
               child: Container(
                 decoration: BoxDecoration(
-                  color: Colors.white.withOpacity(0.05),
+                  color: Colors.white.withValues(alpha: 0.05),
                   borderRadius: BorderRadius.vertical(
                     top: Radius.circular(isPhone ? 8 : 12),
                   ),
@@ -1008,7 +1096,7 @@ class _LiveTVScreenState extends State<LiveTVScreen> {
                             errorWidget: (context, url, error) => Center(
                               child: Icon(
                                 FontAwesomeIcons.tv,
-                                color: Colors.white.withOpacity(0.3),
+                                color: Colors.white.withValues(alpha: 0.3),
                                 size: isPhone ? 28 : 40,
                               ),
                             ),
@@ -1019,11 +1107,11 @@ class _LiveTVScreenState extends State<LiveTVScreen> {
                       Center(
                         child: Icon(
                           FontAwesomeIcons.tv,
-                          color: Colors.white.withOpacity(0.3),
+                          color: Colors.white.withValues(alpha: 0.3),
                           size: isPhone ? 28 : 40,
                         ),
                       ),
-                    
+
                     // Live Badge
                     Positioned(
                       top: isPhone ? 4 : 8,
@@ -1058,30 +1146,34 @@ class _LiveTVScreenState extends State<LiveTVScreen> {
                         ),
                       ),
                     ),
-                    
+
                     // Favorite Button
                     Positioned(
                       top: isPhone ? 4 : 8,
-                      right: channel.hasCatchup ? (isPhone ? 28 : 40) : (isPhone ? 4 : 8),
+                      right: channel.hasCatchup
+                          ? (isPhone ? 28 : 40)
+                          : (isPhone ? 4 : 8),
                       child: InkWell(
                         onTap: () => _toggleFavorite(channel),
                         child: Container(
                           padding: EdgeInsets.all(isPhone ? 4 : 6),
                           decoration: BoxDecoration(
-                            color: isFavorite 
+                            color: isFavorite
                                 ? AppTheme.favoriteRed
-                                : Colors.black.withOpacity(0.5),
+                                : Colors.black.withValues(alpha: 0.5),
                             shape: BoxShape.circle,
                           ),
                           child: Icon(
-                            isFavorite ? FontAwesomeIcons.solidHeart : FontAwesomeIcons.heart,
+                            isFavorite
+                                ? FontAwesomeIcons.solidHeart
+                                : FontAwesomeIcons.heart,
                             color: Colors.white,
                             size: isPhone ? 10 : 14,
                           ),
                         ),
                       ),
                     ),
-                    
+
                     // Catchup Badge
                     if (channel.hasCatchup)
                       Positioned(
@@ -1094,7 +1186,8 @@ class _LiveTVScreenState extends State<LiveTVScreen> {
                           ),
                           decoration: BoxDecoration(
                             color: AppTheme.primaryGreen,
-                            borderRadius: BorderRadius.circular(isPhone ? 3 : 4),
+                            borderRadius:
+                                BorderRadius.circular(isPhone ? 3 : 4),
                           ),
                           child: Icon(
                             FontAwesomeIcons.clockRotateLeft,
@@ -1103,7 +1196,7 @@ class _LiveTVScreenState extends State<LiveTVScreen> {
                           ),
                         ),
                       ),
-                    
+
                     // Parental Control Icon (PIN Lock) - Bottom Right
                     if (isAdultContent)
                       Positioned(
@@ -1112,7 +1205,7 @@ class _LiveTVScreenState extends State<LiveTVScreen> {
                         child: Container(
                           padding: EdgeInsets.all(isPhone ? 5 : 7),
                           decoration: BoxDecoration(
-                            color: Colors.orange.withOpacity(0.9),
+                            color: Colors.orange.withValues(alpha: 0.9),
                             shape: BoxShape.circle,
                             border: Border.all(
                               color: Colors.white,
@@ -1120,7 +1213,7 @@ class _LiveTVScreenState extends State<LiveTVScreen> {
                             ),
                             boxShadow: [
                               BoxShadow(
-                                color: Colors.black.withOpacity(0.4),
+                                color: Colors.black.withValues(alpha: 0.4),
                                 blurRadius: isPhone ? 4 : 6,
                                 offset: Offset(0, 2),
                               ),
@@ -1137,7 +1230,7 @@ class _LiveTVScreenState extends State<LiveTVScreen> {
                 ),
               ),
             ),
-            
+
             // Channel Name & Catch-up Indicator
             Container(
               padding: EdgeInsets.all(isPhone ? 6 : 12),
@@ -1145,15 +1238,15 @@ class _LiveTVScreenState extends State<LiveTVScreen> {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Text(
-                channel.name,
-                maxLines: isPhone ? 1 : 2,
-                textAlign: TextAlign.center,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(
-                  color: Colors.white,
-                  fontSize: isPhone ? 10 : 13,
-                  fontWeight: FontWeight.w500,
-                ),
+                    channel.name,
+                    maxLines: isPhone ? 1 : 2,
+                    textAlign: TextAlign.center,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontSize: isPhone ? 10 : 13,
+                      fontWeight: FontWeight.w500,
+                    ),
                   ),
                   // Catch-up text indicator below channel name
                   if (channel.hasCatchup) ...[
@@ -1190,7 +1283,9 @@ class _LiveTVScreenState extends State<LiveTVScreen> {
 
   Widget _buildEmptyState() {
     return AppEmptyState(
-      icon: _connectionError != null ? FontAwesomeIcons.triangleExclamation : FontAwesomeIcons.tv,
+      icon: _connectionError != null
+          ? FontAwesomeIcons.triangleExclamation
+          : FontAwesomeIcons.tv,
       title: _connectionError ?? 'No Channels Available',
       subtitle: _connectionError != null
           ? 'Please check:\n• Your internet connection\n• Server URL is correct\n• Server is online'

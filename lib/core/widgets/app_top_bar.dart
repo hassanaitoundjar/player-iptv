@@ -15,6 +15,8 @@ class AppTopBar extends StatelessWidget {
   final bool showRefresh;
   final bool showEpg;
   final FocusNode? searchFocusNode;
+  final bool showBackButton;
+  final VoidCallback? onBack;
 
   const AppTopBar({
     super.key,
@@ -28,6 +30,8 @@ class AppTopBar extends StatelessWidget {
     this.showRefresh = true,
     this.showEpg = false,
     this.searchFocusNode,
+    this.showBackButton = false,
+    this.onBack,
   });
 
   @override
@@ -38,16 +42,37 @@ class AppTopBar extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 30, vertical: 15),
       decoration: BoxDecoration(
-        color: AppTheme.backgroundDark.withOpacity(0.95),
+        color: AppTheme.backgroundDark.withValues(alpha: 0.95),
         border: Border(
           bottom: BorderSide(
-            color: Colors.white.withOpacity(0.05),
+            color: Colors.white.withValues(alpha: 0.05),
             width: 1,
           ),
         ),
       ),
       child: Row(
         children: [
+          // Back Button
+          if (showBackButton) ...[
+            InkWell(
+              onTap: onBack ?? () => Get.back(),
+              borderRadius: BorderRadius.circular(8),
+              child: Container(
+                padding: const EdgeInsets.all(10),
+                decoration: BoxDecoration(
+                  color: Colors.white.withValues(alpha: 0.1),
+                  borderRadius: BorderRadius.circular(8),
+                ),
+                child: const Icon(
+                  FontAwesomeIcons.arrowLeft,
+                  color: Colors.white,
+                  size: 20,
+                ),
+              ),
+            ),
+            const SizedBox(width: 15),
+          ],
+
           // Title
           Text(
             title,
@@ -72,10 +97,11 @@ class AppTopBar extends StatelessWidget {
                   style: const TextStyle(color: Colors.white),
                   decoration: InputDecoration(
                     hintText: searchHint ?? 'Search...',
-                    hintStyle: TextStyle(color: Colors.white.withOpacity(0.5)),
+                    hintStyle:
+                        TextStyle(color: Colors.white.withValues(alpha: 0.5)),
                     prefixIcon: Icon(
                       FontAwesomeIcons.magnifyingGlass,
-                      color: Colors.white.withOpacity(0.6),
+                      color: Colors.white.withValues(alpha: 0.6),
                       size: 16,
                     ),
                     suffixIcon: searchController!.text.isNotEmpty
@@ -87,16 +113,17 @@ class AppTopBar extends StatelessWidget {
                                 onSearchChanged!('');
                               }
                             },
-                            color: Colors.white.withOpacity(0.6),
+                            color: Colors.white.withValues(alpha: 0.6),
                           )
                         : null,
                     filled: true,
-                    fillColor: Colors.white.withOpacity(0.05),
+                    fillColor: Colors.white.withValues(alpha: 0.05),
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(25),
                       borderSide: BorderSide.none,
                     ),
-                    contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+                    contentPadding: const EdgeInsets.symmetric(
+                        horizontal: 20, vertical: 12),
                   ),
                 ),
               ),
@@ -162,7 +189,7 @@ class AppTopBar extends StatelessWidget {
                 const SizedBox(width: 8),
                 Icon(
                   FontAwesomeIcons.chevronDown,
-                  color: Colors.white.withOpacity(0.6),
+                  color: Colors.white.withValues(alpha: 0.6),
                   size: 12,
                 ),
               ],
@@ -173,4 +200,3 @@ class AppTopBar extends StatelessWidget {
     );
   }
 }
-

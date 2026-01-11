@@ -26,14 +26,14 @@ class AppEmptyState extends StatelessWidget {
         children: [
           Icon(
             icon,
-            color: Colors.white.withOpacity(0.3),
+            color: Colors.white.withValues(alpha: 0.3),
             size: 80,
           ),
           const SizedBox(height: 20),
           Text(
             title,
             style: TextStyle(
-              color: Colors.white.withOpacity(0.7),
+              color: Colors.white.withValues(alpha: 0.7),
               fontSize: 20,
               fontWeight: FontWeight.w600,
             ),
@@ -46,7 +46,7 @@ class AppEmptyState extends StatelessWidget {
               child: Text(
                 subtitle!,
                 style: TextStyle(
-                  color: Colors.white.withOpacity(0.5),
+                  color: Colors.white.withValues(alpha: 0.5),
                   fontSize: 14,
                 ),
                 textAlign: TextAlign.center,

@@ -19,22 +19,23 @@ class LoginScreen extends StatefulWidget {
   State<LoginScreen> createState() => _LoginScreenState();
 }
 
-class _LoginScreenState extends State<LoginScreen> with SingleTickerProviderStateMixin {
+class _LoginScreenState extends State<LoginScreen>
+    with SingleTickerProviderStateMixin {
   final _formKey = GlobalKey<FormState>();
   final _playlistNameController = TextEditingController();
   final _serverController = TextEditingController();
   final _usernameController = TextEditingController();
   final _passwordController = TextEditingController();
   final _m3uUrlController = TextEditingController();
-  
+
   bool _isLoading = false;
   bool _obscurePassword = true;
   String _loginType = 'player_api';
   final ApiService _apiService = ApiService();
-  
+
   late AnimationController _animationController;
   late Animation<double> _fadeAnimation;
-  
+
   // Focus nodes for TV remote navigation
   final FocusNode _playlistNameFocus = FocusNode();
   final FocusNode _m3uUrlFocus = FocusNode();
@@ -44,7 +45,7 @@ class _LoginScreenState extends State<LoginScreen> with SingleTickerProviderStat
   final FocusNode _submitButtonFocus = FocusNode();
   final FocusNode _backButtonFocus = FocusNode();
   final FocusNode _keyboardListenerFocus = FocusNode();
-  
+
   int _focusedIndex = 0;
 
   @override
@@ -53,7 +54,7 @@ class _LoginScreenState extends State<LoginScreen> with SingleTickerProviderStat
     _setOrientation();
     _initializeLoginType();
     _initializeAnimations();
-    
+
     // Add focus listeners to track focus changes
     _playlistNameFocus.addListener(_onFocusChange);
     _m3uUrlFocus.addListener(_onFocusChange);
@@ -62,13 +63,13 @@ class _LoginScreenState extends State<LoginScreen> with SingleTickerProviderStat
     _serverFocus.addListener(_onFocusChange);
     _submitButtonFocus.addListener(_onFocusChange);
     _backButtonFocus.addListener(_onFocusChange);
-    
+
     // Request focus on first field after build
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _requestFocusForIndex(0);
     });
   }
-  
+
   void _onFocusChange() {
     if (_playlistNameFocus.hasFocus) {
       setState(() => _focusedIndex = 0);
@@ -88,11 +89,12 @@ class _LoginScreenState extends State<LoginScreen> with SingleTickerProviderStat
   }
 
   void _setOrientation() {
-    final data = MediaQueryData.fromView(WidgetsBinding.instance.platformDispatcher.views.first);
+    final data = MediaQueryData.fromView(
+        WidgetsBinding.instance.platformDispatcher.views.first);
     final shortestSide = data.size.shortestSide;
-    
+
     final isPhone = shortestSide < 600;
-    
+
     if (isPhone) {
       // Force portrait on phones
       SystemChrome.setPreferredOrientations([
@@ -120,14 +122,14 @@ class _LoginScreenState extends State<LoginScreen> with SingleTickerProviderStat
       vsync: this,
       duration: const Duration(milliseconds: 800),
     );
-    
+
     _fadeAnimation = Tween<double>(begin: 0.0, end: 1.0).animate(
       CurvedAnimation(
         parent: _animationController,
         curve: Curves.easeIn,
       ),
     );
-    
+
     _animationController.forward();
   }
 
@@ -139,7 +141,7 @@ class _LoginScreenState extends State<LoginScreen> with SingleTickerProviderStat
     _passwordController.dispose();
     _m3uUrlController.dispose();
     _animationController.dispose();
-    
+
     // Remove focus listeners
     _playlistNameFocus.removeListener(_onFocusChange);
     _m3uUrlFocus.removeListener(_onFocusChange);
@@ -148,7 +150,7 @@ class _LoginScreenState extends State<LoginScreen> with SingleTickerProviderStat
     _serverFocus.removeListener(_onFocusChange);
     _submitButtonFocus.removeListener(_onFocusChange);
     _backButtonFocus.removeListener(_onFocusChange);
-    
+
     // Dispose focus nodes
     _playlistNameFocus.dispose();
     _m3uUrlFocus.dispose();
@@ -158,7 +160,7 @@ class _LoginScreenState extends State<LoginScreen> with SingleTickerProviderStat
     _submitButtonFocus.dispose();
     _backButtonFocus.dispose();
     _keyboardListenerFocus.dispose();
-    
+
     // Restore all orientations
     SystemChrome.setPreferredOrientations([
       DeviceOrientation.landscapeLeft,
@@ -168,7 +170,7 @@ class _LoginScreenState extends State<LoginScreen> with SingleTickerProviderStat
     ]);
     super.dispose();
   }
-  
+
   // Get the total number of focusable items based on login type
   int _getTotalFocusableItems() {
     if (_loginType == 'm3u_portal') {
@@ -177,7 +179,7 @@ class _LoginScreenState extends State<LoginScreen> with SingleTickerProviderStat
       return 6; // Playlist Name, Username, Password, Server, Submit Button, Back Button
     }
   }
-  
+
   // Handle TV remote key events
   KeyEventResult _handleKeyEvent(FocusNode node, KeyEvent event) {
     if (event is KeyDownEvent) {
@@ -204,7 +206,7 @@ class _LoginScreenState extends State<LoginScreen> with SingleTickerProviderStat
     }
     return KeyEventResult.ignored;
   }
-  
+
   void _moveFocusDown() {
     setState(() {
       final totalItems = _getTotalFocusableItems();
@@ -214,7 +216,7 @@ class _LoginScreenState extends State<LoginScreen> with SingleTickerProviderStat
       }
     });
   }
-  
+
   void _moveFocusUp() {
     setState(() {
       if (_focusedIndex > 0) {
@@ -223,7 +225,7 @@ class _LoginScreenState extends State<LoginScreen> with SingleTickerProviderStat
       }
     });
   }
-  
+
   void _requestFocusForIndex(int index) {
     if (_loginType == 'm3u_portal') {
       switch (index) {
@@ -263,7 +265,7 @@ class _LoginScreenState extends State<LoginScreen> with SingleTickerProviderStat
       }
     }
   }
-  
+
   void _handleSelection() {
     if (_focusedIndex == _getTotalFocusableItems() - 2) {
       // Submit button
@@ -306,7 +308,7 @@ class _LoginScreenState extends State<LoginScreen> with SingleTickerProviderStat
         contentType: contentType,
       ),
     );
-    
+
     if (mounted) {
       ScaffoldMessenger.of(context).showSnackBar(snackBar);
     }
@@ -320,12 +322,17 @@ class _LoginScreenState extends State<LoginScreen> with SingleTickerProviderStat
     setState(() => _isLoading = true);
 
     try {
-      final serverUrl = _loginType == 'm3u_portal' ? '' : _serverController.text.trim();
-      final username = _loginType == 'm3u_portal' ? 'M3U User' : _usernameController.text.trim();
-      final password = _loginType == 'm3u_portal' ? '' : _passwordController.text.trim();
-      final m3uUrl = _loginType == 'm3u_portal' ? _m3uUrlController.text.trim() : null;
-      final playlistName = _playlistNameController.text.trim().isNotEmpty 
-          ? _playlistNameController.text.trim() 
+      final serverUrl =
+          _loginType == 'm3u_portal' ? '' : _serverController.text.trim();
+      final username = _loginType == 'm3u_portal'
+          ? 'M3U User'
+          : _usernameController.text.trim();
+      final password =
+          _loginType == 'm3u_portal' ? '' : _passwordController.text.trim();
+      final m3uUrl =
+          _loginType == 'm3u_portal' ? _m3uUrlController.text.trim() : null;
+      final playlistName = _playlistNameController.text.trim().isNotEmpty
+          ? _playlistNameController.text.trim()
           : username;
 
       // For M3U, skip API authentication
@@ -354,7 +361,14 @@ class _LoginScreenState extends State<LoginScreen> with SingleTickerProviderStat
         );
 
         await Future.delayed(const Duration(seconds: 1));
-        if (mounted) Get.offAllNamed('/home');
+        if (mounted) {
+          if (!StorageHelper.isFirstTimeSetupDone()) {
+            Get.offAllNamed('/category-management',
+                arguments: {'isFirstTimeSetup': true});
+          } else {
+            Get.offAllNamed('/home');
+          }
+        }
         return;
       }
 
@@ -366,6 +380,53 @@ class _LoginScreenState extends State<LoginScreen> with SingleTickerProviderStat
       );
 
       if (result['user_info'] != null) {
+        // Extract expiration date from API response
+        DateTime? expirationDate;
+        final userInfo = result['user_info'] as Map<String, dynamic>?;
+
+        // Try to get expiration from user_info or top level
+        String? expDateStr;
+        final expFields = [
+          'exp_date',
+          'expires_at',
+          'expiration_date',
+          'valid_until',
+          'expiration'
+        ];
+
+        for (var field in expFields) {
+          if (result[field] != null &&
+              result[field].toString().isNotEmpty &&
+              result[field].toString() != '0') {
+            expDateStr = result[field].toString();
+            break;
+          }
+          if (userInfo != null &&
+              userInfo[field] != null &&
+              userInfo[field].toString().isNotEmpty &&
+              userInfo[field].toString() != '0') {
+            expDateStr = userInfo[field].toString();
+            break;
+          }
+        }
+
+        if (expDateStr != null) {
+          // Parse as Unix timestamp or date string
+          final timestamp = int.tryParse(expDateStr);
+          if (timestamp != null && timestamp > 0) {
+            if (timestamp < 10000000000) {
+              expirationDate =
+                  DateTime.fromMillisecondsSinceEpoch(timestamp * 1000);
+            } else {
+              expirationDate = DateTime.fromMillisecondsSinceEpoch(timestamp);
+            }
+          } else if (expDateStr.contains('-') || expDateStr.contains('/')) {
+            try {
+              expirationDate = DateTime.parse(expDateStr);
+            } catch (_) {}
+          }
+        }
+
         final profile = UserProfileModel(
           id: UserProfileHelper.generateId(),
           name: playlistName,
@@ -377,11 +438,12 @@ class _LoginScreenState extends State<LoginScreen> with SingleTickerProviderStat
           createdAt: DateTime.now(),
           lastUsed: DateTime.now(),
           isActive: true,
+          expirationDate: expirationDate,
         );
 
         await UserProfileHelper.saveProfile(profile);
         await UserProfileHelper.setActiveProfile(profile.id);
-        
+
         await StorageHelper.saveUserCredentials(
           serverUrl: serverUrl,
           username: username,
@@ -396,7 +458,14 @@ class _LoginScreenState extends State<LoginScreen> with SingleTickerProviderStat
         );
 
         await Future.delayed(const Duration(seconds: 1));
-        if (mounted) Get.offAllNamed('/home');
+        if (mounted) {
+          if (!StorageHelper.isFirstTimeSetupDone()) {
+            Get.offAllNamed('/category-management',
+                arguments: {'isFirstTimeSetup': true});
+          } else {
+            Get.offAllNamed('/home');
+          }
+        }
       } else {
         _showSnackBar(
           title: 'Error!',
@@ -407,7 +476,8 @@ class _LoginScreenState extends State<LoginScreen> with SingleTickerProviderStat
     } catch (e) {
       _showSnackBar(
         title: 'Error!',
-        message: 'Connection failed. Please check your credentials and server URL.',
+        message:
+            'Connection failed. Please check your credentials and server URL.',
         contentType: ContentType.failure,
       );
     } finally {
@@ -440,7 +510,7 @@ class _LoginScreenState extends State<LoginScreen> with SingleTickerProviderStat
         body: LayoutBuilder(
           builder: (context, constraints) {
             final config = _ResponsiveConfig.fromConstraints(constraints);
-            
+
             return Container(
               width: constraints.maxWidth,
               height: constraints.maxHeight,
@@ -488,7 +558,7 @@ class _LoginScreenState extends State<LoginScreen> with SingleTickerProviderStat
           center: Alignment.topRight,
           radius: 1.5,
           colors: [
-            AppTheme.primaryGreen.withOpacity(0.05),
+            AppTheme.primaryGreen.withValues(alpha: 0.05),
             Colors.transparent,
           ],
         ),
@@ -549,10 +619,10 @@ class _LoginScreenState extends State<LoginScreen> with SingleTickerProviderStat
         Container(
           padding: EdgeInsets.all(config.logoPadding),
           decoration: BoxDecoration(
-            color: AppTheme.primaryGreen.withOpacity(0.1),
+            color: AppTheme.primaryGreen.withValues(alpha: 0.1),
             shape: BoxShape.circle,
             border: Border.all(
-              color: AppTheme.primaryGreen.withOpacity(0.3),
+              color: AppTheme.primaryGreen.withValues(alpha: 0.3),
               width: 2,
             ),
           ),
@@ -576,7 +646,7 @@ class _LoginScreenState extends State<LoginScreen> with SingleTickerProviderStat
         Text(
           _getLoginTitle(),
           style: TextStyle(
-            color: Colors.white.withOpacity(0.7),
+            color: Colors.white.withValues(alpha: 0.7),
             fontSize: config.subtitleSize,
             fontWeight: FontWeight.w500,
           ),
@@ -597,15 +667,15 @@ class _LoginScreenState extends State<LoginScreen> with SingleTickerProviderStat
           filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
           child: Container(
             decoration: BoxDecoration(
-              color: AppTheme.surfaceDark.withOpacity(0.9),
+              color: AppTheme.surfaceDark.withValues(alpha: 0.9),
               borderRadius: BorderRadius.circular(16),
               border: Border.all(
-                color: Colors.white.withOpacity(0.1),
+                color: Colors.white.withValues(alpha: 0.1),
                 width: 1,
               ),
               boxShadow: [
                 BoxShadow(
-                  color: Colors.black.withOpacity(0.5),
+                  color: Colors.black.withValues(alpha: 0.5),
                   blurRadius: 30,
                   spreadRadius: 5,
                 ),
@@ -630,7 +700,6 @@ class _LoginScreenState extends State<LoginScreen> with SingleTickerProviderStat
                       isRequired: false,
                     ),
                     SizedBox(height: config.fieldSpacing),
-                    
                     if (_loginType == 'm3u_portal') ...[
                       _buildTextField(
                         controller: _m3uUrlController,
@@ -664,7 +733,6 @@ class _LoginScreenState extends State<LoginScreen> with SingleTickerProviderStat
                         },
                       ),
                       SizedBox(height: config.fieldSpacing),
-                      
                       _buildTextField(
                         controller: _passwordController,
                         label: 'Password',
@@ -676,12 +744,15 @@ class _LoginScreenState extends State<LoginScreen> with SingleTickerProviderStat
                         obscureText: _obscurePassword,
                         suffixIcon: IconButton(
                           icon: Icon(
-                            _obscurePassword ? FontAwesomeIcons.eyeSlash : FontAwesomeIcons.eye,
-                            color: Colors.white.withOpacity(0.5),
+                            _obscurePassword
+                                ? FontAwesomeIcons.eyeSlash
+                                : FontAwesomeIcons.eye,
+                            color: Colors.white.withValues(alpha: 0.5),
                             size: config.iconSize,
                           ),
                           onPressed: () {
-                            setState(() => _obscurePassword = !_obscurePassword);
+                            setState(
+                                () => _obscurePassword = !_obscurePassword);
                           },
                         ),
                         validator: (value) {
@@ -692,7 +763,6 @@ class _LoginScreenState extends State<LoginScreen> with SingleTickerProviderStat
                         },
                       ),
                       SizedBox(height: config.fieldSpacing),
-                      
                       _buildTextField(
                         controller: _serverController,
                         label: 'Server Address',
@@ -705,22 +775,18 @@ class _LoginScreenState extends State<LoginScreen> with SingleTickerProviderStat
                           if (value == null || value.isEmpty) {
                             return 'Please enter server address';
                           }
-                          if (!value.startsWith('http://') && !value.startsWith('https://')) {
+                          if (!value.startsWith('http://') &&
+                              !value.startsWith('https://')) {
                             return 'URL must start with http:// or https://';
                           }
                           return null;
                         },
                       ),
                     ],
-                    
                     SizedBox(height: config.buttonSpacing),
-                    
                     _buildPrimaryButton(config),
-                    
                     SizedBox(height: config.buttonGap),
-                    
                     _buildSecondaryButton(config),
-                    
                     if (config.isPhone) ...[
                       SizedBox(height: config.termsSpacing),
                       _buildTermsAndConditions(config),
@@ -737,7 +803,7 @@ class _LoginScreenState extends State<LoginScreen> with SingleTickerProviderStat
 
   Widget _buildPrimaryButton(_ResponsiveConfig config) {
     final submitIndex = _loginType == 'm3u_portal' ? 2 : 4;
-    
+
     return Focus(
       focusNode: _submitButtonFocus,
       onKeyEvent: _handleKeyEvent,
@@ -751,24 +817,30 @@ class _LoginScreenState extends State<LoginScreen> with SingleTickerProviderStat
       child: Builder(
         builder: (context) {
           final hasFocus = Focus.of(context).hasFocus;
-          
+
           return AnimatedContainer(
             duration: const Duration(milliseconds: 200),
             height: config.buttonHeight,
             decoration: BoxDecoration(
               gradient: LinearGradient(
-                colors: [AppTheme.primaryGreen, AppTheme.primaryGreen.withOpacity(0.8)],
+                colors: [
+                  AppTheme.primaryGreen,
+                  AppTheme.primaryGreen.withValues(alpha: 0.8)
+                ],
                 begin: Alignment.centerLeft,
                 end: Alignment.centerRight,
               ),
               borderRadius: BorderRadius.circular(12),
-              border: hasFocus ? Border.all(
-                color: Colors.white,
-                width: 3,
-              ) : null,
+              border: hasFocus
+                  ? Border.all(
+                      color: Colors.white,
+                      width: 3,
+                    )
+                  : null,
               boxShadow: [
                 BoxShadow(
-                  color: AppTheme.primaryGreen.withOpacity(hasFocus ? 0.6 : 0.4),
+                  color: AppTheme.primaryGreen
+                      .withValues(alpha: hasFocus ? 0.6 : 0.4),
                   blurRadius: hasFocus ? 20 : 12,
                   spreadRadius: hasFocus ? 2 : 0,
                   offset: const Offset(0, 4),
@@ -807,7 +879,7 @@ class _LoginScreenState extends State<LoginScreen> with SingleTickerProviderStat
 
   Widget _buildSecondaryButton(_ResponsiveConfig config) {
     final backIndex = _loginType == 'm3u_portal' ? 3 : 5;
-    
+
     return Focus(
       focusNode: _backButtonFocus,
       onKeyEvent: _handleKeyEvent,
@@ -821,7 +893,7 @@ class _LoginScreenState extends State<LoginScreen> with SingleTickerProviderStat
       child: Builder(
         builder: (context) {
           final hasFocus = Focus.of(context).hasFocus;
-          
+
           return AnimatedContainer(
             duration: const Duration(milliseconds: 200),
             height: config.buttonHeight,
@@ -829,18 +901,20 @@ class _LoginScreenState extends State<LoginScreen> with SingleTickerProviderStat
               color: Colors.transparent,
               borderRadius: BorderRadius.circular(12),
               border: Border.all(
-                color: hasFocus 
-                    ? Colors.white.withOpacity(0.8)
-                    : Colors.white.withOpacity(0.2),
+                color: hasFocus
+                    ? Colors.white.withValues(alpha: 0.8)
+                    : Colors.white.withValues(alpha: 0.2),
                 width: hasFocus ? 2.5 : 1.5,
               ),
-              boxShadow: hasFocus ? [
-                BoxShadow(
-                  color: Colors.white.withOpacity(0.2),
-                  blurRadius: 15,
-                  spreadRadius: 1,
-                ),
-              ] : null,
+              boxShadow: hasFocus
+                  ? [
+                      BoxShadow(
+                        color: Colors.white.withValues(alpha: 0.2),
+                        blurRadius: 15,
+                        spreadRadius: 1,
+                      ),
+                    ]
+                  : null,
             ),
             child: ElevatedButton(
               onPressed: () => Get.back(),
@@ -854,9 +928,9 @@ class _LoginScreenState extends State<LoginScreen> with SingleTickerProviderStat
               child: Text(
                 'Back',
                 style: TextStyle(
-                  color: hasFocus 
+                  color: hasFocus
                       ? Colors.white
-                      : Colors.white.withOpacity(0.9),
+                      : Colors.white.withValues(alpha: 0.9),
                   fontWeight: hasFocus ? FontWeight.bold : FontWeight.w600,
                   fontSize: config.buttonTextSize,
                   letterSpacing: 0.5,
@@ -875,7 +949,7 @@ class _LoginScreenState extends State<LoginScreen> with SingleTickerProviderStat
       text: TextSpan(
         text: 'By using this application, I agree to ',
         style: TextStyle(
-          color: Colors.white.withOpacity(0.6),
+          color: Colors.white.withValues(alpha: 0.6),
           fontSize: config.termsTextSize,
           fontWeight: FontWeight.w400,
         ),
@@ -915,7 +989,7 @@ class _LoginScreenState extends State<LoginScreen> with SingleTickerProviderStat
         Text(
           label,
           style: TextStyle(
-            color: Colors.white.withOpacity(0.9),
+            color: Colors.white.withValues(alpha: 0.9),
             fontSize: config.labelSize,
             fontWeight: FontWeight.w500,
             letterSpacing: 0.3,
@@ -926,19 +1000,21 @@ class _LoginScreenState extends State<LoginScreen> with SingleTickerProviderStat
           animation: Listenable.merge([focusNode]),
           builder: (context, child) {
             final hasFocus = focusNode.hasFocus;
-            
+
             return AnimatedContainer(
               duration: const Duration(milliseconds: 200),
-              decoration: hasFocus ? BoxDecoration(
-                borderRadius: BorderRadius.circular(12),
-                boxShadow: [
-                  BoxShadow(
-                    color: AppTheme.primaryGreen.withOpacity(0.3),
-                    blurRadius: 15,
-                    spreadRadius: 2,
-                  ),
-                ],
-              ) : null,
+              decoration: hasFocus
+                  ? BoxDecoration(
+                      borderRadius: BorderRadius.circular(12),
+                      boxShadow: [
+                        BoxShadow(
+                          color: AppTheme.primaryGreen.withValues(alpha: 0.3),
+                          blurRadius: 15,
+                          spreadRadius: 2,
+                        ),
+                      ],
+                    )
+                  : null,
               child: TextFormField(
                 controller: controller,
                 obscureText: obscureText,
@@ -951,32 +1027,32 @@ class _LoginScreenState extends State<LoginScreen> with SingleTickerProviderStat
                 decoration: InputDecoration(
                   hintText: hint,
                   hintStyle: TextStyle(
-                    color: Colors.white.withOpacity(0.4),
+                    color: Colors.white.withValues(alpha: 0.4),
                     fontSize: config.inputTextSize,
                   ),
                   prefixIcon: Icon(
                     icon,
-                    color: hasFocus 
+                    color: hasFocus
                         ? AppTheme.primaryGreen
-                        : Colors.white.withOpacity(0.5),
+                        : Colors.white.withValues(alpha: 0.5),
                     size: config.iconSize,
                   ),
                   suffixIcon: suffixIcon,
                   filled: true,
-                  fillColor: AppTheme.surfaceDark.withOpacity(0.6),
+                  fillColor: AppTheme.surfaceDark.withValues(alpha: 0.6),
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12),
                     borderSide: BorderSide(
-                      color: Colors.white.withOpacity(0.1),
+                      color: Colors.white.withValues(alpha: 0.1),
                       width: 1,
                     ),
                   ),
                   enabledBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12),
                     borderSide: BorderSide(
-                      color: hasFocus 
-                          ? AppTheme.primaryGreen.withOpacity(0.5)
-                          : Colors.white.withOpacity(0.15),
+                      color: hasFocus
+                          ? AppTheme.primaryGreen.withValues(alpha: 0.5)
+                          : Colors.white.withValues(alpha: 0.15),
                       width: hasFocus ? 2 : 1,
                     ),
                   ),

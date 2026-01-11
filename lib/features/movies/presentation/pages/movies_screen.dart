@@ -1,5 +1,4 @@
 import '../../../../core/exports/app_exports.dart';
-import '../../../home/presentation/widgets/app_sidebar.dart';
 
 class MoviesScreen extends StatefulWidget {
   const MoviesScreen({super.key});
@@ -14,19 +13,20 @@ class _MoviesScreenState extends State<MoviesScreen> {
   final FocusNode _searchFocusNode = FocusNode();
   final ScrollController _categoryScrollController = ScrollController();
   final ScrollController _gridScrollController = ScrollController();
-  
+
   List<CategoryModel> _categories = [];
   List<VodModel> _movies = [];
   List<VodModel> _filteredMovies = [];
-  
+
   bool _isLoading = true;
   String? _selectedCategoryId;
   bool _showFavoritesOnly = false;
   String? _errorMessage;
-  
+
   // Remote control state
   int _focusedMovieIndex = 0;
-  int _focusedCategoryIndex = -1; // -1 = none, 0 = all, 1 = favorites, 2+ = categories
+  int _focusedCategoryIndex =
+      -1; // -1 = none, 0 = all, 1 = favorites, 2+ = categories
   bool _isSearchFocused = false;
   bool _showSearchClear = false;
   static const int _gridColumns = 6;
@@ -35,29 +35,29 @@ class _MoviesScreenState extends State<MoviesScreen> {
   @override
   void initState() {
     super.initState();
-    
+
     _loadUserInfo();
     _loadContent();
-    
+
     // Listen to search focus changes
     _searchFocusNode.addListener(_onSearchFocusChanged);
-    
+
     // Listen to search text changes
     _searchController.addListener(_onSearchTextChanged);
   }
-  
+
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
     // Set orientation after dependencies are available
     _setOrientation();
   }
-  
+
   void _setOrientation() {
     final mediaQuery = MediaQuery.of(context);
     final shortestSide = mediaQuery.size.shortestSide;
     final isPhone = shortestSide < 600;
-    
+
     if (isPhone) {
       // Force portrait on phones
       SystemChrome.setPreferredOrientations([
@@ -72,7 +72,7 @@ class _MoviesScreenState extends State<MoviesScreen> {
       ]);
     }
   }
-  
+
   void _onSearchTextChanged() {
     setState(() {
       _showSearchClear = _searchController.text.isNotEmpty;
@@ -97,11 +97,11 @@ class _MoviesScreenState extends State<MoviesScreen> {
     ]);
     super.dispose();
   }
-  
+
   bool _isPhone(BuildContext context) {
     return ResponsiveHelper.isPhone(context);
   }
-  
+
   int _getGridColumns(BuildContext context) {
     return ResponsiveHelper.getGridColumns(
       context,
@@ -125,7 +125,7 @@ class _MoviesScreenState extends State<MoviesScreen> {
   Future<void> _loadContent() async {
     // First, try to load from cache
     _loadFromCache();
-    
+
     // Then load fresh data from API
     await _loadFromApi();
   }
@@ -135,32 +135,35 @@ class _MoviesScreenState extends State<MoviesScreen> {
       // Load categories from cache first (fast)
       final cachedCategories = StorageHelper.getCachedVodCategories();
       if (cachedCategories != null) {
-        final hiddenCategoryIds = StorageHelper.getHiddenCategories('vod').toSet();
+        final hiddenCategoryIds =
+            StorageHelper.getHiddenCategories('vod').toSet();
         final visibleCategories = cachedCategories
-            .where((cat) => !hiddenCategoryIds.contains(cat['category_id']?.toString()))
-              .map((json) => CategoryModel.fromJson(json))
-              .toList();
+            .where((cat) =>
+                !hiddenCategoryIds.contains(cat['category_id']?.toString()))
+            .map((json) => CategoryModel.fromJson(json))
+            .toList();
         setState(() {
           _categories = visibleCategories;
         });
       }
-      
+
       // Load movies from cache
       final cachedMovies = StorageHelper.getCachedMovies();
       if (cachedMovies != null) {
-        final hiddenCategoryIds = StorageHelper.getHiddenCategories('vod').toSet();
+        final hiddenCategoryIds =
+            StorageHelper.getHiddenCategories('vod').toSet();
         final visibleMovies = cachedMovies
-            .where((movie) => !hiddenCategoryIds.contains(movie['category_id']?.toString()))
-              .map((json) => VodModel.fromJson(json))
-              .toList();
+            .where((movie) =>
+                !hiddenCategoryIds.contains(movie['category_id']?.toString()))
+            .map((json) => VodModel.fromJson(json))
+            .toList();
         setState(() {
           _movies = visibleMovies;
           _filteredMovies = visibleMovies;
           _isLoading = false;
         });
       }
-    } catch (e) {
-    }
+    } catch (e) {}
   }
 
   Future<void> _loadFromApi() async {
@@ -170,26 +173,31 @@ class _MoviesScreenState extends State<MoviesScreen> {
         _errorMessage = null;
       });
     }
-    
+
     try {
       // Load categories and movies in parallel for faster loading
       final results = await Future.wait([
         _apiService.getVodCategories(),
         _apiService.getVodStreams(),
       ]);
-      
+
       final categories = results[0] as List<CategoryModel>;
       final movies = results[1] as List<VodModel>;
-      
+
       // Filter out hidden categories
-      final hiddenCategoryIds = StorageHelper.getHiddenCategories('vod').toSet();
-      final visibleCategories = categories.where((cat) => !hiddenCategoryIds.contains(cat.categoryId)).toList();
-      
+      final hiddenCategoryIds =
+          StorageHelper.getHiddenCategories('vod').toSet();
+      final visibleCategories = categories
+          .where((cat) => !hiddenCategoryIds.contains(cat.categoryId))
+          .toList();
+
       // Show categories immediately (don't wait for movies to save)
-      setState(() {
-        _categories = visibleCategories;
-      });
-      
+      if (mounted) {
+        setState(() {
+          _categories = visibleCategories;
+        });
+      }
+
       // Save to cache in parallel
       await Future.wait([
         StorageHelper.saveVodCategories(
@@ -199,19 +207,23 @@ class _MoviesScreenState extends State<MoviesScreen> {
           movies.map((e) => e.toJson()).toList(),
         ),
       ]);
-      
+
       // Filter out movies from hidden categories (reuse hiddenCategoryIds from above)
-      final visibleMovies = movies.where((movie) => !hiddenCategoryIds.contains(movie.categoryId)).toList();
-      
-      setState(() {
-        _movies = visibleMovies;
-        _filteredMovies = visibleMovies;
-        _isLoading = false;
-        _errorMessage = null;
-      });
+      final visibleMovies = movies
+          .where((movie) => !hiddenCategoryIds.contains(movie.categoryId))
+          .toList();
+
+      if (mounted) {
+        setState(() {
+          _movies = visibleMovies;
+          _filteredMovies = visibleMovies;
+          _isLoading = false;
+          _errorMessage = null;
+        });
+      }
     } catch (e) {
       String errorMsg = 'Failed to load movies';
-      
+
       if (e.toString().contains('502')) {
         errorMsg = 'Server is temporarily unavailable. Please try again.';
       } else if (e.toString().contains('503')) {
@@ -219,24 +231,28 @@ class _MoviesScreenState extends State<MoviesScreen> {
       } else if (e.toString().contains('timeout')) {
         errorMsg = 'Request timed out. Check your internet connection.';
       }
-      
-      setState(() {
-        _isLoading = false;
-        _errorMessage = errorMsg;
-      });
+
+      if (mounted) {
+        setState(() {
+          _isLoading = false;
+          _errorMessage = errorMsg;
+        });
+      }
     }
   }
 
   int _getFavoriteMoviesCount() {
     final favoriteIds = StorageHelper.getFavorites().toSet();
-    return _movies.where((movie) => favoriteIds.contains(movie.streamId.toString())).length;
+    return _movies
+        .where((movie) => favoriteIds.contains(movie.streamId.toString()))
+        .length;
   }
 
   void _filterMovies(String? categoryId, {bool favoritesOnly = false}) {
     setState(() {
       _selectedCategoryId = categoryId;
       _showFavoritesOnly = favoritesOnly;
-      
+
       if (favoritesOnly) {
         // Show only favorites
         final favoriteIds = StorageHelper.getFavorites().toSet();
@@ -246,12 +262,11 @@ class _MoviesScreenState extends State<MoviesScreen> {
       } else if (categoryId == null) {
         _filteredMovies = _movies;
       } else {
-        _filteredMovies = _movies
-            .where((movie) => movie.categoryId == categoryId)
-            .toList();
+        _filteredMovies =
+            _movies.where((movie) => movie.categoryId == categoryId).toList();
       }
       _searchMovies(_searchController.text);
-      
+
       // Reset focus to first movie when filtering
       _focusedMovieIndex = 0;
       _scrollToFocusedMovie();
@@ -261,7 +276,7 @@ class _MoviesScreenState extends State<MoviesScreen> {
   void _searchMovies(String query) {
     setState(() {
       List<VodModel> baseMovies;
-      
+
       if (_showFavoritesOnly) {
         final favoriteIds = StorageHelper.getFavorites();
         baseMovies = _movies
@@ -274,15 +289,16 @@ class _MoviesScreenState extends State<MoviesScreen> {
             .where((movie) => movie.categoryId == _selectedCategoryId)
             .toList();
       }
-      
+
       if (query.isEmpty) {
         _filteredMovies = baseMovies;
       } else {
         _filteredMovies = baseMovies
-            .where((movie) => movie.name.toLowerCase().contains(query.toLowerCase()))
+            .where((movie) =>
+                movie.name.toLowerCase().contains(query.toLowerCase()))
             .toList();
       }
-      
+
       // Reset focus to first movie when searching
       _focusedMovieIndex = 0;
       _scrollToFocusedMovie();
@@ -296,7 +312,8 @@ class _MoviesScreenState extends State<MoviesScreen> {
       onKey: (key) {
         // Handle search input separately
         if (_isSearchFocused) {
-          if (key == LogicalKeyboardKey.arrowDown || key == LogicalKeyboardKey.escape) {
+          if (key == LogicalKeyboardKey.arrowDown ||
+              key == LogicalKeyboardKey.escape) {
             _searchFocusNode.unfocus();
             setState(() {
               _focusedCategoryIndex = 0;
@@ -304,13 +321,13 @@ class _MoviesScreenState extends State<MoviesScreen> {
           }
           return;
         }
-        
+
         // Navigation in category bar
         if (_focusedCategoryIndex >= 0) {
           _handleCategoryNavigation(key);
           return;
         }
-        
+
         // Navigation in movie grid
         _handleMovieGridNavigation(key);
       },
@@ -318,16 +335,19 @@ class _MoviesScreenState extends State<MoviesScreen> {
   }
 
   void _handleCategoryNavigation(LogicalKeyboardKey key) {
-    final totalCategories = 2 + _categories.length; // All + Favorites + categories
-    
+    final totalCategories =
+        2 + _categories.length; // All + Favorites + categories
+
     if (key == LogicalKeyboardKey.arrowLeft) {
       setState(() {
-        _focusedCategoryIndex = (_focusedCategoryIndex - 1).clamp(0, totalCategories - 1);
+        _focusedCategoryIndex =
+            (_focusedCategoryIndex - 1).clamp(0, totalCategories - 1);
         _scrollToFocusedCategory();
       });
     } else if (key == LogicalKeyboardKey.arrowRight) {
       setState(() {
-        _focusedCategoryIndex = (_focusedCategoryIndex + 1).clamp(0, totalCategories - 1);
+        _focusedCategoryIndex =
+            (_focusedCategoryIndex + 1).clamp(0, totalCategories - 1);
         _scrollToFocusedCategory();
       });
     } else if (key == LogicalKeyboardKey.arrowDown) {
@@ -339,17 +359,18 @@ class _MoviesScreenState extends State<MoviesScreen> {
     } else if (key == LogicalKeyboardKey.arrowUp) {
       // Move to search
       _searchFocusNode.requestFocus();
-    } else if (key == LogicalKeyboardKey.select || key == LogicalKeyboardKey.enter) {
+    } else if (key == LogicalKeyboardKey.select ||
+        key == LogicalKeyboardKey.enter) {
       _selectCategory(_focusedCategoryIndex);
     }
   }
 
   void _handleMovieGridNavigation(LogicalKeyboardKey key) {
     if (_filteredMovies.isEmpty) return;
-    
+
     final columns = _getGridColumns(context);
     final totalMovies = _filteredMovies.length;
-    
+
     // Use helper for grid navigation
     final newIndex = RemoteControlHelper.navigateGrid(
       key: key,
@@ -357,7 +378,7 @@ class _MoviesScreenState extends State<MoviesScreen> {
       totalItems: totalMovies,
       columns: columns,
     );
-    
+
     if (newIndex != null) {
       setState(() {
         _focusedMovieIndex = newIndex;
@@ -366,13 +387,16 @@ class _MoviesScreenState extends State<MoviesScreen> {
     } else if (key == LogicalKeyboardKey.arrowUp) {
       // Move to category bar when can't go up
       setState(() {
-        _focusedCategoryIndex = _selectedCategoryId == null 
+        _focusedCategoryIndex = _selectedCategoryId == null
             ? (_showFavoritesOnly ? 1 : 0)
-            : _categories.indexWhere((c) => c.categoryId == _selectedCategoryId) + 2;
+            : _categories
+                    .indexWhere((c) => c.categoryId == _selectedCategoryId) +
+                2;
       });
     } else if (RemoteControlHelper.isSelectionKey(key)) {
       _openMovieDetails(_filteredMovies[_focusedMovieIndex]);
-    } else if (key == LogicalKeyboardKey.keyF || key == LogicalKeyboardKey.mediaRecord) {
+    } else if (key == LogicalKeyboardKey.keyF ||
+        key == LogicalKeyboardKey.mediaRecord) {
       _toggleFavorite(_filteredMovies[_focusedMovieIndex]);
     } else if (key == LogicalKeyboardKey.keyI) {
       // Info key - show details
@@ -396,7 +420,7 @@ class _MoviesScreenState extends State<MoviesScreen> {
 
   void _scrollToFocusedCategory() {
     if (!_categoryScrollController.hasClients) return;
-    
+
     final itemWidth = ResponsiveHelper.getValue(
       context: context,
       phone: 100.0,
@@ -406,7 +430,7 @@ class _MoviesScreenState extends State<MoviesScreen> {
     );
     final padding = ResponsiveHelper.getHorizontalPadding(context);
     final scrollOffset = (_focusedCategoryIndex * itemWidth) - padding;
-    
+
     RemoteControlHelper.smoothScrollTo(
       controller: _categoryScrollController,
       position: scrollOffset,
@@ -417,7 +441,7 @@ class _MoviesScreenState extends State<MoviesScreen> {
 
   void _scrollToFocusedMovie() {
     if (!_gridScrollController.hasClients || _filteredMovies.isEmpty) return;
-    
+
     final columns = _getGridColumns(context);
     final itemHeight = ResponsiveHelper.getValue(
       context: context,
@@ -426,12 +450,13 @@ class _MoviesScreenState extends State<MoviesScreen> {
       laptop: 260.0,
       tv: 280.0,
     );
-    final spacing = ResponsiveHelper.getSpacing(context, phone: 10.0, tablet: 15.0, laptop: 20.0, tv: 24.0);
+    final spacing = ResponsiveHelper.getSpacing(context,
+        phone: 10.0, tablet: 15.0, laptop: 20.0, tv: 24.0);
     final padding = ResponsiveHelper.getVerticalPadding(context);
-    
+
     final currentRow = _focusedMovieIndex ~/ columns;
     final scrollOffset = (currentRow * (itemHeight + spacing)) - padding;
-    
+
     RemoteControlHelper.smoothScrollTo(
       controller: _gridScrollController,
       position: scrollOffset,
@@ -464,24 +489,14 @@ class _MoviesScreenState extends State<MoviesScreen> {
       child: Scaffold(
         body: Container(
           color: AppTheme.backgroundDark,
-          child: Row(
+          child: Column(
             children: [
-              if (!isPhone) // Hide sidebar on phones
-                const AppSidebar(selectedIndex: 2),
-              
-              // Main Content Area
+              // Top Bar
+              _buildTopBar(isPhone: isPhone),
+
+              // Content
               Expanded(
-                child: Column(
-                  children: [
-                    // Top Bar
-                    _buildTopBar(isPhone: isPhone),
-                    
-                    // Content
-                    Expanded(
-                      child: _isLoading ? _buildLoadingState() : _buildContent(),
-                    ),
-                  ],
-                ),
+                child: _isLoading ? _buildLoadingState() : _buildContent(),
               ),
             ],
           ),
@@ -498,7 +513,7 @@ class _MoviesScreenState extends State<MoviesScreen> {
           color: AppTheme.surfaceDark,
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withOpacity(0.3),
+              color: Colors.black.withValues(alpha: 0.3),
               blurRadius: 4,
               offset: const Offset(0, 2),
             ),
@@ -537,7 +552,7 @@ class _MoviesScreenState extends State<MoviesScreen> {
             Container(
               height: 32,
               decoration: BoxDecoration(
-                color: Colors.white.withOpacity(0.1),
+                color: Colors.white.withValues(alpha: 0.1),
                 borderRadius: BorderRadius.circular(8),
               ),
               child: TextField(
@@ -548,7 +563,7 @@ class _MoviesScreenState extends State<MoviesScreen> {
                 decoration: InputDecoration(
                   hintText: 'Search movies...',
                   hintStyle: TextStyle(
-                    color: Colors.white.withOpacity(0.5),
+                    color: Colors.white.withValues(alpha: 0.5),
                     fontSize: 12,
                   ),
                   border: InputBorder.none,
@@ -558,14 +573,14 @@ class _MoviesScreenState extends State<MoviesScreen> {
                   ),
                   prefixIcon: Icon(
                     FontAwesomeIcons.magnifyingGlass,
-                    color: Colors.white.withOpacity(0.7),
+                    color: Colors.white.withValues(alpha: 0.7),
                     size: 14,
                   ),
                   suffixIcon: _showSearchClear
                       ? IconButton(
                           icon: Icon(
                             FontAwesomeIcons.xmark,
-                            color: Colors.white.withOpacity(0.7),
+                            color: Colors.white.withValues(alpha: 0.7),
                             size: 12,
                           ),
                           onPressed: () {
@@ -583,7 +598,7 @@ class _MoviesScreenState extends State<MoviesScreen> {
         ),
       );
     }
-    
+
     return AppTopBar(
       title: 'Movies',
       searchController: _searchController,
@@ -591,9 +606,11 @@ class _MoviesScreenState extends State<MoviesScreen> {
       onSearchChanged: _searchMovies,
       onRefresh: _loadFromApi,
       searchFocusNode: _searchFocusNode,
+      showBackButton: true,
+      onBack: () => Get.offAllNamed('/home'),
     );
   }
-  
+
   Widget _buildBackButton({bool isPhone = false}) {
     return InkWell(
       onTap: () {
@@ -603,7 +620,7 @@ class _MoviesScreenState extends State<MoviesScreen> {
       child: Container(
         padding: EdgeInsets.all(isPhone ? 6 : 10),
         decoration: BoxDecoration(
-          color: Colors.white.withOpacity(0.1),
+          color: Colors.white.withValues(alpha: 0.1),
           borderRadius: BorderRadius.circular(isPhone ? 6 : 8),
         ),
         child: Icon(
@@ -623,17 +640,16 @@ class _MoviesScreenState extends State<MoviesScreen> {
     if (_movies.isEmpty) {
       return _buildEmptyState();
     }
-    
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         // Categories Filter
-        if (_categories.isNotEmpty)
-          _buildCategoryFilter(),
-        
+        if (_categories.isNotEmpty) _buildCategoryFilter(),
+
         // Movie Count & Instructions
         _buildMovieCount(),
-        
+
         // Movies Grid
         Expanded(
           child: _filteredMovies.isEmpty
@@ -668,7 +684,7 @@ class _MoviesScreenState extends State<MoviesScreen> {
             isPhone: isPhone,
           ),
           SizedBox(width: isPhone ? 8 : 12),
-          
+
           // Favorites Button
           _buildCategoryChip(
             label: 'Favorites (${_getFavoriteMoviesCount()})',
@@ -679,7 +695,7 @@ class _MoviesScreenState extends State<MoviesScreen> {
             isPhone: isPhone,
           ),
           SizedBox(width: isPhone ? 8 : 12),
-          
+
           // Category Buttons
           ..._categories.asMap().entries.map((entry) {
             final index = entry.key;
@@ -690,7 +706,8 @@ class _MoviesScreenState extends State<MoviesScreen> {
                 label: category.categoryName,
                 isSelected: _selectedCategoryId == category.categoryId,
                 isFocused: _focusedCategoryIndex == index + 2,
-                onTap: () => _filterMovies(category.categoryId, favoritesOnly: false),
+                onTap: () =>
+                    _filterMovies(category.categoryId, favoritesOnly: false),
                 isPhone: isPhone,
               ),
             );
@@ -718,9 +735,11 @@ class _MoviesScreenState extends State<MoviesScreen> {
           vertical: isPhone ? 6 : 10,
         ),
         decoration: BoxDecoration(
-          color: isSelected 
-              ? AppTheme.primaryGreen 
-              : (isFocused ? Colors.white.withOpacity(0.15) : Colors.white.withOpacity(0.05)),
+          color: isSelected
+              ? AppTheme.primaryGreen
+              : (isFocused
+                  ? Colors.white.withValues(alpha: 0.15)
+                  : Colors.white.withValues(alpha: 0.05)),
           borderRadius: BorderRadius.circular(isPhone ? 16 : 20),
           border: Border.all(
             color: isFocused ? AppTheme.primaryGreen : Colors.transparent,
@@ -764,7 +783,7 @@ class _MoviesScreenState extends State<MoviesScreen> {
           Text(
             '${_filteredMovies.length} ${_filteredMovies.length == 1 ? 'Movie' : 'Movies'}',
             style: TextStyle(
-              color: Colors.white.withOpacity(0.7),
+              color: Colors.white.withValues(alpha: 0.7),
               fontSize: isPhone ? 11 : 14,
               fontWeight: FontWeight.w500,
             ),
@@ -779,8 +798,9 @@ class _MoviesScreenState extends State<MoviesScreen> {
     final columns = _getGridColumns(context);
     final horizontalPadding = ResponsiveHelper.getHorizontalPadding(context);
     final verticalPadding = ResponsiveHelper.getVerticalPadding(context);
-    final spacing = ResponsiveHelper.getSpacing(context, phone: 10.0, tablet: 15.0, laptop: 20.0, tv: 24.0);
-    
+    final spacing = ResponsiveHelper.getSpacing(context,
+        phone: 10.0, tablet: 15.0, laptop: 20.0, tv: 24.0);
+
     return GridView.builder(
       controller: _gridScrollController,
       padding: EdgeInsets.symmetric(
@@ -802,35 +822,37 @@ class _MoviesScreenState extends State<MoviesScreen> {
       itemCount: _filteredMovies.length,
       itemBuilder: (context, index) {
         final movie = _filteredMovies[index];
-        final isFocused = !_isSearchFocused && 
-                         _focusedCategoryIndex < 0 && 
-                         _focusedMovieIndex == index;
+        final isFocused = !_isSearchFocused &&
+            _focusedCategoryIndex < 0 &&
+            _focusedMovieIndex == index;
         return _buildMovieCard(movie, isFocused, isPhone: isPhone);
       },
     );
   }
 
-  Widget _buildMovieCard(VodModel movie, bool isFocused, {bool isPhone = false}) {
+  Widget _buildMovieCard(VodModel movie, bool isFocused,
+      {bool isPhone = false}) {
     final isFavorite = StorageHelper.isFavorite(movie.streamId.toString());
-    
+
     return InkWell(
       onTap: () => _openMovieDetails(movie),
       borderRadius: BorderRadius.circular(isPhone ? 8 : 12),
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 300),
         curve: Curves.easeOutCubic,
-        transform: Matrix4.identity()..scale(
-          RemoteControlHelper.getFocusScale(
-            isFocused,
-            scale: ResponsiveHelper.getValue(
-              context: context,
-              phone: 1.03,
-              tablet: 1.05,
-              laptop: 1.07,
-              tv: 1.08,
+        transform: Matrix4.identity()
+          ..scale(
+            RemoteControlHelper.getFocusScale(
+              isFocused,
+              scale: ResponsiveHelper.getValue(
+                context: context,
+                phone: 1.03,
+                tablet: 1.05,
+                laptop: 1.07,
+                tv: 1.08,
+              ),
             ),
           ),
-        ),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(isPhone ? 8 : 12),
           border: Border.all(
@@ -883,7 +905,7 @@ class _MoviesScreenState extends State<MoviesScreen> {
                         child: Center(
                           child: Icon(
                             FontAwesomeIcons.film,
-                            color: Colors.white.withOpacity(0.3),
+                            color: Colors.white.withValues(alpha: 0.3),
                             size: isPhone ? 28 : 40,
                           ),
                         ),
@@ -894,13 +916,13 @@ class _MoviesScreenState extends State<MoviesScreen> {
                       child: Center(
                         child: Icon(
                           FontAwesomeIcons.film,
-                          color: Colors.white.withOpacity(0.3),
+                          color: Colors.white.withValues(alpha: 0.3),
                           size: isPhone ? 28 : 40,
                         ),
                       ),
                     ),
             ),
-            
+
             // Gradient Overlay
             Positioned(
               bottom: 0,
@@ -917,7 +939,7 @@ class _MoviesScreenState extends State<MoviesScreen> {
                     end: Alignment.bottomCenter,
                     colors: [
                       Colors.transparent,
-                      Colors.black.withOpacity(0.9),
+                      Colors.black.withValues(alpha: 0.9),
                     ],
                   ),
                 ),
@@ -948,7 +970,7 @@ class _MoviesScreenState extends State<MoviesScreen> {
                           Text(
                             movie.ratingValue.toStringAsFixed(1),
                             style: TextStyle(
-                              color: Colors.white.withOpacity(0.8),
+                              color: Colors.white.withValues(alpha: 0.8),
                               fontSize: 12,
                             ),
                           ),
@@ -959,14 +981,14 @@ class _MoviesScreenState extends State<MoviesScreen> {
                 ),
               ),
             ),
-            
+
             // Focus Indicator (Play Icon)
             if (isFocused)
               Center(
                 child: Container(
                   padding: EdgeInsets.all(isPhone ? 10 : 16),
                   decoration: BoxDecoration(
-                    color: AppTheme.primaryGreen.withOpacity(0.9),
+                    color: AppTheme.primaryGreen.withValues(alpha: 0.9),
                     shape: BoxShape.circle,
                   ),
                   child: Icon(
@@ -976,7 +998,7 @@ class _MoviesScreenState extends State<MoviesScreen> {
                   ),
                 ),
               ),
-            
+
             // Favorite Button
             Positioned(
               top: isPhone ? 4 : 8,
@@ -986,13 +1008,15 @@ class _MoviesScreenState extends State<MoviesScreen> {
                 child: Container(
                   padding: EdgeInsets.all(isPhone ? 4 : 6),
                   decoration: BoxDecoration(
-                    color: isFavorite 
+                    color: isFavorite
                         ? AppTheme.favoriteRed
-                        : Colors.black.withOpacity(0.5),
+                        : Colors.black.withValues(alpha: 0.5),
                     shape: BoxShape.circle,
                   ),
                   child: Icon(
-                    isFavorite ? FontAwesomeIcons.solidHeart : FontAwesomeIcons.heart,
+                    isFavorite
+                        ? FontAwesomeIcons.solidHeart
+                        : FontAwesomeIcons.heart,
                     color: Colors.white,
                     size: isPhone ? 10 : 14,
                   ),
@@ -1007,9 +1031,13 @@ class _MoviesScreenState extends State<MoviesScreen> {
 
   Widget _buildEmptyState() {
     return AppEmptyState(
-      icon: _errorMessage != null ? FontAwesomeIcons.triangleExclamation : FontAwesomeIcons.film,
+      icon: _errorMessage != null
+          ? FontAwesomeIcons.triangleExclamation
+          : FontAwesomeIcons.film,
       title: _errorMessage ?? 'No Movies Available',
-      subtitle: _errorMessage != null ? 'The server may be overloaded or down.' : null,
+      subtitle: _errorMessage != null
+          ? 'The server may be overloaded or down.'
+          : null,
       onRetry: _errorMessage != null ? _loadFromApi : null,
       retryLabel: 'Retry',
     );

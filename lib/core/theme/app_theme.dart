@@ -1,15 +1,17 @@
 import '../exports/app_exports.dart';
 
 class AppTheme {
-  // App Colors (OPUS Style)
-  static const Color primaryPurple = Color(0xFF9B59B6); // Main purple accent
-  static const Color secondaryOrange = Color(0xFFFF6B35); // Orange accent
-  static const Color accentPink = Color(0xFFFF69B4); // Pink play button
-  static const Color backgroundPurple = Color(0xFF2D1B3D); // Dark purple background
-  static const Color backgroundBlack = Color(0xFF000000); // Pure black
-  static const Color surfaceDark = Color(0xFF1A0F2E); // Dark purple surface
-  static const Color favoriteRed = Color(0xFFFF6B6B); // Favorites color
-  
+  // App Colors (Netflix Style)
+  static const Color primaryPurple = Color(0xFFE50914); // Netflix Red
+  static const Color secondaryOrange = Color(0xFFB20710); // Netflix Dark Red
+  static const Color accentPink = Color(0xFFE50914); // Red Accent
+  static const Color backgroundPurple =
+      Color(0xFF141414); // Netflix Black (Background)
+  static const Color backgroundBlack = Color(0xFF000000); // Pure Black
+  static const Color surfaceDark =
+      Color(0xFF1F1F1F); // Netflix Dark Grey (Surface)
+  static const Color favoriteRed = Color(0xFFE50914); // Favorites color
+
   // Legacy Colors (keeping for compatibility - updated to OPUS colors)
   static const Color primaryColor = primaryPurple;
   static const Color secondaryColor = secondaryOrange;
@@ -24,18 +26,19 @@ class AppTheme {
   static const Color warningColor = Color(0xFFFFA502);
 
   // Backward compatibility aliases (OPUS colors)
-  static const Color primaryGreen = primaryPurple; // Now purple for OPUS style
-  static const Color backgroundDark = backgroundPurple; // Dark purple background
+  static const Color primaryGreen = primaryPurple; // Netflix Red
+  static const Color backgroundDark =
+      backgroundPurple; // Dark purple background
 
   // Gradients (OPUS Style)
   static const LinearGradient primaryGradient = LinearGradient(
-    colors: [secondaryOrange, primaryPurple],
+    colors: [Color(0xFF8E060C), primaryPurple], // Darker Red to Red
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
   );
 
   static const LinearGradient accentGradient = LinearGradient(
-    colors: [accentPink, primaryPurple],
+    colors: [Color(0xFFE50914), Color(0xFFB20710)], // Red to Dark Red
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
   );
@@ -70,7 +73,7 @@ class AppTheme {
       onSurface: textPrimaryColor,
       onError: textPrimaryColor,
     ),
-    
+
     // App Bar Theme
     appBarTheme: AppBarTheme(
       backgroundColor: Colors.transparent,
@@ -153,7 +156,8 @@ class AppTheme {
       ),
       enabledBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(12),
-        borderSide: BorderSide(color: textSecondaryColor.withValues(alpha: 0.3)),
+        borderSide:
+            BorderSide(color: textSecondaryColor.withValues(alpha: 0.3)),
       ),
       focusedBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(12),
@@ -211,4 +215,3 @@ class AppTheme {
     ),
   );
 }
-

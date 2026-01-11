@@ -4,7 +4,7 @@
 # compile C with /usr/bin/cc
 C_DEFINES = -DMI_MALLOC_OVERRIDE
 
-C_INCLUDES = -I/home/zerobug/dev/iptv_smarters_pro/netiptv/build/linux/x64/debug/mimalloc/mimalloc-2.1.2/include
+C_INCLUDES = -I/home/laradev/backup/netiptv/build/linux/x64/debug/mimalloc/mimalloc-2.1.2/include
 
 C_FLAGS = -O3 -DNDEBUG -std=gnu11 -fPIC -Wall -Wextra -Wno-unknown-pragmas -fvisibility=hidden -Wstrict-prototypes -ftls-model=initial-exec -fno-builtin-malloc
 

@@ -51,7 +51,8 @@ class StorageHelper {
     final key = _getUserKey(AppConstants.keyFavorites);
     List<dynamic> favorites = _storage.read(key) ?? [];
     // Normalize to string and remove duplicates
-    final normalizedFavorites = favorites.map((e) => e.toString()).toSet().toList();
+    final normalizedFavorites =
+        favorites.map((e) => e.toString()).toSet().toList();
     final normalizedId = id.toString();
     if (!normalizedFavorites.contains(normalizedId)) {
       normalizedFavorites.add(normalizedId);
@@ -63,7 +64,8 @@ class StorageHelper {
     final key = _getUserKey(AppConstants.keyFavorites);
     List<dynamic> favorites = _storage.read(key) ?? [];
     // Normalize to string and remove duplicates
-    final normalizedFavorites = favorites.map((e) => e.toString()).toSet().toList();
+    final normalizedFavorites =
+        favorites.map((e) => e.toString()).toSet().toList();
     final normalizedId = id.toString();
     normalizedFavorites.remove(normalizedId);
     await _storage.write(key, normalizedFavorites);
@@ -73,7 +75,8 @@ class StorageHelper {
     final key = _getUserKey(AppConstants.keyFavorites);
     List<dynamic> favorites = _storage.read(key) ?? [];
     // Normalize to string for consistent comparison
-    final normalizedFavorites = favorites.map((e) => e.toString()).toSet().toList();
+    final normalizedFavorites =
+        favorites.map((e) => e.toString()).toSet().toList();
     final normalizedId = id.toString();
     return normalizedFavorites.contains(normalizedId);
   }
@@ -88,18 +91,18 @@ class StorageHelper {
   // Recently Watched
   static Future<void> addToRecentlyWatched(Map<String, dynamic> item) async {
     List<dynamic> recent = _storage.read(AppConstants.keyRecentlyWatched) ?? [];
-    
+
     // Remove if already exists
     recent.removeWhere((element) => element['id'] == item['id']);
-    
+
     // Add to beginning
     recent.insert(0, item);
-    
+
     // Keep only last 20 items
     if (recent.length > 20) {
       recent = recent.sublist(0, 20);
     }
-    
+
     await _storage.write(AppConstants.keyRecentlyWatched, recent);
   }
 
@@ -112,20 +115,19 @@ class StorageHelper {
   static Future<void> addToContinueWatching(Map<String, dynamic> item) async {
     final key = _getUserKey(AppConstants.keyContinueWatching);
     List<dynamic> continueWatching = _storage.read(key) ?? [];
-    
+
     // Remove if already exists
-    continueWatching.removeWhere((element) => 
-      (element['id'] ?? element['url']) == (item['id'] ?? item['url'])
-    );
-    
+    continueWatching.removeWhere((element) =>
+        (element['id'] ?? element['url']) == (item['id'] ?? item['url']));
+
     // Add to beginning
     continueWatching.insert(0, item);
-    
+
     // Keep only last 50 items
     if (continueWatching.length > 50) {
       continueWatching = continueWatching.sublist(0, 50);
     }
-    
+
     await _storage.write(key, continueWatching);
   }
 
@@ -138,9 +140,8 @@ class StorageHelper {
   static Future<void> removeFromContinueWatching(String id) async {
     final key = _getUserKey(AppConstants.keyContinueWatching);
     List<dynamic> continueWatching = _storage.read(key) ?? [];
-    continueWatching.removeWhere((element) => 
-      (element['id'] ?? element['url']) == id
-    );
+    continueWatching
+        .removeWhere((element) => (element['id'] ?? element['url']) == id);
     await _storage.write(key, continueWatching);
   }
 
@@ -230,9 +231,11 @@ class StorageHelper {
   }
 
   // Cache Content
-  static Future<void> saveLiveChannels(List<Map<String, dynamic>> channels) async {
+  static Future<void> saveLiveChannels(
+      List<Map<String, dynamic>> channels) async {
     await _storage.write('cached_live_channels', channels);
-    await _storage.write('cached_live_channels_time', DateTime.now().toIso8601String());
+    await _storage.write(
+        'cached_live_channels_time', DateTime.now().toIso8601String());
   }
 
   static List<Map<String, dynamic>>? getCachedLiveChannels() {
@@ -245,7 +248,8 @@ class StorageHelper {
 
   static Future<void> saveMovies(List<Map<String, dynamic>> movies) async {
     await _storage.write('cached_movies', movies);
-    await _storage.write('cached_movies_time', DateTime.now().toIso8601String());
+    await _storage.write(
+        'cached_movies_time', DateTime.now().toIso8601String());
   }
 
   static List<Map<String, dynamic>>? getCachedMovies() {
@@ -258,7 +262,8 @@ class StorageHelper {
 
   static Future<void> saveSeries(List<Map<String, dynamic>> series) async {
     await _storage.write('cached_series', series);
-    await _storage.write('cached_series_time', DateTime.now().toIso8601String());
+    await _storage.write(
+        'cached_series_time', DateTime.now().toIso8601String());
   }
 
   static List<Map<String, dynamic>>? getCachedSeries() {
@@ -270,7 +275,8 @@ class StorageHelper {
   }
 
   // Cache Categories
-  static Future<void> saveLiveCategories(List<Map<String, dynamic>> categories) async {
+  static Future<void> saveLiveCategories(
+      List<Map<String, dynamic>> categories) async {
     await _storage.write('cached_live_categories', categories);
   }
 
@@ -282,7 +288,8 @@ class StorageHelper {
     return null;
   }
 
-  static Future<void> saveVodCategories(List<Map<String, dynamic>> categories) async {
+  static Future<void> saveVodCategories(
+      List<Map<String, dynamic>> categories) async {
     await _storage.write('cached_vod_categories', categories);
   }
 
@@ -294,7 +301,8 @@ class StorageHelper {
     return null;
   }
 
-  static Future<void> saveSeriesCategories(List<Map<String, dynamic>> categories) async {
+  static Future<void> saveSeriesCategories(
+      List<Map<String, dynamic>> categories) async {
     await _storage.write('cached_series_categories', categories);
   }
 
@@ -307,7 +315,8 @@ class StorageHelper {
   }
 
   // Cache Series Info (per series)
-  static Future<void> saveSeriesInfo(String seriesId, Map<String, dynamic> info) async {
+  static Future<void> saveSeriesInfo(
+      String seriesId, Map<String, dynamic> info) async {
     final key = 'cached_series_info_$seriesId';
     await _storage.write(key, info);
     await _storage.write('${key}_time', DateTime.now().toIso8601String());
@@ -322,11 +331,12 @@ class StorageHelper {
     return null;
   }
 
-  static bool isSeriesInfoCacheValid(String seriesId, {Duration maxAge = const Duration(hours: 24)}) {
+  static bool isSeriesInfoCacheValid(String seriesId,
+      {Duration maxAge = const Duration(hours: 24)}) {
     final key = 'cached_series_info_${seriesId}_time';
     final timeStr = _storage.read(key);
     if (timeStr == null) return false;
-    
+
     try {
       final cachedTime = DateTime.parse(timeStr);
       final now = DateTime.now();
@@ -344,13 +354,14 @@ class StorageHelper {
     return null;
   }
 
-  static bool isCacheValid(String type, {Duration maxAge = const Duration(hours: 24)}) {
+  static bool isCacheValid(String type,
+      {Duration maxAge = const Duration(hours: 24)}) {
     final cacheTime = getCacheTime(type);
     if (cacheTime == null) return false;
-    
+
     final now = DateTime.now();
     final difference = now.difference(cacheTime);
-    
+
     return difference < maxAge;
   }
 
@@ -374,7 +385,7 @@ class StorageHelper {
     final key = _getUserKey(keyPremiumUntil);
     final premiumUntilStr = _storage.read(key);
     if (premiumUntilStr == null) return false;
-    
+
     try {
       final premiumUntil = DateTime.parse(premiumUntilStr);
       return DateTime.now().isBefore(premiumUntil);
@@ -387,7 +398,7 @@ class StorageHelper {
     final key = _getUserKey(keyPremiumUntil);
     final premiumUntilStr = _storage.read(key);
     if (premiumUntilStr == null) return null;
-    
+
     try {
       return DateTime.parse(premiumUntilStr);
     } catch (e) {
@@ -396,8 +407,9 @@ class StorageHelper {
   }
 
   // Hidden Categories (user-specific)
-  static Future<void> setHiddenCategories(String type, List<String> categoryIds) async {
-    final baseKey = type == 'live' 
+  static Future<void> setHiddenCategories(
+      String type, List<String> categoryIds) async {
+    final baseKey = type == 'live'
         ? AppConstants.keyHiddenLiveCategories
         : type == 'vod' || type == 'movie'
             ? AppConstants.keyHiddenVodCategories
@@ -408,7 +420,7 @@ class StorageHelper {
   }
 
   static List<String> getHiddenCategories(String type) {
-    final baseKey = type == 'live' 
+    final baseKey = type == 'live'
         ? AppConstants.keyHiddenLiveCategories
         : type == 'vod' || type == 'movie'
             ? AppConstants.keyHiddenVodCategories
@@ -427,7 +439,8 @@ class StorageHelper {
     return hidden.contains(categoryId);
   }
 
-  static Future<void> toggleCategoryVisibility(String categoryId, String type, bool hide) async {
+  static Future<void> toggleCategoryVisibility(
+      String categoryId, String type, bool hide) async {
     final hidden = getHiddenCategories(type);
     if (hide) {
       if (!hidden.contains(categoryId)) {
@@ -533,5 +546,15 @@ class StorageHelper {
   static bool isOnboardingCompleted() {
     return _storage.read(AppConstants.keyOnboardingCompleted) ?? false;
   }
-}
 
+  // First Time Setup (user-specific)
+  static Future<void> setFirstTimeSetupDone(bool value) async {
+    final key = _getUserKey('first_time_setup_done');
+    await _storage.write(key, value);
+  }
+
+  static bool isFirstTimeSetupDone() {
+    final key = _getUserKey('first_time_setup_done');
+    return _storage.read(key) ?? false;
+  }
+}

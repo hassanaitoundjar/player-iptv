@@ -184,15 +184,15 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
       child: Container(
         padding: EdgeInsets.all(config.logoPadding),
         decoration: BoxDecoration(
-          color: AppTheme.primaryGreen.withOpacity(0.1),
+          color: AppTheme.primaryGreen.withValues(alpha: 0.1),
           shape: BoxShape.circle,
           border: Border.all(
-            color: AppTheme.primaryGreen.withOpacity(0.3),
+            color: AppTheme.primaryGreen.withValues(alpha: 0.3),
             width: 2,
           ),
           boxShadow: [
             BoxShadow(
-              color: AppTheme.primaryGreen.withOpacity(0.3),
+              color: AppTheme.primaryGreen.withValues(alpha: 0.3),
               blurRadius: 30,
               spreadRadius: 5,
             ),
@@ -231,7 +231,7 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
         'Premium IPTV Streaming Experience',
         textAlign: TextAlign.center,
         style: TextStyle(
-          color: Colors.white.withOpacity(0.7),
+          color: Colors.white.withValues(alpha: 0.7),
           letterSpacing: 0.8,
           fontSize: config.subtitleSize,
           fontWeight: FontWeight.w500,
@@ -255,7 +255,7 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
           center: Alignment.topRight,
           radius: 1.5,
           colors: [
-            AppTheme.primaryGreen.withOpacity(0.08),
+            AppTheme.primaryGreen.withValues(alpha: 0.08),
             Colors.transparent,
           ],
         ),

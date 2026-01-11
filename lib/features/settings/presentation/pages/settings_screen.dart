@@ -504,7 +504,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
         content: Text(
           'Are you sure you want to logout?',
           style: TextStyle(
-            color: Colors.white.withOpacity(0.9),
+            color: Colors.white.withValues(alpha: 0.9),
           ),
         ),
         actions: [
@@ -513,7 +513,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
             child: Text(
               'Cancel',
               style: TextStyle(
-                color: Colors.white.withOpacity(0.7),
+                color: Colors.white.withValues(alpha: 0.7),
               ),
             ),
           ),
@@ -607,7 +607,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
             center: Alignment.topRight,
             radius: 1.5,
             colors: [
-              AppTheme.primaryGreen.withOpacity(0.05),
+              AppTheme.primaryGreen.withValues(alpha: 0.05),
               Colors.transparent,
             ],
           ),
@@ -627,19 +627,19 @@ class _SettingsScreenState extends State<SettingsScreen> {
           Container(
             decoration: BoxDecoration(
               color: _isBackButtonFocused 
-                  ? AppTheme.primaryGreen.withOpacity(0.3)
-                  : Colors.white.withOpacity(0.1),
+                  ? AppTheme.primaryGreen.withValues(alpha: 0.3)
+                  : Colors.white.withValues(alpha: 0.1),
               borderRadius: BorderRadius.circular(isPhone ? 8 : 10),
               border: Border.all(
                 color: _isBackButtonFocused 
                     ? AppTheme.primaryGreen 
-                    : Colors.white.withOpacity(0.2),
+                    : Colors.white.withValues(alpha: 0.2),
                 width: _isBackButtonFocused ? 2.0 : 1.0,
               ),
               boxShadow: _isBackButtonFocused
                   ? [
                       BoxShadow(
-                        color: AppTheme.primaryGreen.withOpacity(0.5),
+                        color: AppTheme.primaryGreen.withValues(alpha: 0.5),
                         blurRadius: 10,
                         spreadRadius: 1,
                       ),
@@ -813,28 +813,28 @@ class _SettingsScreenState extends State<SettingsScreen> {
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
             colors: [
-              item.color.withOpacity(0.2),
-              item.color.withOpacity(0.1),
+              item.color.withValues(alpha: 0.2),
+              item.color.withValues(alpha: 0.1),
             ],
           ),
           borderRadius: BorderRadius.circular(isPhone ? 12 : 16),
           border: Border.all(
             color: isFocused 
                 ? item.color 
-                : Colors.white.withOpacity(0.1),
+                : Colors.white.withValues(alpha: 0.1),
             width: isFocused ? 2.5 : 1,
           ),
           boxShadow: isFocused
               ? [
                   BoxShadow(
-                    color: item.color.withOpacity(0.4),
+                    color: item.color.withValues(alpha: 0.4),
                     blurRadius: 15,
                     spreadRadius: 2,
                   ),
                 ]
               : [
                   BoxShadow(
-                    color: Colors.black.withOpacity(0.2),
+                    color: Colors.black.withValues(alpha: 0.2),
                     blurRadius: 8,
                     spreadRadius: 1,
                   ),
@@ -850,7 +850,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 vertical: isPhone ? 10 : 14,
               ),
               decoration: BoxDecoration(
-                color: AppTheme.surfaceDark.withOpacity(0.7),
+                color: AppTheme.surfaceDark.withValues(alpha: 0.7),
                 borderRadius: BorderRadius.circular(isPhone ? 10 : 12),
               ),
               child: Row(
@@ -859,10 +859,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   Container(
                     padding: EdgeInsets.all(isPhone ? 8 : 10),
                     decoration: BoxDecoration(
-                      color: item.color.withOpacity(0.2),
+                      color: item.color.withValues(alpha: 0.2),
                       borderRadius: BorderRadius.circular(isPhone ? 6 : 8),
                       border: Border.all(
-                        color: item.color.withOpacity(0.5),
+                        color: item.color.withValues(alpha: 0.5),
                         width: 1.5,
                       ),
                     ),
@@ -1023,7 +1023,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
         actions: [
           TextButton(
             onPressed: () => Navigator.of(context).pop(),
-            child: Text('Cancel', style: TextStyle(color: Colors.white.withOpacity(0.7))),
+            child: Text('Cancel', style: TextStyle(color: Colors.white.withValues(alpha: 0.7))),
           ),
         ],
       ),
@@ -1059,13 +1059,13 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 padding: EdgeInsets.all(8),
                 decoration: BoxDecoration(
                   color: isSelected 
-                      ? AppTheme.primaryGreen.withOpacity(0.2)
-                      : Colors.white.withOpacity(0.1),
+                      ? AppTheme.primaryGreen.withValues(alpha: 0.2)
+                      : Colors.white.withValues(alpha: 0.1),
                   borderRadius: BorderRadius.circular(8),
                 ),
                 child: Icon(
                   isSelected ? FontAwesomeIcons.check : FontAwesomeIcons.circleDot,
-                  color: isSelected ? AppTheme.primaryGreen : Colors.white.withOpacity(0.5),
+                  color: isSelected ? AppTheme.primaryGreen : Colors.white.withValues(alpha: 0.5),
                   size: 16,
                 ),
               ),
@@ -1080,7 +1080,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   ? Icon(FontAwesomeIcons.check, color: AppTheme.primaryGreen, size: 20)
                   : null,
               selected: isSelected,
-              selectedTileColor: AppTheme.primaryGreen.withOpacity(0.1),
+              selectedTileColor: AppTheme.primaryGreen.withValues(alpha: 0.1),
               onTap: () {
                 StorageHelper.setLanguage(languageCode);
                 Get.updateLocale(Locale(languageCode));
@@ -1098,7 +1098,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
         actions: [
           TextButton(
             onPressed: () => Navigator.of(context).pop(),
-            child: Text('Cancel', style: TextStyle(color: Colors.white.withOpacity(0.7))),
+            child: Text('Cancel', style: TextStyle(color: Colors.white.withValues(alpha: 0.7))),
           ),
         ],
       ),
@@ -1164,7 +1164,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                           Text(
                             'Use GPU for video decoding',
                             style: TextStyle(
-                              color: Colors.white.withOpacity(0.6),
+                              color: Colors.white.withValues(alpha: 0.6),
                               fontSize: isPhone ? 11 : 12,
                             ),
                           ),
@@ -1209,14 +1209,14 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   max: 10.0,
                   divisions: 9,
                   activeColor: AppTheme.primaryGreen,
-                  inactiveColor: Colors.white.withOpacity(0.3),
+                  inactiveColor: Colors.white.withValues(alpha: 0.3),
                   onChanged: (value) => setDialogState(() => tempMinBuffer = value.toInt()),
                 ),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Text('1s', style: TextStyle(color: Colors.white.withOpacity(0.6), fontSize: 11)),
-                    Text('10s', style: TextStyle(color: Colors.white.withOpacity(0.6), fontSize: 11)),
+                    Text('1s', style: TextStyle(color: Colors.white.withValues(alpha: 0.6), fontSize: 11)),
+                    Text('10s', style: TextStyle(color: Colors.white.withValues(alpha: 0.6), fontSize: 11)),
                   ],
                 ),
                 SizedBox(height: isPhone ? 20 : 24),
@@ -1250,14 +1250,14 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   max: 60.0,
                   divisions: 50,
                   activeColor: AppTheme.primaryGreen,
-                  inactiveColor: Colors.white.withOpacity(0.3),
+                  inactiveColor: Colors.white.withValues(alpha: 0.3),
                   onChanged: (value) => setDialogState(() => tempMaxBuffer = value.toInt()),
                 ),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Text('10s', style: TextStyle(color: Colors.white.withOpacity(0.6), fontSize: 11)),
-                    Text('60s', style: TextStyle(color: Colors.white.withOpacity(0.6), fontSize: 11)),
+                    Text('10s', style: TextStyle(color: Colors.white.withValues(alpha: 0.6), fontSize: 11)),
+                    Text('60s', style: TextStyle(color: Colors.white.withValues(alpha: 0.6), fontSize: 11)),
                   ],
                 ),
               ],
@@ -1266,7 +1266,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           actions: [
             TextButton(
               onPressed: () => Navigator.of(context).pop(),
-              child: Text('Cancel', style: TextStyle(color: Colors.white.withOpacity(0.7))),
+              child: Text('Cancel', style: TextStyle(color: Colors.white.withValues(alpha: 0.7))),
             ),
             ElevatedButton(
               onPressed: () {
@@ -1301,10 +1301,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
           child: Container(
             padding: EdgeInsets.all(isPhone ? 16 : 24),
             decoration: BoxDecoration(
-              color: AppTheme.surfaceDark.withOpacity(0.9),
+              color: AppTheme.surfaceDark.withValues(alpha: 0.9),
               borderRadius: BorderRadius.circular(isPhone ? 12 : 16),
               border: Border.all(
-                color: Colors.white.withOpacity(0.1),
+                color: Colors.white.withValues(alpha: 0.1),
                 width: 1,
               ),
             ),
@@ -1315,13 +1315,13 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   Icon(
                     FontAwesomeIcons.user,
                     size: isPhone ? 40 : 56,
-                    color: Colors.white.withOpacity(0.5),
+                    color: Colors.white.withValues(alpha: 0.5),
                   ),
                   SizedBox(height: isPhone ? 8 : 12),
                   Text(
                     'No active profile',
                     style: TextStyle(
-                      color: Colors.white.withOpacity(0.7),
+                      color: Colors.white.withValues(alpha: 0.7),
                       fontSize: isPhone ? 14 : 18,
                     ),
                   ),
@@ -1340,15 +1340,15 @@ class _SettingsScreenState extends State<SettingsScreen> {
         child: Container(
           padding: EdgeInsets.all(isPhone ? 16 : 24),
           decoration: BoxDecoration(
-            color: AppTheme.surfaceDark.withOpacity(0.9),
+            color: AppTheme.surfaceDark.withValues(alpha: 0.9),
             borderRadius: BorderRadius.circular(isPhone ? 12 : 16),
             border: Border.all(
-              color: AppTheme.primaryGreen.withOpacity(0.3),
+              color: AppTheme.primaryGreen.withValues(alpha: 0.3),
               width: 1.5,
             ),
             boxShadow: [
               BoxShadow(
-                color: AppTheme.primaryGreen.withOpacity(0.2),
+                color: AppTheme.primaryGreen.withValues(alpha: 0.2),
                 blurRadius: 20,
                 spreadRadius: 2,
                 offset: const Offset(0, 4),
@@ -1362,10 +1362,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
               Container(
                 padding: EdgeInsets.all(isPhone ? 10 : 12),
                 decoration: BoxDecoration(
-                  color: AppTheme.primaryGreen.withOpacity(0.1),
+                  color: AppTheme.primaryGreen.withValues(alpha: 0.1),
                   shape: BoxShape.circle,
                   border: Border.all(
-                    color: AppTheme.primaryGreen.withOpacity(0.3),
+                    color: AppTheme.primaryGreen.withValues(alpha: 0.3),
                     width: 2,
                   ),
                 ),
@@ -1431,15 +1431,15 @@ class _SettingsScreenState extends State<SettingsScreen> {
         child: Container(
           padding: EdgeInsets.all(isPhone ? 16 : 24),
           decoration: BoxDecoration(
-            color: AppTheme.surfaceDark.withOpacity(0.9),
+            color: AppTheme.surfaceDark.withValues(alpha: 0.9),
             borderRadius: BorderRadius.circular(isPhone ? 12 : 16),
             border: Border.all(
-              color: AppTheme.primaryGreen.withOpacity(0.3),
+              color: AppTheme.primaryGreen.withValues(alpha: 0.3),
               width: 1.5,
             ),
             boxShadow: [
               BoxShadow(
-                color: AppTheme.primaryGreen.withOpacity(0.2),
+                color: AppTheme.primaryGreen.withValues(alpha: 0.2),
                 blurRadius: 20,
                 spreadRadius: 2,
                 offset: const Offset(0, 4),
@@ -1456,10 +1456,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   Container(
                     padding: EdgeInsets.all(isPhone ? 10 : 12),
                     decoration: BoxDecoration(
-                      color: AppTheme.primaryGreen.withOpacity(0.15),
+                      color: AppTheme.primaryGreen.withValues(alpha: 0.15),
                       borderRadius: BorderRadius.circular(isPhone ? 10 : 12),
                       border: Border.all(
-                        color: AppTheme.primaryGreen.withOpacity(0.4),
+                        color: AppTheme.primaryGreen.withValues(alpha: 0.4),
                         width: 2,
                       ),
                     ),
@@ -1505,7 +1505,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     ? 'Loading...' 
                     : (_expireDate ?? 'Not available'),
                 color: _isLoadingExpireDate || _expireDate == null || _expireDate == 'Not available'
-                    ? Colors.white.withOpacity(0.7)
+                    ? Colors.white.withValues(alpha: 0.7)
                     : (_isExpired() ? Colors.redAccent : AppTheme.primaryGreen),
                 isPhone: isPhone,
               ),
@@ -1529,7 +1529,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     ? 'Loading...' 
                     : (_maxConnections ?? 'Not available'),
                 color: _isLoadingMaxConnections || _maxConnections == null || _maxConnections == 'Not available'
-                    ? Colors.white.withOpacity(0.7)
+                    ? Colors.white.withValues(alpha: 0.7)
                     : Colors.white,
                 isPhone: isPhone,
               ),
@@ -1552,7 +1552,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
         Icon(
           icon,
           size: isPhone ? 16 : 20,
-          color: color.withOpacity(0.8),
+          color: color.withValues(alpha: 0.8),
         ),
         SizedBox(width: isPhone ? 12 : 16),
         Expanded(
@@ -1562,7 +1562,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
               Text(
                 label,
                 style: TextStyle(
-                  color: Colors.white.withOpacity(0.6),
+                  color: Colors.white.withValues(alpha: 0.6),
                   fontSize: isPhone ? 12 : 14,
                   fontWeight: FontWeight.w400,
                 ),
@@ -1596,7 +1596,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
         Icon(
           icon,
           size: isPhone ? 14 : 18,
-          color: Colors.white.withOpacity(0.5),
+          color: Colors.white.withValues(alpha: 0.5),
         ),
         SizedBox(width: isPhone ? 12 : 16),
         Expanded(
@@ -1606,7 +1606,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
               Text(
                 label,
                 style: TextStyle(
-                  color: Colors.white.withOpacity(0.6),
+                  color: Colors.white.withValues(alpha: 0.6),
                   fontSize: isPhone ? 11 : 13,
                   fontWeight: FontWeight.w400,
                 ),
@@ -1615,7 +1615,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
               Text(
                 value,
                 style: TextStyle(
-                  color: Colors.white.withOpacity(0.9),
+                  color: Colors.white.withValues(alpha: 0.9),
                   fontSize: isPhone ? 13 : 15,
                   fontWeight: FontWeight.w500,
                 ),
@@ -1637,10 +1637,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
         child: Container(
           padding: EdgeInsets.all(isPhone ? 16 : 24),
           decoration: BoxDecoration(
-            color: AppTheme.surfaceDark.withOpacity(0.9),
+            color: AppTheme.surfaceDark.withValues(alpha: 0.9),
             borderRadius: BorderRadius.circular(isPhone ? 12 : 16),
             border: Border.all(
-              color: Colors.white.withOpacity(0.1),
+              color: Colors.white.withValues(alpha: 0.1),
               width: 1,
             ),
           ),
@@ -1653,7 +1653,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   Container(
                     padding: EdgeInsets.all(isPhone ? 8 : 10),
                     decoration: BoxDecoration(
-                      color: AppTheme.primaryGreen.withOpacity(0.2),
+                      color: AppTheme.primaryGreen.withValues(alpha: 0.2),
                       borderRadius: BorderRadius.circular(8),
                     ),
                     child: Icon(
@@ -1679,7 +1679,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                         Text(
                           'Protect content with a PIN',
                           style: TextStyle(
-                            color: Colors.white.withOpacity(0.7),
+                            color: Colors.white.withValues(alpha: 0.7),
                             fontSize: isPhone ? 12 : 14,
                           ),
                         ),
@@ -1712,7 +1712,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                               ? 'Content is protected'
                               : 'Content is not protected',
                           style: TextStyle(
-                            color: Colors.white.withOpacity(0.6),
+                            color: Colors.white.withValues(alpha: 0.6),
                             fontSize: isPhone ? 11 : 12,
                           ),
                         ),
@@ -1737,7 +1737,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
               
               // PIN Management
               if (_hasParentalPin) ...[
-                Divider(color: Colors.white.withOpacity(0.1)),
+                Divider(color: Colors.white.withValues(alpha: 0.1)),
                 SizedBox(height: isPhone ? 12 : 16),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -1776,7 +1776,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   ],
                 ),
               ] else ...[
-                Divider(color: Colors.white.withOpacity(0.1)),
+                Divider(color: Colors.white.withValues(alpha: 0.1)),
         SizedBox(height: isPhone ? 12 : 16),
                 ElevatedButton.icon(
                   onPressed: _showSetPinDialog,
@@ -1816,10 +1816,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
         child: Container(
           padding: EdgeInsets.all(isPhone ? 16 : 24),
           decoration: BoxDecoration(
-            color: AppTheme.surfaceDark.withOpacity(0.9),
+            color: AppTheme.surfaceDark.withValues(alpha: 0.9),
             borderRadius: BorderRadius.circular(isPhone ? 12 : 16),
             border: Border.all(
-              color: Colors.white.withOpacity(0.1),
+              color: Colors.white.withValues(alpha: 0.1),
               width: 1,
             ),
           ),
@@ -1832,7 +1832,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   Container(
                     padding: EdgeInsets.all(isPhone ? 8 : 10),
                     decoration: BoxDecoration(
-                      color: AppTheme.primaryGreen.withOpacity(0.2),
+                      color: AppTheme.primaryGreen.withValues(alpha: 0.2),
                       borderRadius: BorderRadius.circular(8),
                     ),
                     child: Icon(
@@ -1858,7 +1858,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                         Text(
                           'Customize subtitle appearance',
                           style: TextStyle(
-                            color: Colors.white.withOpacity(0.6),
+                            color: Colors.white.withValues(alpha: 0.6),
                             fontSize: isPhone ? 12 : 14,
                           ),
                         ),
@@ -1873,10 +1873,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
               Container(
                 padding: EdgeInsets.all(isPhone ? 12 : 16),
                 decoration: BoxDecoration(
-                  color: Colors.black.withOpacity(0.3),
+                  color: Colors.black.withValues(alpha: 0.3),
                   borderRadius: BorderRadius.circular(8),
                   border: Border.all(
-                    color: Colors.white.withOpacity(0.1),
+                    color: Colors.white.withValues(alpha: 0.1),
                     width: 1,
                   ),
                 ),
@@ -1892,7 +1892,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                             color: Color(_subtitleColor),
                             shape: BoxShape.circle,
                             border: Border.all(
-                              color: Colors.white.withOpacity(0.3),
+                              color: Colors.white.withValues(alpha: 0.3),
                               width: 1,
                             ),
                           ),
@@ -1904,7 +1904,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                             Text(
                               'Color',
                               style: TextStyle(
-                                color: Colors.white.withOpacity(0.7),
+                                color: Colors.white.withValues(alpha: 0.7),
                                 fontSize: isPhone ? 12 : 13,
                               ),
                             ),
@@ -1926,7 +1926,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                         Text(
                           'Size',
                           style: TextStyle(
-                            color: Colors.white.withOpacity(0.7),
+                            color: Colors.white.withValues(alpha: 0.7),
                             fontSize: isPhone ? 12 : 13,
                           ),
                         ),
@@ -2011,7 +2011,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
     
     await showDialog(
       context: context,
-      barrierColor: Colors.black.withOpacity(0.8),
+      barrierColor: Colors.black.withValues(alpha: 0.8),
       builder: (context) => StatefulBuilder(
         builder: (context, setDialogState) => AlertDialog(
           backgroundColor: AppTheme.surfaceDark,
@@ -2145,7 +2145,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   max: 48.0,
                   divisions: 36,
                   activeColor: AppTheme.primaryGreen,
-                  inactiveColor: Colors.white.withOpacity(0.3),
+                  inactiveColor: Colors.white.withValues(alpha: 0.3),
                   onChanged: (value) => setDialogState(() => tempSize = value),
                 ),
                 Row(
@@ -2154,14 +2154,14 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     Text(
                       '12',
                       style: TextStyle(
-                        color: Colors.white.withOpacity(0.6),
+                        color: Colors.white.withValues(alpha: 0.6),
                         fontSize: isPhone ? 11 : 12,
                       ),
                     ),
                     Text(
                       '48',
                       style: TextStyle(
-                        color: Colors.white.withOpacity(0.6),
+                        color: Colors.white.withValues(alpha: 0.6),
                         fontSize: isPhone ? 11 : 12,
                       ),
                     ),
@@ -2176,7 +2176,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
               child: Text(
                 'Cancel',
                 style: TextStyle(
-                  color: Colors.white.withOpacity(0.7),
+                  color: Colors.white.withValues(alpha: 0.7),
                   fontSize: isPhone ? 14 : 16,
                 ),
               ),
@@ -2240,7 +2240,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           color: AppTheme.surfaceDark,
           borderRadius: BorderRadius.circular(8),
           border: Border.all(
-            color: isSelected ? AppTheme.primaryGreen : Colors.white.withOpacity(0.2),
+            color: isSelected ? AppTheme.primaryGreen : Colors.white.withValues(alpha: 0.2),
             width: isSelected ? 2 : 1,
           ),
         ),
@@ -2254,7 +2254,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 color: Color(color),
                 shape: BoxShape.circle,
                 border: Border.all(
-                  color: Colors.white.withOpacity(0.3),
+                  color: Colors.white.withValues(alpha: 0.3),
                   width: 1,
                 ),
               ),
@@ -2263,7 +2263,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
             Text(
               label,
               style: TextStyle(
-                color: isSelected ? AppTheme.primaryGreen : Colors.white.withOpacity(0.7),
+                color: isSelected ? AppTheme.primaryGreen : Colors.white.withValues(alpha: 0.7),
                 fontSize: isPhone ? 10 : 11,
                 fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
               ),
@@ -2359,19 +2359,19 @@ class _SettingsScreenState extends State<SettingsScreen> {
         filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
         child: Container(
           decoration: BoxDecoration(
-            color: AppTheme.surfaceDark.withOpacity(0.9),
+            color: AppTheme.surfaceDark.withValues(alpha: 0.9),
             borderRadius: BorderRadius.circular(isPhone ? 12 : 16),
             border: Border.all(
               color: isFocused 
                   ? color 
-                  : color.withOpacity(0.3),
+                  : color.withValues(alpha: 0.3),
               width: isFocused ? 3.0 : 1.5,
             ),
             boxShadow: [
               BoxShadow(
                 color: isFocused 
-                    ? color.withOpacity(0.5)
-                    : color.withOpacity(0.2),
+                    ? color.withValues(alpha: 0.5)
+                    : color.withValues(alpha: 0.2),
                 blurRadius: isFocused ? 25 : 20,
                 spreadRadius: isFocused ? 3 : 2,
                 offset: const Offset(0, 4),
@@ -2391,13 +2391,13 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       padding: EdgeInsets.all(isPhone ? 10 : 14),
                       decoration: BoxDecoration(
                         color: isFocused 
-                            ? color.withOpacity(0.25)
-                            : color.withOpacity(0.15),
+                            ? color.withValues(alpha: 0.25)
+                            : color.withValues(alpha: 0.15),
                         borderRadius: BorderRadius.circular(isPhone ? 10 : 12),
                         border: Border.all(
                           color: isFocused 
                               ? color 
-                              : color.withOpacity(0.4),
+                              : color.withValues(alpha: 0.4),
                           width: isFocused ? 2.5 : 2,
                         ),
                       ),
@@ -2439,8 +2439,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
                             subtitle,
                             style: TextStyle(
                               color: isFocused 
-                                  ? color.withOpacity(0.8)
-                                  : Colors.white.withOpacity(0.7),
+                                  ? color.withValues(alpha: 0.8)
+                                  : Colors.white.withValues(alpha: 0.7),
                               fontSize: isPhone ? 12 : 15,
                               fontWeight: FontWeight.w400,
                             ),
@@ -2453,7 +2453,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       size: isPhone ? 14 : 18,
                       color: isFocused 
                           ? color 
-                          : Colors.white.withOpacity(0.5),
+                          : Colors.white.withValues(alpha: 0.5),
                     ),
                   ],
                 ),
@@ -2555,7 +2555,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                           Text(
                             'Testing network...',
                             style: TextStyle(
-                              color: Colors.white.withOpacity(0.7),
+                              color: Colors.white.withValues(alpha: 0.7),
                               fontSize: isPhone ? 12 : 14,
                             ),
                           ),
@@ -2635,7 +2635,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 // Last Test Results
                 if (_lastTestResult != null && !_isLoadingInitial) ...[
                   SizedBox(height: isPhone ? 16 : 20),
-                  Divider(color: Colors.white.withOpacity(0.2)),
+                  Divider(color: Colors.white.withValues(alpha: 0.2)),
                   SizedBox(height: isPhone ? 12 : 16),
                   Text(
                     'Last Test Results',
@@ -2689,9 +2689,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
     return Container(
       padding: EdgeInsets.all(isPhone ? 12 : 16),
       decoration: BoxDecoration(
-        color: color.withOpacity(0.1),
+        color: color.withValues(alpha: 0.1),
         borderRadius: BorderRadius.circular(isPhone ? 8 : 12),
-        border: Border.all(color: color.withOpacity(0.3), width: 1),
+        border: Border.all(color: color.withValues(alpha: 0.3), width: 1),
       ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -2699,7 +2699,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           Text(
             label,
             style: TextStyle(
-              color: Colors.white.withOpacity(0.8),
+              color: Colors.white.withValues(alpha: 0.8),
               fontSize: isPhone ? 13 : 15,
             ),
           ),

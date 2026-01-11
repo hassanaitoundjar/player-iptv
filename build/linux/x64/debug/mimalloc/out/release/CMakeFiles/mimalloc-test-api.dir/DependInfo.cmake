@@ -8,7 +8,7 @@ set(CMAKE_DEPENDS_LANGUAGES
 
 # The set of dependency files which are needed:
 set(CMAKE_DEPENDS_DEPENDENCY_FILES
-  "/home/zerobug/dev/iptv_smarters_pro/netiptv/build/linux/x64/debug/mimalloc/mimalloc-2.1.2/test/test-api.c" "CMakeFiles/mimalloc-test-api.dir/test/test-api.c.o" "gcc" "CMakeFiles/mimalloc-test-api.dir/test/test-api.c.o.d"
+  "/home/laradev/backup/netiptv/build/linux/x64/debug/mimalloc/mimalloc-2.1.2/test/test-api.c" "CMakeFiles/mimalloc-test-api.dir/test/test-api.c.o" "gcc" "CMakeFiles/mimalloc-test-api.dir/test/test-api.c.o.d"
   "" "mimalloc-test-api" "gcc" "CMakeFiles/mimalloc-test-api.dir/link.d"
   )
 

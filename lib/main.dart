@@ -8,13 +8,13 @@ import 'core/services/admob_service.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  
+
   // // Force landscape orientation for all devices
   // await SystemChrome.setPreferredOrientations([
   //   DeviceOrientation.landscapeLeft,
   //   DeviceOrientation.landscapeRight,
   // ]);
-  
+
   // Set system UI overlay style
   SystemChrome.setSystemUIOverlayStyle(
     const SystemUiOverlayStyle(
@@ -24,7 +24,7 @@ void main() async {
       systemNavigationBarIconBrightness: Brightness.light,
     ),
   );
-  
+
   // Initialize AdMob (only on mobile platforms - Android/iOS)
   // AdMob doesn't support Linux, Windows, macOS, or Web
   if (!kIsWeb && (Platform.isAndroid || Platform.isIOS)) {
@@ -34,9 +34,9 @@ void main() async {
       // Continue without ads if initialization fails
     }
   }
-  
+
   // Initialize Media Kit
   MediaKit.ensureInitialized();
-  
+
   runApp(const MyApp());
 }

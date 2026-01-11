@@ -539,7 +539,7 @@ class _FavoritesScreenState extends State<FavoritesScreen> with SingleTickerProv
           center: Alignment.topRight,
           radius: 1.5,
           colors: [
-            AppTheme.primaryGreen.withOpacity(0.05),
+            AppTheme.primaryGreen.withValues(alpha: 0.05),
             Colors.transparent,
           ],
         ),
@@ -557,10 +557,10 @@ class _FavoritesScreenState extends State<FavoritesScreen> with SingleTickerProv
         children: [
           Container(
             decoration: BoxDecoration(
-              color: Colors.white.withOpacity(0.1),
+              color: Colors.white.withValues(alpha: 0.1),
               borderRadius: BorderRadius.circular(isPhone ? 8 : 10),
               border: Border.all(
-                color: Colors.white.withOpacity(0.2),
+                color: Colors.white.withValues(alpha: 0.2),
                 width: 1,
               ),
             ),
@@ -616,10 +616,10 @@ class _FavoritesScreenState extends State<FavoritesScreen> with SingleTickerProv
           filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
           child: Container(
             decoration: BoxDecoration(
-              color: AppTheme.surfaceDark.withOpacity(0.9),
+              color: AppTheme.surfaceDark.withValues(alpha: 0.9),
               borderRadius: BorderRadius.circular(isPhone ? 10 : 12),
               border: Border.all(
-                color: Colors.white.withOpacity(0.1),
+                color: Colors.white.withValues(alpha: 0.1),
                 width: 1,
               ),
             ),
@@ -634,21 +634,21 @@ class _FavoritesScreenState extends State<FavoritesScreen> with SingleTickerProv
               decoration: InputDecoration(
                 hintText: 'Search favorites...',
                 hintStyle: TextStyle(
-                  color: Colors.white.withOpacity(0.5),
+                  color: Colors.white.withValues(alpha: 0.5),
                   fontSize: isPhone ? 14 : 16,
                 ),
                 prefixIcon: Icon(
                   FontAwesomeIcons.magnifyingGlass,
                   color: _isSearchFocused 
                       ? AppTheme.primaryGreen 
-                      : Colors.white.withOpacity(0.6),
+                      : Colors.white.withValues(alpha: 0.6),
                   size: isPhone ? 18 : 20,
                 ),
                 suffixIcon: _searchController.text.isNotEmpty
                     ? IconButton(
                         icon: Icon(
                           FontAwesomeIcons.xmark,
-                          color: Colors.white.withOpacity(0.6),
+                          color: Colors.white.withValues(alpha: 0.6),
                           size: isPhone ? 16 : 18,
                         ),
                         onPressed: () {
@@ -681,22 +681,22 @@ class _FavoritesScreenState extends State<FavoritesScreen> with SingleTickerProv
           filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
           child: Container(
             decoration: BoxDecoration(
-              color: AppTheme.surfaceDark.withOpacity(0.9),
+              color: AppTheme.surfaceDark.withValues(alpha: 0.9),
               borderRadius: BorderRadius.circular(isPhone ? 10 : 12),
               border: Border.all(
-                color: Colors.white.withOpacity(0.1),
+                color: Colors.white.withValues(alpha: 0.1),
                 width: 1,
               ),
             ),
             child: TabBar(
               controller: _tabController,
               indicator: BoxDecoration(
-                color: AppTheme.primaryGreen.withOpacity(0.2),
+                color: AppTheme.primaryGreen.withValues(alpha: 0.2),
                 borderRadius: BorderRadius.circular(isPhone ? 10 : 12),
               ),
               indicatorSize: TabBarIndicatorSize.tab,
               labelColor: AppTheme.primaryGreen,
-              unselectedLabelColor: Colors.white.withOpacity(0.6),
+              unselectedLabelColor: Colors.white.withValues(alpha: 0.6),
               labelStyle: TextStyle(
                 fontWeight: FontWeight.bold,
                 fontSize: isPhone ? 12 : 17,
@@ -987,14 +987,14 @@ class _FavoritesScreenState extends State<FavoritesScreen> with SingleTickerProv
           border: Border.all(
             color: isFocused 
                 ? AppTheme.primaryGreen 
-                : AppTheme.primaryGreen.withOpacity(0.3),
+                : AppTheme.primaryGreen.withValues(alpha: 0.3),
             width: isFocused ? 3.0 : 1.5,
           ),
           boxShadow: [
             BoxShadow(
               color: isFocused 
-                  ? AppTheme.primaryGreen.withOpacity(0.5)
-                  : Colors.black.withOpacity(0.3),
+                  ? AppTheme.primaryGreen.withValues(alpha: 0.5)
+                  : Colors.black.withValues(alpha: 0.3),
               blurRadius: isFocused ? 20 : 10,
               spreadRadius: isFocused ? 2 : 0,
               offset: const Offset(0, 5),
@@ -1016,7 +1016,7 @@ class _FavoritesScreenState extends State<FavoritesScreen> with SingleTickerProv
                         color: AppTheme.surfaceDark,
                         child: Icon(
                           FontAwesomeIcons.satelliteDish,
-                          color: Colors.white.withOpacity(0.3),
+                          color: Colors.white.withValues(alpha: 0.3),
                           size: isPhone ? 30 : 40,
                         ),
                       ),
@@ -1025,7 +1025,7 @@ class _FavoritesScreenState extends State<FavoritesScreen> with SingleTickerProv
                       color: AppTheme.surfaceDark,
                       child: Icon(
                         FontAwesomeIcons.satelliteDish,
-                        color: Colors.white.withOpacity(0.3),
+                        color: Colors.white.withValues(alpha: 0.3),
                         size: isPhone ? 30 : 40,
                       ),
                     ),
@@ -1039,7 +1039,7 @@ class _FavoritesScreenState extends State<FavoritesScreen> with SingleTickerProv
                   end: Alignment.bottomCenter,
                   colors: [
                     Colors.transparent,
-                    Colors.black.withOpacity(0.7),
+                    Colors.black.withValues(alpha: 0.7),
                   ],
                 ),
               ),
@@ -1070,7 +1070,7 @@ class _FavoritesScreenState extends State<FavoritesScreen> with SingleTickerProv
               child: Container(
                 padding: EdgeInsets.all(isPhone ? 5 : 6),
                 decoration: BoxDecoration(
-                  color: Colors.black.withOpacity(0.6),
+                  color: Colors.black.withValues(alpha: 0.6),
                   shape: BoxShape.circle,
                 ),
                 child: Icon(
@@ -1099,14 +1099,14 @@ class _FavoritesScreenState extends State<FavoritesScreen> with SingleTickerProv
           border: Border.all(
             color: isFocused 
                 ? AppTheme.primaryGreen 
-                : AppTheme.primaryGreen.withOpacity(0.3),
+                : AppTheme.primaryGreen.withValues(alpha: 0.3),
             width: isFocused ? 3.0 : 1.5,
           ),
           boxShadow: [
             BoxShadow(
               color: isFocused 
-                  ? AppTheme.primaryGreen.withOpacity(0.5)
-                  : Colors.black.withOpacity(0.3),
+                  ? AppTheme.primaryGreen.withValues(alpha: 0.5)
+                  : Colors.black.withValues(alpha: 0.3),
               blurRadius: isFocused ? 20 : 10,
               spreadRadius: isFocused ? 2 : 0,
               offset: const Offset(0, 5),
@@ -1132,7 +1132,7 @@ class _FavoritesScreenState extends State<FavoritesScreen> with SingleTickerProv
                           color: AppTheme.surfaceDark,
                           child: Icon(
                             FontAwesomeIcons.film,
-                            color: Colors.white.withOpacity(0.3),
+                            color: Colors.white.withValues(alpha: 0.3),
                             size: isPhone ? 30 : 40,
                           ),
                         ),
@@ -1141,7 +1141,7 @@ class _FavoritesScreenState extends State<FavoritesScreen> with SingleTickerProv
                         color: AppTheme.surfaceDark,
                         child: Icon(
                           FontAwesomeIcons.film,
-                          color: Colors.white.withOpacity(0.3),
+                          color: Colors.white.withValues(alpha: 0.3),
                           size: isPhone ? 30 : 40,
                         ),
                       ),
@@ -1196,14 +1196,14 @@ class _FavoritesScreenState extends State<FavoritesScreen> with SingleTickerProv
           border: Border.all(
             color: isFocused 
                 ? AppTheme.primaryGreen 
-                : AppTheme.primaryGreen.withOpacity(0.3),
+                : AppTheme.primaryGreen.withValues(alpha: 0.3),
             width: isFocused ? 3.0 : 1.5,
           ),
           boxShadow: [
             BoxShadow(
               color: isFocused 
-                  ? AppTheme.primaryGreen.withOpacity(0.5)
-                  : Colors.black.withOpacity(0.3),
+                  ? AppTheme.primaryGreen.withValues(alpha: 0.5)
+                  : Colors.black.withValues(alpha: 0.3),
               blurRadius: isFocused ? 20 : 10,
               spreadRadius: isFocused ? 2 : 0,
               offset: const Offset(0, 5),
@@ -1229,7 +1229,7 @@ class _FavoritesScreenState extends State<FavoritesScreen> with SingleTickerProv
                           color: AppTheme.surfaceDark,
                           child: Icon(
                             FontAwesomeIcons.tv,
-                            color: Colors.white.withOpacity(0.3),
+                            color: Colors.white.withValues(alpha: 0.3),
                             size: isPhone ? 30 : 40,
                           ),
                         ),
@@ -1238,7 +1238,7 @@ class _FavoritesScreenState extends State<FavoritesScreen> with SingleTickerProv
                         color: AppTheme.surfaceDark,
                         child: Icon(
                           FontAwesomeIcons.tv,
-                          color: Colors.white.withOpacity(0.3),
+                          color: Colors.white.withValues(alpha: 0.3),
                           size: isPhone ? 30 : 40,
                         ),
                       ),
@@ -1295,10 +1295,10 @@ class _FavoritesScreenState extends State<FavoritesScreen> with SingleTickerProv
             Container(
               padding: EdgeInsets.all(isPhone ? 30 : 40),
               decoration: BoxDecoration(
-                color: AppTheme.surfaceDark.withOpacity(0.5),
+                color: AppTheme.surfaceDark.withValues(alpha: 0.5),
                 shape: BoxShape.circle,
                 border: Border.all(
-                  color: AppTheme.primaryGreen.withOpacity(0.3),
+                  color: AppTheme.primaryGreen.withValues(alpha: 0.3),
                   width: 2,
                 ),
               ),
@@ -1322,7 +1322,7 @@ class _FavoritesScreenState extends State<FavoritesScreen> with SingleTickerProv
               message,
               textAlign: TextAlign.center,
               style: TextStyle(
-                color: Colors.white.withOpacity(0.7),
+                color: Colors.white.withValues(alpha: 0.7),
                 fontSize: isPhone ? 13 : 16,
               ),
             ),

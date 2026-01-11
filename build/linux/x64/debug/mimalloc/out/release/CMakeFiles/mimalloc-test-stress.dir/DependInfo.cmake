@@ -8,7 +8,7 @@ set(CMAKE_DEPENDS_LANGUAGES
 
 # The set of dependency files which are needed:
 set(CMAKE_DEPENDS_DEPENDENCY_FILES
-  "/home/zerobug/dev/iptv_smarters_pro/netiptv/build/linux/x64/debug/mimalloc/mimalloc-2.1.2/test/test-stress.c" "CMakeFiles/mimalloc-test-stress.dir/test/test-stress.c.o" "gcc" "CMakeFiles/mimalloc-test-stress.dir/test/test-stress.c.o.d"
+  "/home/laradev/backup/netiptv/build/linux/x64/debug/mimalloc/mimalloc-2.1.2/test/test-stress.c" "CMakeFiles/mimalloc-test-stress.dir/test/test-stress.c.o" "gcc" "CMakeFiles/mimalloc-test-stress.dir/test/test-stress.c.o.d"
   "" "mimalloc-test-stress" "gcc" "CMakeFiles/mimalloc-test-stress.dir/link.d"
   )
 

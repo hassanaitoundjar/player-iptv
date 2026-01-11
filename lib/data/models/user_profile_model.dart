@@ -9,6 +9,7 @@ class UserProfileModel {
   final DateTime createdAt;
   final DateTime lastUsed;
   final bool isActive;
+  final DateTime? expirationDate; // Subscription expiration date
 
   UserProfileModel({
     required this.id,
@@ -21,9 +22,15 @@ class UserProfileModel {
     required this.createdAt,
     required this.lastUsed,
     this.isActive = false,
+    this.expirationDate,
   });
 
   factory UserProfileModel.fromJson(Map<String, dynamic> json) {
+    DateTime? expDate;
+    if (json['expiration_date'] != null) {
+      expDate = DateTime.parse(json['expiration_date']);
+    }
+
     return UserProfileModel(
       id: json['id']?.toString() ?? '',
       name: json['name']?.toString() ?? 'User',
@@ -32,9 +39,12 @@ class UserProfileModel {
       password: json['password']?.toString() ?? '',
       loginType: json['login_type']?.toString() ?? 'player_api',
       m3uUrl: json['m3u_url']?.toString(),
-      createdAt: DateTime.parse(json['created_at'] ?? DateTime.now().toIso8601String()),
-      lastUsed: DateTime.parse(json['last_used'] ?? DateTime.now().toIso8601String()),
+      createdAt: DateTime.parse(
+          json['created_at'] ?? DateTime.now().toIso8601String()),
+      lastUsed:
+          DateTime.parse(json['last_used'] ?? DateTime.now().toIso8601String()),
       isActive: json['is_active'] ?? false,
+      expirationDate: expDate,
     );
   }
 
@@ -50,6 +60,7 @@ class UserProfileModel {
       'created_at': createdAt.toIso8601String(),
       'last_used': lastUsed.toIso8601String(),
       'is_active': isActive,
+      'expiration_date': expirationDate?.toIso8601String(),
     };
   }
 
@@ -64,6 +75,7 @@ class UserProfileModel {
     DateTime? createdAt,
     DateTime? lastUsed,
     bool? isActive,
+    DateTime? expirationDate,
   }) {
     return UserProfileModel(
       id: id ?? this.id,
@@ -76,11 +88,24 @@ class UserProfileModel {
       createdAt: createdAt ?? this.createdAt,
       lastUsed: lastUsed ?? this.lastUsed,
       isActive: isActive ?? this.isActive,
+      expirationDate: expirationDate ?? this.expirationDate,
     );
   }
 
+  /// Check if the subscription has expired
+  bool get isExpired {
+    if (expirationDate == null) return false;
+    return DateTime.now().isAfter(expirationDate!);
+  }
+
+  /// Get days until expiration (negative if expired)
+  int get daysUntilExpiration {
+    if (expirationDate == null) return 0;
+    return expirationDate!.difference(DateTime.now()).inDays;
+  }
+
   String get displayName => name.isNotEmpty ? name : username;
-  
+
   String get loginTypeDisplay {
     switch (loginType) {
       case 'stream_panel':
@@ -93,4 +118,3 @@ class UserProfileModel {
     }
   }
 }
-

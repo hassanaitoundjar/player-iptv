@@ -57,10 +57,10 @@ RM = /usr/bin/cmake -E rm -f
 EQUALS = =
 
 # The top-level source directory on which CMake was run.
-CMAKE_SOURCE_DIR = /home/zerobug/dev/iptv_smarters_pro/netiptv/build/linux/x64/debug/mimalloc/mimalloc-2.1.2
+CMAKE_SOURCE_DIR = /home/laradev/backup/netiptv/build/linux/x64/debug/mimalloc/mimalloc-2.1.2
 
 # The top-level build directory on which CMake was run.
-CMAKE_BINARY_DIR = /home/zerobug/dev/iptv_smarters_pro/netiptv/build/linux/x64/debug/mimalloc/out/release
+CMAKE_BINARY_DIR = /home/laradev/backup/netiptv/build/linux/x64/debug/mimalloc/out/release
 
 #=============================================================================
 # Targets provided globally by CMake.
@@ -142,9 +142,9 @@ install/strip/fast: preinstall/fast
 
 # The main all target
 all: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/zerobug/dev/iptv_smarters_pro/netiptv/build/linux/x64/debug/mimalloc/out/release/CMakeFiles /home/zerobug/dev/iptv_smarters_pro/netiptv/build/linux/x64/debug/mimalloc/out/release//CMakeFiles/progress.marks
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/laradev/backup/netiptv/build/linux/x64/debug/mimalloc/out/release/CMakeFiles /home/laradev/backup/netiptv/build/linux/x64/debug/mimalloc/out/release//CMakeFiles/progress.marks
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 all
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/zerobug/dev/iptv_smarters_pro/netiptv/build/linux/x64/debug/mimalloc/out/release/CMakeFiles 0
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/laradev/backup/netiptv/build/linux/x64/debug/mimalloc/out/release/CMakeFiles 0
 .PHONY : all
 
 # The main clean target

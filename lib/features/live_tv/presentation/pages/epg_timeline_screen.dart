@@ -235,7 +235,7 @@ class _EpgTimelineScreenState extends State<EpgTimelineScreen> {
       decoration: BoxDecoration(
         color: AppTheme.surfaceDark,
         border: Border(
-          bottom: BorderSide(color: Colors.white.withOpacity(0.1)),
+          bottom: BorderSide(color: Colors.white.withValues(alpha: 0.1)),
         ),
       ),
       child: ListView.builder(
@@ -252,9 +252,9 @@ class _EpgTimelineScreenState extends State<EpgTimelineScreen> {
             width: 120,
             decoration: BoxDecoration(
               border: Border(
-                right: BorderSide(color: Colors.white.withOpacity(0.1)),
+                right: BorderSide(color: Colors.white.withValues(alpha: 0.1)),
               ),
-              color: isCurrentHour ? AppTheme.primaryGreen.withOpacity(0.1) : null,
+              color: isCurrentHour ? AppTheme.primaryGreen.withValues(alpha: 0.1) : null,
             ),
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
@@ -272,7 +272,7 @@ class _EpgTimelineScreenState extends State<EpgTimelineScreen> {
                     margin: EdgeInsets.only(top: 4),
                     width: 1,
                     height: 8,
-                    color: Colors.white.withOpacity(0.3),
+                    color: Colors.white.withValues(alpha: 0.3),
                   ),
               ],
             ),
@@ -294,13 +294,13 @@ class _EpgTimelineScreenState extends State<EpgTimelineScreen> {
             Icon(
               FontAwesomeIcons.calendarXmark,
               size: 64,
-              color: Colors.white.withOpacity(0.5),
+              color: Colors.white.withValues(alpha: 0.5),
             ),
             SizedBox(height: 16),
             Text(
               'No EPG Data Available',
               style: TextStyle(
-                color: Colors.white.withOpacity(0.7),
+                color: Colors.white.withValues(alpha: 0.7),
                 fontSize: 18,
                 fontWeight: FontWeight.w500,
               ),
@@ -309,7 +309,7 @@ class _EpgTimelineScreenState extends State<EpgTimelineScreen> {
             Text(
               'No channels with EPG information found',
               style: TextStyle(
-                color: Colors.white.withOpacity(0.5),
+                color: Colors.white.withValues(alpha: 0.5),
                 fontSize: 14,
               ),
             ),
@@ -326,7 +326,7 @@ class _EpgTimelineScreenState extends State<EpgTimelineScreen> {
           decoration: BoxDecoration(
             color: AppTheme.surfaceDark,
             border: Border(
-              right: BorderSide(color: Colors.white.withOpacity(0.1)),
+              right: BorderSide(color: Colors.white.withValues(alpha: 0.1)),
             ),
           ),
           child: ListView.builder(
@@ -345,10 +345,10 @@ class _EpgTimelineScreenState extends State<EpgTimelineScreen> {
                   padding: EdgeInsets.all(isPhone ? 8 : 12),
                   decoration: BoxDecoration(
                     color: isFocused 
-                        ? AppTheme.primaryGreen.withOpacity(0.2)
+                        ? AppTheme.primaryGreen.withValues(alpha: 0.2)
                         : Colors.transparent,
                     border: Border(
-                      bottom: BorderSide(color: Colors.white.withOpacity(0.1)),
+                      bottom: BorderSide(color: Colors.white.withValues(alpha: 0.1)),
                     ),
                   ),
                   child: Column(
@@ -365,7 +365,7 @@ class _EpgTimelineScreenState extends State<EpgTimelineScreen> {
                             errorWidget: (context, url, error) => Icon(
                               FontAwesomeIcons.tv,
                               size: isPhone ? 20 : 24,
-                              color: Colors.white.withOpacity(0.5),
+                              color: Colors.white.withValues(alpha: 0.5),
                             ),
                           ),
                         )
@@ -373,7 +373,7 @@ class _EpgTimelineScreenState extends State<EpgTimelineScreen> {
                         Icon(
                           FontAwesomeIcons.tv,
                           size: isPhone ? 20 : 24,
-                          color: Colors.white.withOpacity(0.5),
+                          color: Colors.white.withValues(alpha: 0.5),
                         ),
                       SizedBox(height: 4),
                       Text(
@@ -411,7 +411,7 @@ class _EpgTimelineScreenState extends State<EpgTimelineScreen> {
                     height: isPhone ? 80 : 100,
                     decoration: BoxDecoration(
                       border: Border(
-                        bottom: BorderSide(color: Colors.white.withOpacity(0.1)),
+                        bottom: BorderSide(color: Colors.white.withValues(alpha: 0.1)),
                       ),
                     ),
                     child: Row(
@@ -448,7 +448,7 @@ class _EpgTimelineScreenState extends State<EpgTimelineScreen> {
         width: 120,
         decoration: BoxDecoration(
           border: Border(
-            right: BorderSide(color: Colors.white.withOpacity(0.05)),
+            right: BorderSide(color: Colors.white.withValues(alpha: 0.05)),
           ),
         ),
       );
@@ -471,11 +471,11 @@ class _EpgTimelineScreenState extends State<EpgTimelineScreen> {
           padding: EdgeInsets.all(isPhone ? 6 : 8),
           decoration: BoxDecoration(
             color: isLive 
-                ? AppTheme.primaryGreen.withOpacity(0.3)
-                : AppTheme.surfaceDark.withOpacity(0.7),
+                ? AppTheme.primaryGreen.withValues(alpha: 0.3)
+                : AppTheme.surfaceDark.withValues(alpha: 0.7),
             borderRadius: BorderRadius.circular(4),
             border: Border.all(
-              color: isLive ? AppTheme.primaryGreen : Colors.white.withOpacity(0.2),
+              color: isLive ? AppTheme.primaryGreen : Colors.white.withValues(alpha: 0.2),
               width: isLive ? 1.5 : 1,
             ),
           ),
@@ -569,7 +569,7 @@ class _EpgTimelineScreenState extends State<EpgTimelineScreen> {
         actions: [
           TextButton(
             onPressed: () => Navigator.of(context).pop(),
-            child: Text('Close', style: TextStyle(color: Colors.white.withOpacity(0.7))),
+            child: Text('Close', style: TextStyle(color: Colors.white.withValues(alpha: 0.7))),
           ),
           if (channel.hasCatchup && program.isLive)
             ElevatedButton(

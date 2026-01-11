@@ -53,10 +53,10 @@ RM = /usr/bin/cmake -E rm -f
 EQUALS = =
 
 # The top-level source directory on which CMake was run.
-CMAKE_SOURCE_DIR = /home/zerobug/dev/iptv_smarters_pro/netiptv/build/linux/x64/debug/mimalloc/mimalloc-2.1.2
+CMAKE_SOURCE_DIR = /home/laradev/backup/netiptv/build/linux/x64/debug/mimalloc/mimalloc-2.1.2
 
 # The top-level build directory on which CMake was run.
-CMAKE_BINARY_DIR = /home/zerobug/dev/iptv_smarters_pro/netiptv/build/linux/x64/debug/mimalloc/out/release
+CMAKE_BINARY_DIR = /home/laradev/backup/netiptv/build/linux/x64/debug/mimalloc/out/release
 
 # Utility rule file for mimalloc-obj-target.
 
@@ -69,8 +69,8 @@ include CMakeFiles/mimalloc-obj-target.dir/progress.make
 CMakeFiles/mimalloc-obj-target: mimalloc.o
 
 mimalloc.o:
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir=/home/zerobug/dev/iptv_smarters_pro/netiptv/build/linux/x64/debug/mimalloc/out/release/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Generating mimalloc.o"
-	/usr/bin/cmake -E copy /home/zerobug/dev/iptv_smarters_pro/netiptv/build/linux/x64/debug/mimalloc/out/release/CMakeFiles/mimalloc-obj.dir/src/static.c.o /home/zerobug/dev/iptv_smarters_pro/netiptv/build/linux/x64/debug/mimalloc/out/release/mimalloc.o
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir=/home/laradev/backup/netiptv/build/linux/x64/debug/mimalloc/out/release/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Generating mimalloc.o"
+	/usr/bin/cmake -E copy /home/laradev/backup/netiptv/build/linux/x64/debug/mimalloc/out/release/CMakeFiles/mimalloc-obj.dir/src/static.c.o /home/laradev/backup/netiptv/build/linux/x64/debug/mimalloc/out/release/mimalloc.o
 
 CMakeFiles/mimalloc-obj-target.dir/codegen:
 .PHONY : CMakeFiles/mimalloc-obj-target.dir/codegen
@@ -89,6 +89,6 @@ CMakeFiles/mimalloc-obj-target.dir/clean:
 .PHONY : CMakeFiles/mimalloc-obj-target.dir/clean
 
 CMakeFiles/mimalloc-obj-target.dir/depend:
-	cd /home/zerobug/dev/iptv_smarters_pro/netiptv/build/linux/x64/debug/mimalloc/out/release && $(CMAKE_COMMAND) -E cmake_depends "Unix Makefiles" /home/zerobug/dev/iptv_smarters_pro/netiptv/build/linux/x64/debug/mimalloc/mimalloc-2.1.2 /home/zerobug/dev/iptv_smarters_pro/netiptv/build/linux/x64/debug/mimalloc/mimalloc-2.1.2 /home/zerobug/dev/iptv_smarters_pro/netiptv/build/linux/x64/debug/mimalloc/out/release /home/zerobug/dev/iptv_smarters_pro/netiptv/build/linux/x64/debug/mimalloc/out/release /home/zerobug/dev/iptv_smarters_pro/netiptv/build/linux/x64/debug/mimalloc/out/release/CMakeFiles/mimalloc-obj-target.dir/DependInfo.cmake "--color=$(COLOR)" mimalloc-obj-target
+	cd /home/laradev/backup/netiptv/build/linux/x64/debug/mimalloc/out/release && $(CMAKE_COMMAND) -E cmake_depends "Unix Makefiles" /home/laradev/backup/netiptv/build/linux/x64/debug/mimalloc/mimalloc-2.1.2 /home/laradev/backup/netiptv/build/linux/x64/debug/mimalloc/mimalloc-2.1.2 /home/laradev/backup/netiptv/build/linux/x64/debug/mimalloc/out/release /home/laradev/backup/netiptv/build/linux/x64/debug/mimalloc/out/release /home/laradev/backup/netiptv/build/linux/x64/debug/mimalloc/out/release/CMakeFiles/mimalloc-obj-target.dir/DependInfo.cmake "--color=$(COLOR)" mimalloc-obj-target
 .PHONY : CMakeFiles/mimalloc-obj-target.dir/depend
 

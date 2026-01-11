@@ -1,5 +1,5 @@
 CMakeFiles/mimalloc-test-stress.dir/test/test-stress.c.o: \
- /home/zerobug/dev/iptv_smarters_pro/netiptv/build/linux/x64/debug/mimalloc/mimalloc-2.1.2/test/test-stress.c \
+ /home/laradev/backup/netiptv/build/linux/x64/debug/mimalloc/mimalloc-2.1.2/test/test-stress.c \
  /usr/include/stdc-predef.h /usr/include/stdio.h \
  /usr/include/bits/libc-header-start.h /usr/include/features.h \
  /usr/include/features-time64.h /usr/include/bits/wordsize.h \
@@ -39,7 +39,7 @@ CMakeFiles/mimalloc-test-stress.dir/test/test-stress.c.o: \
  /usr/include/string.h /usr/include/bits/types/locale_t.h \
  /usr/include/bits/types/__locale_t.h /usr/include/strings.h \
  /usr/include/assert.h \
- /home/zerobug/dev/iptv_smarters_pro/netiptv/build/linux/x64/debug/mimalloc/mimalloc-2.1.2/include/mimalloc.h \
+ /home/laradev/backup/netiptv/build/linux/x64/debug/mimalloc/mimalloc-2.1.2/include/mimalloc.h \
  /usr/include/pthread.h /usr/include/sched.h /usr/include/bits/sched.h \
  /usr/include/bits/types/struct_sched_param.h /usr/include/bits/cpu-set.h \
  /usr/include/time.h /usr/include/bits/time.h \

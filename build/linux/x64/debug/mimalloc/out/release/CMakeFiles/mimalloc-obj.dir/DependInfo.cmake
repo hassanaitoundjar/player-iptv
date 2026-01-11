@@ -8,7 +8,7 @@ set(CMAKE_DEPENDS_LANGUAGES
 
 # The set of dependency files which are needed:
 set(CMAKE_DEPENDS_DEPENDENCY_FILES
-  "/home/zerobug/dev/iptv_smarters_pro/netiptv/build/linux/x64/debug/mimalloc/mimalloc-2.1.2/src/static.c" "CMakeFiles/mimalloc-obj.dir/src/static.c.o" "gcc" "CMakeFiles/mimalloc-obj.dir/src/static.c.o.d"
+  "/home/laradev/backup/netiptv/build/linux/x64/debug/mimalloc/mimalloc-2.1.2/src/static.c" "CMakeFiles/mimalloc-obj.dir/src/static.c.o" "gcc" "CMakeFiles/mimalloc-obj.dir/src/static.c.o.d"
   )
 
 # Targets to which this target links which contain Fortran sources.

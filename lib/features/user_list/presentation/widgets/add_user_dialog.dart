@@ -19,7 +19,7 @@ class _AddUserDialogState extends State<AddUserDialog> {
   final _usernameController = TextEditingController();
   final _passwordController = TextEditingController();
   final _m3uUrlController = TextEditingController();
-  
+
   bool _obscurePassword = true;
   String _loginType = 'player_api';
 
@@ -41,9 +41,13 @@ class _AddUserDialogState extends State<AddUserDialog> {
     final profile = UserProfileModel(
       id: UserProfileHelper.generateId(),
       name: _nameController.text.trim(),
-      serverUrl: _loginType == 'm3u_portal' ? '' : _serverController.text.trim(),
-      username: _loginType == 'm3u_portal' ? 'M3U User' : _usernameController.text.trim(),
-      password: _loginType == 'm3u_portal' ? '' : _passwordController.text.trim(),
+      serverUrl:
+          _loginType == 'm3u_portal' ? '' : _serverController.text.trim(),
+      username: _loginType == 'm3u_portal'
+          ? 'M3U User'
+          : _usernameController.text.trim(),
+      password:
+          _loginType == 'm3u_portal' ? '' : _passwordController.text.trim(),
       loginType: _loginType,
       m3uUrl: _loginType == 'm3u_portal' ? _m3uUrlController.text.trim() : null,
       createdAt: DateTime.now(),
@@ -89,9 +93,9 @@ class _AddUserDialogState extends State<AddUserDialog> {
                     Text(
                       'Add New Profile',
                       style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                        fontWeight: FontWeight.bold,
-                        fontSize: isMobile ? 18.sp : 20,
-                      ),
+                            fontWeight: FontWeight.bold,
+                            fontSize: isMobile ? 18.sp : 20,
+                          ),
                     ),
                   ],
                 ),
@@ -114,7 +118,7 @@ class _AddUserDialogState extends State<AddUserDialog> {
                 SizedBox(height: isMobile ? 2.h : 16),
                 // Login Type Selector
                 DropdownButtonFormField<String>(
-                  value: _loginType,
+                  initialValue: _loginType,
                   decoration: const InputDecoration(
                     labelText: 'Login Type',
                     prefixIcon: Icon(FontAwesomeIcons.layerGroup),
@@ -253,4 +257,3 @@ class _AddUserDialogState extends State<AddUserDialog> {
     );
   }
 }
-

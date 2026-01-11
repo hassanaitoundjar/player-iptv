@@ -307,8 +307,8 @@ class _MovieDetailsScreenState extends State<MovieDetailsScreen> {
                             begin: Alignment.topCenter,
                             end: Alignment.bottomCenter,
                             colors: [
-                              AppTheme.backgroundDark.withOpacity(0.7),
-                              AppTheme.backgroundDark.withOpacity(0.95),
+                              AppTheme.backgroundDark.withValues(alpha: 0.7),
+                              AppTheme.backgroundDark.withValues(alpha: 0.95),
                               AppTheme.backgroundDark,
                             ],
                           ),
@@ -389,7 +389,7 @@ class _MovieDetailsScreenState extends State<MovieDetailsScreen> {
             Text(
               '↑↓ Scroll • ←→ Navigate • Enter Select • ESC Back',
               style: TextStyle(
-                color: Colors.white.withOpacity(0.5),
+                color: Colors.white.withValues(alpha: 0.5),
                 fontSize: 12,
                 fontWeight: FontWeight.w400,
               ),
@@ -415,8 +415,8 @@ class _MovieDetailsScreenState extends State<MovieDetailsScreen> {
               padding: EdgeInsets.all(isPhone ? 6 : 12),
               decoration: BoxDecoration(
                 color: isFocused 
-                    ? AppTheme.primaryGreen.withOpacity(0.2)
-                    : Colors.white.withOpacity(0.1),
+                    ? AppTheme.primaryGreen.withValues(alpha: 0.2)
+                    : Colors.white.withValues(alpha: 0.1),
                 borderRadius: BorderRadius.circular(isPhone ? 6 : 8),
                 border: Border.all(
                   color: isFocused ? AppTheme.primaryGreen : Colors.transparent,
@@ -424,7 +424,7 @@ class _MovieDetailsScreenState extends State<MovieDetailsScreen> {
                 ),
                 boxShadow: isFocused ? [
                   BoxShadow(
-                    color: AppTheme.primaryGreen.withOpacity(0.4),
+                    color: AppTheme.primaryGreen.withValues(alpha: 0.4),
                     blurRadius: isPhone ? 10 : 15,
                     spreadRadius: isPhone ? 1 : 2,
                   ),
@@ -454,7 +454,7 @@ class _MovieDetailsScreenState extends State<MovieDetailsScreen> {
         borderRadius: BorderRadius.circular(isPhone ? 12 : 16),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.5),
+            color: Colors.black.withValues(alpha: 0.5),
             blurRadius: isPhone ? 12 : 20,
             offset: Offset(0, isPhone ? 5 : 10),
           ),
@@ -620,7 +620,7 @@ class _MovieDetailsScreenState extends State<MovieDetailsScreen> {
           Text(
             _movieInfo!.info.plot,
             style: TextStyle(
-              color: Colors.white.withOpacity(0.8),
+              color: Colors.white.withValues(alpha: 0.8),
               fontSize: isPhone ? 12 : 15,
               height: 1.6,
             ),
@@ -678,18 +678,18 @@ class _MovieDetailsScreenState extends State<MovieDetailsScreen> {
         ),
         decoration: BoxDecoration(
           color: isPrimary 
-              ? (isFocused ? AppTheme.primaryGreen.withOpacity(0.9) : AppTheme.primaryGreen)
-              : (isFocused ? Colors.white.withOpacity(0.15) : Colors.transparent),
+              ? (isFocused ? AppTheme.primaryGreen.withValues(alpha: 0.9) : AppTheme.primaryGreen)
+              : (isFocused ? Colors.white.withValues(alpha: 0.15) : Colors.transparent),
           borderRadius: BorderRadius.circular(isPhone ? 20 : 30),
           border: Border.all(
             color: isPrimary 
-                ? (isFocused ? Colors.white.withOpacity(0.5) : Colors.transparent)
+                ? (isFocused ? Colors.white.withValues(alpha: 0.5) : Colors.transparent)
                 : (isFocused ? AppTheme.primaryGreen : Colors.white),
             width: isPhone ? 1.5 : 2,
           ),
           boxShadow: isFocused ? [
             BoxShadow(
-              color: (isPrimary ? AppTheme.primaryGreen : Colors.white).withOpacity(0.3),
+              color: (isPrimary ? AppTheme.primaryGreen : Colors.white).withValues(alpha: 0.3),
               blurRadius: isPhone ? 12 : 20,
               offset: Offset(0, isPhone ? 3 : 5),
             ),
@@ -729,10 +729,10 @@ class _MovieDetailsScreenState extends State<MovieDetailsScreen> {
         vertical: isPhone ? 5 : 8,
       ),
       decoration: BoxDecoration(
-        color: Colors.white.withOpacity(0.1),
+        color: Colors.white.withValues(alpha: 0.1),
         borderRadius: BorderRadius.circular(isPhone ? 12 : 20),
         border: Border.all(
-          color: Colors.white.withOpacity(0.2),
+          color: Colors.white.withValues(alpha: 0.2),
           width: 1,
         ),
       ),
@@ -771,7 +771,7 @@ class _MovieDetailsScreenState extends State<MovieDetailsScreen> {
             child: Text(
               '$label:',
               style: TextStyle(
-                color: Colors.white.withOpacity(0.6),
+                color: Colors.white.withValues(alpha: 0.6),
                 fontSize: isPhone ? 12 : 14,
                 fontWeight: FontWeight.w500,
               ),

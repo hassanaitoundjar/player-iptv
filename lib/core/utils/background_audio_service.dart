@@ -6,14 +6,15 @@ import 'dart:async';
 /// Background Audio Service for media notifications and lock screen controls
 /// Integrates with media_kit player for background playback
 class BackgroundAudioService {
-  static final BackgroundAudioService _instance = BackgroundAudioService._internal();
+  static final BackgroundAudioService _instance =
+      BackgroundAudioService._internal();
   factory BackgroundAudioService() => _instance;
   BackgroundAudioService._internal();
 
   AudioHandler? _audioHandler;
   Player? _player;
   bool _isInitialized = false;
-  
+
   StreamSubscription<bool>? _playingSubscription;
   StreamSubscription<Duration>? _positionSubscription;
   StreamSubscription<Duration>? _durationSubscription;
@@ -21,7 +22,7 @@ class BackgroundAudioService {
   /// Initialize the background audio service
   Future<void> initialize() async {
     if (_isInitialized) return;
-    
+
     try {
       _audioHandler = await AudioService.init(
         builder: () => _MediaKitAudioHandler(),
@@ -35,8 +36,7 @@ class BackgroundAudioService {
         ),
       );
       _isInitialized = true;
-    } catch (e) {
-    }
+    } catch (e) {}
   }
 
   /// Start background playback with media info
@@ -50,24 +50,25 @@ class BackgroundAudioService {
     if (!_isInitialized) {
       await initialize();
     }
-    
+
     _player = player;
-    
+
     if (_audioHandler != null && _audioHandler is _MediaKitAudioHandler) {
       final handler = _audioHandler as _MediaKitAudioHandler;
-      
+
       // Update media item
       handler.updateMedia(
         MediaItem(
           id: url,
           title: title,
           artist: artist ?? 'Live TV',
-          artUri: artUri != null && artUri.isNotEmpty ? Uri.parse(artUri) : null,
+          artUri:
+              artUri != null && artUri.isNotEmpty ? Uri.parse(artUri) : null,
           duration: null, // Live streams don't have duration
           playable: true,
         ),
       );
-      
+
       // Listen to player state changes
       _playingSubscription?.cancel();
       _playingSubscription = player.stream.playing.listen((playing) {
@@ -77,13 +78,13 @@ class BackgroundAudioService {
           handler.pause();
         }
       });
-      
+
       // Listen to position changes
       _positionSubscription?.cancel();
       _positionSubscription = player.stream.position.listen((position) {
         handler.updatePosition(position);
       });
-      
+
       // Listen to duration changes
       _durationSubscription?.cancel();
       _durationSubscription = player.stream.duration.listen((duration) {
@@ -93,14 +94,16 @@ class BackgroundAudioService {
               id: url,
               title: title,
               artist: artist ?? 'Live TV',
-              artUri: artUri != null && artUri.isNotEmpty ? Uri.parse(artUri) : null,
+              artUri: artUri != null && artUri.isNotEmpty
+                  ? Uri.parse(artUri)
+                  : null,
               duration: duration,
               playable: true,
             ),
           );
         }
       });
-      
+
       // Start playback
       await handler.play();
     }
@@ -129,7 +132,7 @@ class BackgroundAudioService {
     _playingSubscription?.cancel();
     _positionSubscription?.cancel();
     _durationSubscription?.cancel();
-    
+
     if (_audioHandler != null) {
       await _audioHandler!.stop();
     }
@@ -159,10 +162,10 @@ class _MediaKitAudioHandler extends BaseAudioHandler {
       speed: 1.0,
     ),
   );
-  
+
   final _mediaItem = BehaviorSubject<MediaItem?>.seeded(null);
   final _queue = BehaviorSubject<List<MediaItem>>.seeded([]);
-  
+
   Duration _position = Duration.zero;
   bool _isPlaying = false;
 

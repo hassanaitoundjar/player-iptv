@@ -19,24 +19,24 @@ class _SeriesEpisodesScreenState extends State<SeriesEpisodesScreen> {
   @override
   void initState() {
     super.initState();
-    
+
     series = Get.arguments as SeriesModel;
     _isFavorite = StorageHelper.isFavorite(series.seriesId.toString());
     _loadSeriesInfo();
   }
-  
+
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
     // Set orientation after dependencies are available
     _setOrientation();
   }
-  
+
   void _setOrientation() {
     final mediaQuery = MediaQuery.of(context);
     final shortestSide = mediaQuery.size.shortestSide;
     final isPhone = shortestSide < 600;
-    
+
     if (isPhone) {
       // Force portrait on phones
       SystemChrome.setPreferredOrientations([
@@ -51,7 +51,7 @@ class _SeriesEpisodesScreenState extends State<SeriesEpisodesScreen> {
       ]);
     }
   }
-  
+
   @override
   void dispose() {
     // Restore all orientations
@@ -63,20 +63,20 @@ class _SeriesEpisodesScreenState extends State<SeriesEpisodesScreen> {
     ]);
     super.dispose();
   }
-  
+
   bool _isPhone(BuildContext context) {
     return ResponsiveHelper.isPhone(context);
   }
 
   Future<void> _loadSeriesInfo() async {
     final seriesId = series.seriesId.toString();
-    
+
     // First, try to load from cache
     _loadFromCache(seriesId);
-    
+
     // Only show loading if we don't have cached data
     final hasCachedData = _seriesInfo != null;
-    
+
     // Then load fresh data from API (silently if cache exists)
     await _loadFromApi(seriesId, showLoading: !hasCachedData);
   }
@@ -102,12 +102,12 @@ class _SeriesEpisodesScreenState extends State<SeriesEpisodesScreen> {
 
   Future<void> _loadFromApi(String seriesId, {bool showLoading = true}) async {
     if (showLoading && _seriesInfo == null) {
-    setState(() => _isLoading = true);
+      setState(() => _isLoading = true);
     }
-    
+
     try {
       final info = await _apiService.getSeriesInfo(seriesId);
-      
+
       if (info != null) {
         // Save to cache - we need to convert back to the API format
         try {
@@ -129,40 +129,48 @@ class _SeriesEpisodesScreenState extends State<SeriesEpisodesScreen> {
               'category_id': info.info.categoryId,
             },
             'episodes': info.episodes.map((key, value) => MapEntry(
-              key,
-              value.map((e) => {
-                'id': e.id,
-                'episode_num': e.episodeNum,
-                'title': e.title,
-                'container_extension': e.containerExtension,
-                'info': e.info, // This is a String, not an object
-                'custom_sid': e.customSid,
-                'added': e.added,
-                'season': e.season,
-                'direct_source': e.directSource,
-              }).toList(),
-            )),
-            'season': info.seasons.map((s) => {
-              'air_date': s.airDate,
-              'episode_count': s.episodeCount,
-              'name': s.name,
-              'overview': s.overview,
-              'season_number': s.seasonNumber,
-              'cover_big': s.coverBig,
-            }).toList(),
+                  key,
+                  value
+                      .map((e) => {
+                            'id': e.id,
+                            'episode_num': e.episodeNum,
+                            'title': e.title,
+                            'container_extension': e.containerExtension,
+                            'info': e.info, // This is a String, not an object
+                            'custom_sid': e.customSid,
+                            'added': e.added,
+                            'season': e.season,
+                            'direct_source': e.directSource,
+                          })
+                      .toList(),
+                )),
+            'season': info.seasons
+                .map((s) => {
+                      'air_date': s.airDate,
+                      'episode_count': s.episodeCount,
+                      'name': s.name,
+                      'overview': s.overview,
+                      'season_number': s.seasonNumber,
+                      'cover_big': s.coverBig,
+                    })
+                .toList(),
           };
           await StorageHelper.saveSeriesInfo(seriesId, cacheData);
         } catch (e) {
           // Error saving series info to cache
         }
       }
-      
-      setState(() {
-        _seriesInfo = info;
-        _isLoading = false;
-      });
+
+      if (mounted) {
+        setState(() {
+          _seriesInfo = info;
+          _isLoading = false;
+        });
+      }
     } catch (e) {
-      setState(() => _isLoading = false);
+      if (mounted) {
+        setState(() => _isLoading = false);
+      }
     }
   }
 
@@ -198,7 +206,7 @@ class _SeriesEpisodesScreenState extends State<SeriesEpisodesScreen> {
       DeviceOrientation.portraitUp,
       DeviceOrientation.portraitDown,
     ]);
-    
+
     // Save current episode tracking
     await StorageHelper.setCurrentEpisode(
       seriesId: series.seriesId.toString(),
@@ -206,20 +214,22 @@ class _SeriesEpisodesScreenState extends State<SeriesEpisodesScreen> {
       episodeNum: episode.episodeNum,
       episodeId: episode.id,
     );
-    
+
     // Small delay to ensure orientation is unlocked before navigation
     Future.delayed(const Duration(milliseconds: 50), () {
       Get.toNamed('/player', arguments: {
         'type': 'series',
         'id': episode.id,
         'title': '${series.name} - S${episode.season}E${episode.episodeNum}',
-        'url': _apiService.buildSeriesStreamUrl(episode.id, extension: episode.containerExtension),
+        'url': _apiService.buildSeriesStreamUrl(episode.id,
+            extension: episode.containerExtension),
         'categoryId': series.categoryId,
         'seriesId': series.seriesId.toString(),
         'seriesName': series.name,
         'season': episode.season,
         'episodeNum': episode.episodeNum,
-        'seriesInfo': _seriesInfo, // Pass the full series info for next episode lookup
+        'seriesInfo':
+            _seriesInfo, // Pass the full series info for next episode lookup
       });
     });
   }
@@ -252,8 +262,8 @@ class _SeriesEpisodesScreenState extends State<SeriesEpisodesScreen> {
                           begin: Alignment.topCenter,
                           end: Alignment.bottomCenter,
                           colors: [
-                            AppTheme.backgroundDark.withOpacity(0.7),
-                            AppTheme.backgroundDark.withOpacity(0.95),
+                            AppTheme.backgroundDark.withValues(alpha: 0.7),
+                            AppTheme.backgroundDark.withValues(alpha: 0.95),
                             AppTheme.backgroundDark,
                           ],
                         ),
@@ -262,7 +272,7 @@ class _SeriesEpisodesScreenState extends State<SeriesEpisodesScreen> {
                   ],
                 ),
               ),
-            
+
             // Content
             SafeArea(
               child: Column(
@@ -270,7 +280,7 @@ class _SeriesEpisodesScreenState extends State<SeriesEpisodesScreen> {
                 children: [
                   // Top Bar
                   _buildTopBar(isPhone: isPhone),
-                  
+
                   // Content
                   Expanded(
                     child: SingleChildScrollView(
@@ -323,7 +333,7 @@ class _SeriesEpisodesScreenState extends State<SeriesEpisodesScreen> {
             child: Container(
               padding: EdgeInsets.all(isPhone ? 6 : 10),
               decoration: BoxDecoration(
-                color: Colors.white.withOpacity(0.1),
+                color: Colors.white.withValues(alpha: 0.1),
                 borderRadius: BorderRadius.circular(isPhone ? 6 : 8),
               ),
               child: Icon(
@@ -355,7 +365,7 @@ class _SeriesEpisodesScreenState extends State<SeriesEpisodesScreen> {
         borderRadius: BorderRadius.circular(isPhone ? 12 : 16),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.5),
+            color: Colors.black.withValues(alpha: 0.5),
             blurRadius: isPhone ? 12 : 20,
             offset: Offset(0, isPhone ? 5 : 10),
           ),
@@ -415,9 +425,9 @@ class _SeriesEpisodesScreenState extends State<SeriesEpisodesScreen> {
             height: 1.2,
           ),
         ),
-        
+
         SizedBox(height: isPhone ? 10 : 16),
-        
+
         // Meta Info
         if (!_isLoading && _seriesInfo != null)
           Wrap(
@@ -451,9 +461,9 @@ class _SeriesEpisodesScreenState extends State<SeriesEpisodesScreen> {
                 ),
             ],
           ),
-        
+
         SizedBox(height: isPhone ? 16 : 30),
-        
+
         // Action Buttons
         Row(
           children: [
@@ -461,7 +471,9 @@ class _SeriesEpisodesScreenState extends State<SeriesEpisodesScreen> {
             OutlinedButton.icon(
               onPressed: _toggleFavorite,
               icon: Icon(
-                _isFavorite ? FontAwesomeIcons.solidHeart : FontAwesomeIcons.heart,
+                _isFavorite
+                    ? FontAwesomeIcons.solidHeart
+                    : FontAwesomeIcons.heart,
                 size: isPhone ? 12 : 16,
                 color: _isFavorite ? AppTheme.favoriteRed : Colors.white,
               ),
@@ -483,9 +495,9 @@ class _SeriesEpisodesScreenState extends State<SeriesEpisodesScreen> {
             ),
           ],
         ),
-        
+
         SizedBox(height: isPhone ? 16 : 30),
-        
+
         // Plot/Description
         if (_seriesInfo?.info.plot.isNotEmpty ?? false) ...[
           Text(
@@ -500,14 +512,14 @@ class _SeriesEpisodesScreenState extends State<SeriesEpisodesScreen> {
           Text(
             _seriesInfo!.info.plot,
             style: TextStyle(
-              color: Colors.white.withOpacity(0.8),
+              color: Colors.white.withValues(alpha: 0.8),
               fontSize: isPhone ? 12 : 15,
               height: 1.6,
             ),
           ),
           SizedBox(height: isPhone ? 16 : 30),
         ],
-        
+
         // Loading State
         if (_isLoading)
           Center(
@@ -516,11 +528,12 @@ class _SeriesEpisodesScreenState extends State<SeriesEpisodesScreen> {
               size: isPhone ? 30 : 40,
             ),
           )
-        
+
         // Seasons & Episodes
         else if (_seriesInfo != null) ...[
           // Check if series has any content
-          if (_seriesInfo!.seasons.isEmpty && _seriesInfo!.episodes.isEmpty) ...[
+          if (_seriesInfo!.seasons.isEmpty &&
+              _seriesInfo!.episodes.isEmpty) ...[
             // No seasons or episodes
             _buildEmptySeriesState(isPhone: isPhone),
           ] else if (_seriesInfo!.seasons.isEmpty) ...[
@@ -546,7 +559,7 @@ class _SeriesEpisodesScreenState extends State<SeriesEpisodesScreen> {
               ),
             ),
             SizedBox(height: isPhone ? 12 : 20),
-            
+
             // Season Selector
             SingleChildScrollView(
               scrollDirection: Axis.horizontal,
@@ -560,8 +573,9 @@ class _SeriesEpisodesScreenState extends State<SeriesEpisodesScreen> {
                 ),
               ),
             ),
+
             SizedBox(height: isPhone ? 16 : 24),
-            
+
             // Episodes List
             _buildEpisodesList(isPhone: isPhone),
           ],
@@ -573,17 +587,18 @@ class _SeriesEpisodesScreenState extends State<SeriesEpisodesScreen> {
     );
   }
 
-  Widget _buildMetaChip(IconData icon, String text, {Color? color, bool isPhone = false}) {
+  Widget _buildMetaChip(IconData icon, String text,
+      {Color? color, bool isPhone = false}) {
     return Container(
       padding: EdgeInsets.symmetric(
         horizontal: isPhone ? 8 : 12,
         vertical: isPhone ? 5 : 8,
       ),
       decoration: BoxDecoration(
-        color: Colors.white.withOpacity(0.1),
+        color: Colors.white.withValues(alpha: 0.1),
         borderRadius: BorderRadius.circular(isPhone ? 12 : 20),
         border: Border.all(
-          color: Colors.white.withOpacity(0.2),
+          color: Colors.white.withValues(alpha: 0.2),
           width: 1,
         ),
       ),
@@ -612,7 +627,7 @@ class _SeriesEpisodesScreenState extends State<SeriesEpisodesScreen> {
   Widget _buildSeasonChip(int index, {bool isPhone = false}) {
     final season = _seriesInfo!.seasons[index];
     final isSelected = _selectedSeasonIndex == index;
-    
+
     return InkWell(
       onTap: () => setState(() => _selectedSeasonIndex = index),
       borderRadius: BorderRadius.circular(isPhone ? 16 : 25),
@@ -622,14 +637,14 @@ class _SeriesEpisodesScreenState extends State<SeriesEpisodesScreen> {
           vertical: isPhone ? 8 : 12,
         ),
         decoration: BoxDecoration(
-          color: isSelected 
-              ? AppTheme.primaryGreen 
-              : Colors.white.withOpacity(0.1),
+          color: isSelected
+              ? AppTheme.primaryGreen
+              : Colors.white.withValues(alpha: 0.1),
           borderRadius: BorderRadius.circular(isPhone ? 16 : 25),
           border: Border.all(
-            color: isSelected 
-                ? AppTheme.primaryGreen 
-                : Colors.white.withOpacity(0.2),
+            color: isSelected
+                ? AppTheme.primaryGreen
+                : Colors.white.withValues(alpha: 0.2),
             width: isPhone ? 1.5 : 2,
           ),
         ),
@@ -647,10 +662,11 @@ class _SeriesEpisodesScreenState extends State<SeriesEpisodesScreen> {
 
   Widget _buildEpisodesList({bool isPhone = false}) {
     if (_seriesInfo!.seasons.isEmpty) return const SizedBox.shrink();
-    
+
     final selectedSeason = _seriesInfo!.seasons[_selectedSeasonIndex];
-    final seasonEpisodes = _seriesInfo!.episodes[selectedSeason.seasonNumber] ?? [];
-    
+    final seasonEpisodes =
+        _seriesInfo!.episodes[selectedSeason.seasonNumber] ?? [];
+
     if (seasonEpisodes.isEmpty) {
       return Center(
         child: Padding(
@@ -660,7 +676,7 @@ class _SeriesEpisodesScreenState extends State<SeriesEpisodesScreen> {
             children: [
               Icon(
                 FontAwesomeIcons.film,
-                color: Colors.white.withOpacity(0.3),
+                color: Colors.white.withValues(alpha: 0.3),
                 size: isPhone ? 40 : 60,
               ),
               SizedBox(height: isPhone ? 12 : 20),
@@ -668,7 +684,7 @@ class _SeriesEpisodesScreenState extends State<SeriesEpisodesScreen> {
                 'No episodes available for Season ${selectedSeason.seasonNumber}',
                 textAlign: TextAlign.center,
                 style: TextStyle(
-                  color: Colors.white.withOpacity(0.6),
+                  color: Colors.white.withValues(alpha: 0.6),
                   fontSize: isPhone ? 12 : 16,
                 ),
               ),
@@ -677,43 +693,47 @@ class _SeriesEpisodesScreenState extends State<SeriesEpisodesScreen> {
         ),
       );
     }
-    
+
     return Column(
-      children: seasonEpisodes.map((episode) => _buildEpisodeCard(episode, isPhone: isPhone)).toList(),
+      children: seasonEpisodes
+          .map((episode) => _buildEpisodeCard(episode, isPhone: isPhone))
+          .toList(),
     );
   }
-  
+
   Widget _buildEpisodesWithoutSeasons({bool isPhone = false}) {
     // Try to show all episodes if no seasons but episodes exist
     final allEpisodes = <Episode>[];
     _seriesInfo!.episodes.values.forEach((episodeList) {
       allEpisodes.addAll(episodeList);
     });
-    
+
     if (allEpisodes.isEmpty) {
       return _buildEmptySeriesState(isPhone: isPhone);
     }
-    
+
     // Sort episodes by season and episode number (numeric)
     allEpisodes.sort((a, b) {
       final seasonA = int.tryParse(a.season) ?? 0;
       final seasonB = int.tryParse(b.season) ?? 0;
       final seasonCompare = seasonA.compareTo(seasonB);
       if (seasonCompare != 0) return seasonCompare;
-      
+
       final episodeA = int.tryParse(a.episodeNum) ?? 0;
       final episodeB = int.tryParse(b.episodeNum) ?? 0;
       return episodeA.compareTo(episodeB);
     });
-    
+
     return Column(
-      children: allEpisodes.map((episode) => _buildEpisodeCard(episode, isPhone: isPhone)).toList(),
+      children: allEpisodes
+          .map((episode) => _buildEpisodeCard(episode, isPhone: isPhone))
+          .toList(),
     );
   }
-  
+
   Widget _buildEmptySeriesState({bool isPhone = false}) {
     final hasInfo = _seriesInfo != null;
-    
+
     return Center(
       child: Padding(
         padding: EdgeInsets.all(isPhone ? 20 : 40),
@@ -721,17 +741,17 @@ class _SeriesEpisodesScreenState extends State<SeriesEpisodesScreen> {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Icon(
-              hasInfo ? FontAwesomeIcons.film : FontAwesomeIcons.triangleExclamation,
-              color: Colors.white.withOpacity(0.3),
+              hasInfo
+                  ? FontAwesomeIcons.film
+                  : FontAwesomeIcons.triangleExclamation,
+              color: Colors.white.withValues(alpha: 0.3),
               size: isPhone ? 50 : 80,
             ),
             SizedBox(height: isPhone ? 12 : 20),
             Text(
-              hasInfo 
-                  ? 'No Episodes Available'
-                  : 'Could Not Load Series Info',
+              hasInfo ? 'No Episodes Available' : 'Could Not Load Series Info',
               style: TextStyle(
-                color: Colors.white.withOpacity(0.7),
+                color: Colors.white.withValues(alpha: 0.7),
                 fontSize: isPhone ? 16 : 20,
                 fontWeight: FontWeight.w600,
               ),
@@ -745,7 +765,7 @@ class _SeriesEpisodesScreenState extends State<SeriesEpisodesScreen> {
                     : 'Failed to load series details from the server.\n\nPlease check:\n• Your internet connection\n• Server is accessible\n• Series ID is correct',
                 textAlign: TextAlign.center,
                 style: TextStyle(
-                  color: Colors.white.withOpacity(0.5),
+                  color: Colors.white.withValues(alpha: 0.5),
                   fontSize: isPhone ? 11 : 14,
                   height: 1.5,
                 ),
@@ -754,8 +774,10 @@ class _SeriesEpisodesScreenState extends State<SeriesEpisodesScreen> {
             SizedBox(height: isPhone ? 16 : 20),
             ElevatedButton.icon(
               onPressed: _loadSeriesInfo,
-              icon: Icon(FontAwesomeIcons.arrowsRotate, size: isPhone ? 12 : 16),
-              label: Text('Retry', style: TextStyle(fontSize: isPhone ? 12 : 16)),
+              icon:
+                  Icon(FontAwesomeIcons.arrowsRotate, size: isPhone ? 12 : 16),
+              label:
+                  Text('Retry', style: TextStyle(fontSize: isPhone ? 12 : 16)),
               style: ElevatedButton.styleFrom(
                 backgroundColor: AppTheme.primaryGreen,
                 foregroundColor: Colors.white,
@@ -777,26 +799,30 @@ class _SeriesEpisodesScreenState extends State<SeriesEpisodesScreen> {
   Widget _buildEpisodeCard(Episode episode, {bool isPhone = false}) {
     // Extract clean title - remove any JSON/serialized data
     String cleanTitle = episode.title;
-    if (cleanTitle.contains('{movie_image:') || cleanTitle.contains('plot:')) {
+    if (cleanTitle.trim().startsWith('{') ||
+        cleanTitle.contains('{movie_image:') ||
+        cleanTitle.contains('plot:')) {
       // If title contains JSON-like data, use a fallback
       cleanTitle = 'Episode ${episode.episodeNum}';
     }
-    
+
     // Extract clean info/plot
     String cleanInfo = '';
-    if (episode.info.isNotEmpty && 
-        !episode.info.contains('{movie_image:') && 
+    // Check if info is not empty and doesn't look like a raw JSON dump
+    if (episode.info.isNotEmpty &&
+        !episode.info.trim().startsWith('{') &&
+        !episode.info.contains('{movie_image:') &&
         !episode.info.contains('plot:')) {
       cleanInfo = episode.info;
     }
-    
+
     return Container(
       margin: EdgeInsets.only(bottom: isPhone ? 10 : 16),
       decoration: BoxDecoration(
-        color: Colors.white.withOpacity(0.05),
+        color: Colors.white.withValues(alpha: 0.05),
         borderRadius: BorderRadius.circular(isPhone ? 8 : 12),
         border: Border.all(
-          color: Colors.white.withOpacity(0.1),
+          color: Colors.white.withValues(alpha: 0.1),
           width: 1,
         ),
       ),
@@ -812,7 +838,7 @@ class _SeriesEpisodesScreenState extends State<SeriesEpisodesScreen> {
                 width: isPhone ? 45 : 60,
                 height: isPhone ? 45 : 60,
                 decoration: BoxDecoration(
-                  color: AppTheme.primaryGreen.withOpacity(0.2),
+                  color: AppTheme.primaryGreen.withValues(alpha: 0.2),
                   borderRadius: BorderRadius.circular(isPhone ? 6 : 8),
                   border: Border.all(
                     color: AppTheme.primaryGreen,
@@ -830,9 +856,9 @@ class _SeriesEpisodesScreenState extends State<SeriesEpisodesScreen> {
                   ),
                 ),
               ),
-              
+
               SizedBox(width: isPhone ? 12 : 20),
-              
+
               // Episode Info
               Expanded(
                 child: Column(
@@ -855,7 +881,7 @@ class _SeriesEpisodesScreenState extends State<SeriesEpisodesScreen> {
                         maxLines: isPhone ? 1 : 2,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
-                          color: Colors.white.withOpacity(0.6),
+                          color: Colors.white.withValues(alpha: 0.6),
                           fontSize: isPhone ? 11 : 14,
                           height: 1.4,
                         ),
@@ -865,7 +891,7 @@ class _SeriesEpisodesScreenState extends State<SeriesEpisodesScreen> {
                       Text(
                         'Season ${episode.season} • Episode ${episode.episodeNum}',
                         style: TextStyle(
-                          color: Colors.white.withOpacity(0.6),
+                          color: Colors.white.withValues(alpha: 0.6),
                           fontSize: isPhone ? 11 : 14,
                         ),
                       ),
@@ -873,9 +899,9 @@ class _SeriesEpisodesScreenState extends State<SeriesEpisodesScreen> {
                   ],
                 ),
               ),
-              
+
               SizedBox(width: isPhone ? 10 : 16),
-              
+
               // Play Button
               Container(
                 padding: EdgeInsets.all(isPhone ? 8 : 12),
@@ -896,4 +922,3 @@ class _SeriesEpisodesScreenState extends State<SeriesEpisodesScreen> {
     );
   }
 }
-

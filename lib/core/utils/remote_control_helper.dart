@@ -1,34 +1,43 @@
-import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 /// Centralized remote control helper for TV navigation
 /// Provides smooth, consistent navigation across all screens
 class RemoteControlHelper {
-  // Debounce timer for rapid key presses
-  static Timer? _debounceTimer;
-  static const Duration _debounceDelay = Duration(milliseconds: 150);
-  
+  // Throttle state for navigation (Leading edge)
+  static DateTime? _lastNavigationTime;
+  static const Duration _navigationThrottle = Duration(milliseconds: 100);
+
   // Throttle for scrolling operations
   static DateTime? _lastScrollTime;
   static const Duration _scrollThrottle = Duration(milliseconds: 100);
 
-  /// Handle remote navigation with debouncing
+  /// Execute action with throttling (immediate first execution)
+  static bool throttle(VoidCallback action,
+      {Duration duration = _navigationThrottle}) {
+    final now = DateTime.now();
+    if (_lastNavigationTime != null &&
+        now.difference(_lastNavigationTime!) < duration) {
+      return false; // Throttled
+    }
+    _lastNavigationTime = now;
+    action();
+    return true;
+  }
+
+  /// Handle remote navigation with throttling (better for TV)
   static bool handleNavigation({
     required RawKeyEvent event,
     required Function(LogicalKeyboardKey) onKey,
-    bool debounce = true,
+    bool debounce =
+        true, // Kept parameter name for compatibility, effectively acts as throttle
   }) {
     if (event is! RawKeyDownEvent) return false;
-    
+
     final key = event.logicalKey;
-    
+
     if (debounce) {
-      _debounceTimer?.cancel();
-      _debounceTimer = Timer(_debounceDelay, () {
-        onKey(key);
-      });
-      return true;
+      return throttle(() => onKey(key));
     } else {
       onKey(key);
       return true;
@@ -44,21 +53,21 @@ class RemoteControlHelper {
     bool throttle = true,
   }) {
     if (!controller.hasClients) return;
-    
+
     if (throttle) {
       final now = DateTime.now();
-      if (_lastScrollTime != null && 
+      if (_lastScrollTime != null &&
           now.difference(_lastScrollTime!) < _scrollThrottle) {
         return; // Skip if too soon
       }
       _lastScrollTime = now;
     }
-    
+
     final clampedPosition = position.clamp(
       0.0,
       controller.position.maxScrollExtent,
     );
-    
+
     controller.animateTo(
       clampedPosition,
       duration: duration,
@@ -78,7 +87,7 @@ class RemoteControlHelper {
     bool isHorizontal = false,
   }) {
     if (!controller.hasClients) return;
-    
+
     if (isHorizontal) {
       final row = index ~/ itemsPerRow;
       final position = (row * (itemWidth + spacing)) - padding;
@@ -111,7 +120,7 @@ class RemoteControlHelper {
   /// Get focus shadow
   static List<BoxShadow> getFocusShadow(bool isFocused, Color color) {
     if (!isFocused) return [];
-    
+
     return [
       BoxShadow(
         color: color.withValues(alpha: 0.5),
@@ -137,7 +146,7 @@ class RemoteControlHelper {
   }) {
     final effectiveMin = minIndex ?? 0;
     final effectiveMax = maxIndex ?? (totalItems - 1);
-    
+
     switch (key) {
       case LogicalKeyboardKey.arrowUp:
         final newIndex = currentIndex - columns;
@@ -147,7 +156,7 @@ class RemoteControlHelper {
           return effectiveMin;
         }
         return null; // Can't go up, return null to indicate should move to another area
-        
+
       case LogicalKeyboardKey.arrowDown:
         final newIndex = currentIndex + columns;
         if (newIndex <= effectiveMax) {
@@ -156,19 +165,19 @@ class RemoteControlHelper {
           return effectiveMax;
         }
         return null; // Can't go down
-        
+
       case LogicalKeyboardKey.arrowLeft:
         if (currentIndex > effectiveMin) {
           return currentIndex - 1;
         }
         return null; // Can't go left
-        
+
       case LogicalKeyboardKey.arrowRight:
         if (currentIndex < effectiveMax) {
           return currentIndex + 1;
         }
         return null; // Can't go right
-        
+
       default:
         return null;
     }
@@ -177,29 +186,26 @@ class RemoteControlHelper {
   /// Check if key is a navigation key
   static bool isNavigationKey(LogicalKeyboardKey key) {
     return key == LogicalKeyboardKey.arrowUp ||
-           key == LogicalKeyboardKey.arrowDown ||
-           key == LogicalKeyboardKey.arrowLeft ||
-           key == LogicalKeyboardKey.arrowRight;
+        key == LogicalKeyboardKey.arrowDown ||
+        key == LogicalKeyboardKey.arrowLeft ||
+        key == LogicalKeyboardKey.arrowRight;
   }
 
   /// Check if key is a selection key
   static bool isSelectionKey(LogicalKeyboardKey key) {
     return key == LogicalKeyboardKey.select ||
-           key == LogicalKeyboardKey.enter ||
-           key == LogicalKeyboardKey.mediaPlayPause;
+        key == LogicalKeyboardKey.enter ||
+        key == LogicalKeyboardKey.mediaPlayPause;
   }
 
   /// Check if key is a back key
   static bool isBackKey(LogicalKeyboardKey key) {
-    return key == LogicalKeyboardKey.escape ||
-           key == LogicalKeyboardKey.goBack;
+    return key == LogicalKeyboardKey.escape || key == LogicalKeyboardKey.goBack;
   }
 
-  /// Dispose debounce timer
+  /// Dispose throttle state
   static void dispose() {
-    _debounceTimer?.cancel();
-    _debounceTimer = null;
+    _lastNavigationTime = null;
     _lastScrollTime = null;
   }
 }
-

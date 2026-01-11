@@ -19,14 +19,14 @@ class AppNoResultsState extends StatelessWidget {
         children: [
           Icon(
             FontAwesomeIcons.magnifyingGlass,
-            color: Colors.white.withOpacity(0.3),
+            color: Colors.white.withValues(alpha: 0.3),
             size: 60,
           ),
           const SizedBox(height: 20),
           Text(
             title,
             style: TextStyle(
-              color: Colors.white.withOpacity(0.7),
+              color: Colors.white.withValues(alpha: 0.7),
               fontSize: 18,
               fontWeight: FontWeight.w600,
             ),
@@ -36,7 +36,7 @@ class AppNoResultsState extends StatelessWidget {
             Text(
               subtitle!,
               style: TextStyle(
-                color: Colors.white.withOpacity(0.5),
+                color: Colors.white.withValues(alpha: 0.5),
                 fontSize: 14,
               ),
             ),

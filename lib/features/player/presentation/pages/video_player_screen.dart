@@ -20,7 +20,7 @@ class VideoPlayerScreen extends StatefulWidget {
 class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
   late final Player player;
   late final VideoController controller;
-  
+
   String title = '';
   String url = '';
   String? icon;
@@ -28,7 +28,7 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
   String? categoryId;
   String _streamId = '';
   Duration? resumePosition;
-  
+
   // Series episode tracking
   String? _seriesId;
   String? _seriesName;
@@ -37,7 +37,7 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
   SeriesInfoModel? _seriesInfo;
   Episode? _nextEpisode;
   bool _isLoadingNextEpisode = false;
-  
+
   bool _isPlaying = false;
   bool _showControls = true;
   bool _isLoading = true;
@@ -51,63 +51,64 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
   Duration _duration = Duration.zero;
   bool _isBuffering = false;
   String? _errorMessage;
-  
+
   // Track information
   List<AudioTrack> _audioTracks = [];
   List<SubtitleTrack> _subtitleTracks = [];
   AudioTrack? _selectedAudioTrack;
   SubtitleTrack? _selectedSubtitleTrack;
-  
+
   // Subtitle settings
   int _subtitleColor = 0xFFFFFFFF; // Default: white
   double _subtitleSize = 24.0; // Default: 24
-  double _subtitlePosition = 0.85; // Default: near bottom (0.0 = top, 1.0 = bottom)
+  double _subtitlePosition =
+      0.85; // Default: near bottom (0.0 = top, 1.0 = bottom)
   String _subtitleAlignment = 'center'; // Default: center (left, center, right)
-  
+
   // Player settings
   bool _hardwareAcceleration = true;
   int _minBufferDuration = 3; // seconds
   int _maxBufferDuration = 30; // seconds
-  
+
   // Adaptive bitrate
   final AdaptiveBitrateHelper _adaptiveBitrate = AdaptiveBitrateHelper();
-  
+
   // API service
   final ApiService _apiService = ApiService();
-  
+
   // Background audio service
   final BackgroundAudioService _backgroundAudio = BackgroundAudioService();
-  
+
   // Volume and brightness controllers
   final VolumeController _volumeController = VolumeController();
   double _initialBrightness = 0.5;
   double _initialVolume = 0.5;
-  
+
   // Gesture state
   double _scale = 1.0;
   double _baseScale = 1.0;
-  
+
   Timer? _controlsTimer;
   Timer? _positionTimer;
   Timer? _saveProgressTimer;
-  
+
   // Retry logic
   int _retryCount = 0;
   static const int _maxRetries = 3;
   Timer? _retryTimer;
   bool _isRetrying = false;
-  
+
   // Next episode UI
   bool _showNextEpisodeUI = false;
   Timer? _nextEpisodeUITimer;
-  
+
   @override
   void initState() {
     super.initState();
-    
+
     // Hide system UI for immersive experience
     SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersive);
-    
+
     final args = Get.arguments as Map<String, dynamic>?;
     title = args?['title'] ?? 'Video Player';
     url = args?['url'] ?? '';
@@ -115,7 +116,7 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
     type = args?['type'] ?? 'live';
     categoryId = args?['categoryId']?.toString();
     _streamId = args?['id']?.toString() ?? '';
-    
+
     // Series episode tracking
     if (type == 'series') {
       _seriesId = args?['seriesId']?.toString();
@@ -130,7 +131,7 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
         _loadSeriesInfo();
       }
     }
-    
+
     // Get resume position if provided
     if (args?['resumePosition'] != null) {
       final pos = args!['resumePosition'];
@@ -140,41 +141,41 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
         resumePosition = pos;
       }
     }
-    
+
     // Load subtitle settings
     _subtitleColor = StorageHelper.getSubtitleColor();
     _subtitleSize = StorageHelper.getSubtitleSize();
     _subtitlePosition = StorageHelper.getSubtitlePosition();
     _subtitleAlignment = StorageHelper.getSubtitleAlignment();
-    
+
     // Load player settings
     _hardwareAcceleration = StorageHelper.getHardwareAcceleration();
     _minBufferDuration = StorageHelper.getMinBufferDuration();
     _maxBufferDuration = StorageHelper.getMaxBufferDuration();
-    
+
     // Initialize adaptive bitrate
     _adaptiveBitrate.initialize();
-    
+
     // Initialize brightness and volume
     _initBrightnessAndVolume();
-    
+
     // Initialize player with proper configuration
     // Note: Hardware acceleration and buffer settings are handled by media_kit automatically
     // For explicit control, we can add MPV options in the future if needed
     final playerConfig = PlayerConfiguration(
-        title: title,
-        logLevel: MPVLogLevel.info,
+      title: title,
+      logLevel: MPVLogLevel.info,
     );
-    
+
     player = Player(configuration: playerConfig);
-    
+
     // Note: media_kit handles hardware acceleration automatically
     // Buffer settings are managed by the player's internal buffering system
     // For advanced control, we would need to use MPV's native API which requires
     // platform-specific implementations
-    
+
     controller = VideoController(player);
-    
+
     // Listen for track changes
     player.stream.tracks.listen((tracks) {
       if (mounted) {
@@ -184,7 +185,7 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
         });
       }
     });
-    
+
     player.stream.track.listen((track) {
       if (mounted) {
         setState(() {
@@ -193,45 +194,53 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
         });
       }
     });
-    
+
     // Setup player listeners
     player.stream.playing.listen((playing) {
       if (mounted) {
         setState(() => _isPlaying = playing);
       }
     });
-    
+
     player.stream.buffering.listen((buffering) {
       if (mounted) {
         setState(() => _isBuffering = buffering);
       }
     });
-    
+
     player.stream.position.listen((position) {
       if (mounted) {
         setState(() => _position = position);
       }
     });
-    
+
     player.stream.duration.listen((duration) {
       if (mounted) {
         setState(() => _duration = duration);
       }
     });
-    
+
     player.stream.error.listen((error) {
       if (mounted) {
         _handlePlaybackError(error);
       }
     });
-    
+
     player.stream.completed.listen((completed) {
       if (completed && mounted) {
+        // Don't auto-close for live TV streams - they may appear as completed
+        // due to network issues, stream restarts, or end of buffer
+        if (type == 'live') {
+          // For live streams, try to reconnect instead of closing
+          _scheduleRetry();
+          return;
+        }
+
         // Hide next episode UI if showing
         _hideNextEpisodeUI();
-        
+
         // Show interstitial ad after video completes (only for VOD, not live, and if not premium)
-        if (type != 'live' && !StorageHelper.isPremium()) {
+        if (!StorageHelper.isPremium()) {
           AdMobService().showInterstitialAd().then((_) {
             Get.back();
           });
@@ -240,14 +249,14 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
         }
       }
     });
-    
+
     // Start position timer
     _positionTimer = Timer.periodic(const Duration(milliseconds: 500), (_) {
       if (mounted && player.state.playing) {
         setState(() {
           _position = player.state.position;
         });
-        
+
         // Check if we should show next episode UI (1 minute before end)
         if (type == 'series' && _nextEpisode != null && !_showNextEpisodeUI) {
           final timeRemaining = _duration - _position;
@@ -258,14 +267,14 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
         }
       }
     });
-    
+
     // Start progress saving timer (save every 1 minute)
     if (type != 'live') {
       _saveProgressTimer = Timer.periodic(const Duration(minutes: 1), (_) {
         _saveWatchingProgress();
       });
     }
-    
+
     // Load video
     if (url.isNotEmpty) {
       _loadVideo();
@@ -275,11 +284,11 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
         _isLoading = false;
       });
     }
-    
+
     // Auto-hide controls
     _resetControlsTimer();
   }
-  
+
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
@@ -291,7 +300,7 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
       _isLandscape = mediaQuery.orientation == Orientation.landscape;
     }
   }
-  
+
   void _setOrientation() {
     // Don't force any orientation - let user control it manually
     // Allow all orientations
@@ -307,7 +316,7 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
     setState(() {
       _isLandscape = !_isLandscape;
     });
-    
+
     if (_isLandscape) {
       // Force landscape
       SystemChrome.setPreferredOrientations([
@@ -322,11 +331,11 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
       ]);
     }
   }
-  
+
   bool _isPortrait(BuildContext context) {
     return MediaQuery.of(context).orientation == Orientation.portrait;
   }
-  
+
   bool _isPhone(BuildContext context) {
     final shortestSide = MediaQuery.of(context).size.shortestSide;
     return shortestSide < 600;
@@ -336,7 +345,7 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
     if (url.isEmpty) {
       return false;
     }
-    
+
     try {
       final uri = Uri.parse(url);
       if (!uri.hasScheme || (!uri.scheme.startsWith('http'))) {
@@ -351,18 +360,21 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
   Future<bool> _checkServerReachability(String url) async {
     try {
       final uri = Uri.parse(url);
-      final baseUrl = '${uri.scheme}://${uri.host}${uri.port != 80 && uri.port != 443 ? ':${uri.port}' : ''}';
-      
+      final baseUrl =
+          '${uri.scheme}://${uri.host}${uri.port != 80 && uri.port != 443 ? ':${uri.port}' : ''}';
+
       final client = HttpClient();
       client.connectionTimeout = const Duration(seconds: 5);
-      
-      final request = await client.getUrl(Uri.parse(baseUrl))
+
+      final request = await client
+          .getUrl(Uri.parse(baseUrl))
           .timeout(const Duration(seconds: 5));
-      final response = await request.close()
-          .timeout(const Duration(seconds: 5));
-      
+      final response =
+          await request.close().timeout(const Duration(seconds: 5));
+
       client.close();
-      return response.statusCode < 500; // Accept any response except server errors
+      return response.statusCode <
+          500; // Accept any response except server errors
     } catch (e) {
       return false;
     }
@@ -374,7 +386,7 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
       _errorMessage = null;
       _isRetrying = false;
     });
-    
+
     // Validate URL first
     if (!await _validateUrl(url)) {
       setState(() {
@@ -383,38 +395,40 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
       });
       return;
     }
-    
+
     try {
-      
       // Check server reachability (with timeout)
       setState(() {
         _isLoading = true;
       });
-      
+
       final isReachable = await _checkServerReachability(url).timeout(
         const Duration(seconds: 8),
         onTimeout: () => false,
       );
-      
+
       if (!isReachable) {
         // Try to load anyway, but with better error handling
       }
-      
+
       // Set volume BEFORE opening media
       await player.setVolume(_volume);
-      
+
       // Open media with timeout
-      await player.open(
+      await player
+          .open(
         Media(url),
-        play: false, // Don't auto-play, we'll seek first if resume position exists
-      ).timeout(
+        play:
+            false, // Don't auto-play, we'll seek first if resume position exists
+      )
+          .timeout(
         const Duration(seconds: 15),
         onTimeout: () {
-          throw TimeoutException('Connection timeout: Server took too long to respond');
+          throw TimeoutException(
+              'Connection timeout: Server took too long to respond');
         },
       );
-      
-      
+
       // Wait for tracks and duration to be available (with timeout)
       await player.stream.tracks.first.timeout(
         const Duration(seconds: 10),
@@ -422,47 +436,49 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
           throw TimeoutException('Timeout waiting for media tracks');
         },
       );
-      
+
       await player.stream.duration.first.timeout(
         const Duration(seconds: 10),
         onTimeout: () {
           throw TimeoutException('Timeout waiting for media duration');
         },
       );
-      
+
       // If we have a resume position, seek to it
       if (resumePosition != null && type != 'live') {
         // Make sure resume position is valid
         final duration = player.state.duration;
         if (duration > Duration.zero && resumePosition! < duration) {
           await player.seek(resumePosition!);
-          await Future.delayed(const Duration(milliseconds: 300)); // Wait for seek to complete
+          await Future.delayed(
+              const Duration(milliseconds: 300)); // Wait for seek to complete
         } else {
           resumePosition = null;
         }
       }
-      
+
       // Now start playing
       await player.play();
-      
+
       // Wait a bit for playback to stabilize
       await Future.delayed(const Duration(milliseconds: 500));
-      
+
       // Ensure volume is set after playback starts
       await player.setVolume(_volume);
-      
+
       // Set playback speed
       await player.setRate(_playbackSpeed);
-      
+
       // Start background audio service for media notifications
       await _backgroundAudio.startPlayback(
         player: player,
         title: title,
         url: url,
-        artist: type == 'live' ? 'Live TV' : (type == 'movie' ? 'Movie' : 'Series'),
+        artist:
+            type == 'live' ? 'Live TV' : (type == 'movie' ? 'Movie' : 'Series'),
         artUri: icon,
       );
-      
+
       // Save to recently watched
       await StorageHelper.addToRecentlyWatched({
         'id': url,
@@ -471,10 +487,10 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
         'icon': icon,
         'timestamp': DateTime.now().toIso8601String(),
       });
-      
+
       // Reset retry count on success
       _retryCount = 0;
-      
+
       setState(() {
         _isLoading = false;
         _isPlaying = true;
@@ -484,7 +500,6 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
           _position = resumePosition!;
         }
       });
-      
     } catch (e) {
       _handlePlaybackError(e);
     }
@@ -493,9 +508,9 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
   void _handlePlaybackError(dynamic error) {
     // Get user-friendly error message
     String errorMsg = ConnectionHelper.getErrorMessage(error);
-    
+
     // If it's a URL-specific error, include the URL
-    if (error.toString().contains('Failed to open') || 
+    if (error.toString().contains('Failed to open') ||
         error.toString().contains(url)) {
       final uri = Uri.tryParse(url);
       if (uri != null) {
@@ -504,15 +519,15 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
         errorMsg = 'Failed to open video stream\n\n$errorMsg';
       }
     }
-    
+
     final isRetryable = ConnectionHelper.isRetryableError(error);
-    
-      setState(() {
+
+    setState(() {
       _errorMessage = errorMsg;
-        _isLoading = false;
+      _isLoading = false;
       _isRetrying = false;
     });
-    
+
     // Auto-retry if error is retryable and we haven't exceeded max retries
     if (isRetryable && _retryCount < _maxRetries) {
       _scheduleRetry();
@@ -521,12 +536,13 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
 
   void _scheduleRetry() {
     _retryCount++;
-    final delaySeconds = pow(2, _retryCount - 1).toInt(); // Exponential backoff: 1s, 2s, 4s
-    
+    final delaySeconds =
+        pow(2, _retryCount - 1).toInt(); // Exponential backoff: 1s, 2s, 4s
+
     setState(() {
       _isRetrying = true;
     });
-    
+
     _retryTimer?.cancel();
     _retryTimer = Timer(Duration(seconds: delaySeconds), () {
       if (mounted) {
@@ -562,10 +578,12 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
   void _togglePlayPause() async {
     if (_isPlaying) {
       await player.pause();
-      await _backgroundAudio.updatePlaybackState(isPlaying: false, position: _position);
+      await _backgroundAudio.updatePlaybackState(
+          isPlaying: false, position: _position);
     } else {
       await player.play();
-      await _backgroundAudio.updatePlaybackState(isPlaying: true, position: _position);
+      await _backgroundAudio.updatePlaybackState(
+          isPlaying: true, position: _position);
     }
     _resetControlsTimer();
   }
@@ -640,10 +658,10 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
     double tempSize = _subtitleSize;
     double tempPosition = _subtitlePosition;
     String tempAlignment = _subtitleAlignment;
-    
+
     await showDialog(
       context: context,
-      barrierColor: Colors.black.withOpacity(0.8),
+      barrierColor: Colors.black.withValues(alpha: 0.8),
       builder: (context) => StatefulBuilder(
         builder: (context, setDialogState) => AlertDialog(
           backgroundColor: AppTheme.surfaceDark,
@@ -747,7 +765,7 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
                   ],
                 ),
                 SizedBox(height: isPhone ? 24 : 32),
-                
+
                 // Subtitle Size
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -777,7 +795,7 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
                   max: 48.0,
                   divisions: 36,
                   activeColor: AppTheme.primaryGreen,
-                  inactiveColor: Colors.white.withOpacity(0.3),
+                  inactiveColor: Colors.white.withValues(alpha: 0.3),
                   onChanged: (value) => setDialogState(() => tempSize = value),
                 ),
                 Row(
@@ -786,21 +804,21 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
                     Text(
                       '12',
                       style: TextStyle(
-                        color: Colors.white.withOpacity(0.6),
+                        color: Colors.white.withValues(alpha: 0.6),
                         fontSize: isPhone ? 11 : 12,
                       ),
                     ),
                     Text(
                       '48',
                       style: TextStyle(
-                        color: Colors.white.withOpacity(0.6),
+                        color: Colors.white.withValues(alpha: 0.6),
                         fontSize: isPhone ? 11 : 12,
                       ),
                     ),
                   ],
                 ),
                 SizedBox(height: isPhone ? 24 : 32),
-                
+
                 // Subtitle Position
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -830,8 +848,9 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
                   max: 1.0,
                   divisions: 20,
                   activeColor: AppTheme.primaryGreen,
-                  inactiveColor: Colors.white.withOpacity(0.3),
-                  onChanged: (value) => setDialogState(() => tempPosition = value),
+                  inactiveColor: Colors.white.withValues(alpha: 0.3),
+                  onChanged: (value) =>
+                      setDialogState(() => tempPosition = value),
                 ),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -839,21 +858,21 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
                     Text(
                       'Top',
                       style: TextStyle(
-                        color: Colors.white.withOpacity(0.6),
+                        color: Colors.white.withValues(alpha: 0.6),
                         fontSize: isPhone ? 11 : 12,
                       ),
                     ),
                     Text(
                       'Bottom',
                       style: TextStyle(
-                        color: Colors.white.withOpacity(0.6),
+                        color: Colors.white.withValues(alpha: 0.6),
                         fontSize: isPhone ? 11 : 12,
                       ),
                     ),
                   ],
                 ),
                 SizedBox(height: isPhone ? 24 : 32),
-                
+
                 // Subtitle Alignment
                 Text(
                   'Alignment',
@@ -878,14 +897,16 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
                       alignment: 'center',
                       label: 'Center',
                       isSelected: tempAlignment == 'center',
-                      onTap: () => setDialogState(() => tempAlignment = 'center'),
+                      onTap: () =>
+                          setDialogState(() => tempAlignment = 'center'),
                       isPhone: isPhone,
                     ),
                     _buildAlignmentOption(
                       alignment: 'right',
                       label: 'Right',
                       isSelected: tempAlignment == 'right',
-                      onTap: () => setDialogState(() => tempAlignment = 'right'),
+                      onTap: () =>
+                          setDialogState(() => tempAlignment = 'right'),
                       isPhone: isPhone,
                     ),
                   ],
@@ -899,7 +920,7 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
               child: Text(
                 'Cancel',
                 style: TextStyle(
-                  color: Colors.white.withOpacity(0.7),
+                  color: Colors.white.withValues(alpha: 0.7),
                   fontSize: isPhone ? 14 : 16,
                 ),
               ),
@@ -962,7 +983,9 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
           color: AppTheme.surfaceDark,
           borderRadius: BorderRadius.circular(8),
           border: Border.all(
-            color: isSelected ? AppTheme.primaryGreen : Colors.white.withOpacity(0.2),
+            color: isSelected
+                ? AppTheme.primaryGreen
+                : Colors.white.withValues(alpha: 0.2),
             width: isSelected ? 2 : 1,
           ),
         ),
@@ -976,7 +999,7 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
                 color: Color(color),
                 shape: BoxShape.circle,
                 border: Border.all(
-                  color: Colors.white.withOpacity(0.3),
+                  color: Colors.white.withValues(alpha: 0.3),
                   width: 1,
                 ),
               ),
@@ -985,7 +1008,9 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
             Text(
               label,
               style: TextStyle(
-                color: isSelected ? AppTheme.primaryGreen : Colors.white.withOpacity(0.7),
+                color: isSelected
+                    ? AppTheme.primaryGreen
+                    : Colors.white.withValues(alpha: 0.7),
                 fontSize: isPhone ? 10 : 11,
                 fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
               ),
@@ -1014,7 +1039,7 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
       default:
         icon = FontAwesomeIcons.alignCenter;
     }
-    
+
     return InkWell(
       onTap: onTap,
       borderRadius: BorderRadius.circular(8),
@@ -1028,7 +1053,9 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
           color: AppTheme.surfaceDark,
           borderRadius: BorderRadius.circular(8),
           border: Border.all(
-            color: isSelected ? AppTheme.primaryGreen : Colors.white.withOpacity(0.2),
+            color: isSelected
+                ? AppTheme.primaryGreen
+                : Colors.white.withValues(alpha: 0.2),
             width: isSelected ? 2 : 1,
           ),
         ),
@@ -1037,14 +1064,18 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
           children: [
             Icon(
               icon,
-              color: isSelected ? AppTheme.primaryGreen : Colors.white.withOpacity(0.7),
+              color: isSelected
+                  ? AppTheme.primaryGreen
+                  : Colors.white.withValues(alpha: 0.7),
               size: isPhone ? 20 : 24,
             ),
             SizedBox(height: isPhone ? 4 : 6),
             Text(
               label,
               style: TextStyle(
-                color: isSelected ? AppTheme.primaryGreen : Colors.white.withOpacity(0.7),
+                color: isSelected
+                    ? AppTheme.primaryGreen
+                    : Colors.white.withValues(alpha: 0.7),
                 fontSize: isPhone ? 10 : 11,
                 fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
               ),
@@ -1059,7 +1090,7 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
     setState(() {
       _isFullscreen = !_isFullscreen;
     });
-    
+
     if (_isFullscreen) {
       SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersive);
     } else {
@@ -1092,7 +1123,7 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
               'PiP Error',
               'Failed to enable Picture-in-Picture mode.',
               snackPosition: SnackPosition.BOTTOM,
-              backgroundColor: Colors.red.withOpacity(0.8),
+              backgroundColor: Colors.red.withValues(alpha: 0.8),
               colorText: Colors.white,
               duration: const Duration(seconds: 2),
             );
@@ -1104,7 +1135,7 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
               'PiP Not Supported',
               'Picture-in-Picture mode is not supported on this device.',
               snackPosition: SnackPosition.BOTTOM,
-              backgroundColor: Colors.red.withOpacity(0.8),
+              backgroundColor: Colors.red.withValues(alpha: 0.8),
               colorText: Colors.white,
               duration: const Duration(seconds: 2),
             );
@@ -1118,7 +1149,7 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
           'PiP Error',
           'Failed to toggle Picture-in-Picture mode: ${e.toString()}',
           snackPosition: SnackPosition.BOTTOM,
-          backgroundColor: Colors.red.withOpacity(0.8),
+          backgroundColor: Colors.red.withValues(alpha: 0.8),
           colorText: Colors.white,
           duration: const Duration(seconds: 2),
         );
@@ -1130,7 +1161,7 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
     final hours = duration.inHours;
     final minutes = duration.inMinutes.remainder(60);
     final seconds = duration.inSeconds.remainder(60);
-    
+
     if (hours > 0) {
       return '${hours.toString().padLeft(2, '0')}:${minutes.toString().padLeft(2, '0')}:${seconds.toString().padLeft(2, '0')}';
     }
@@ -1160,21 +1191,21 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
   void _saveWatchingProgress() {
     // Only save for movies and series, not live TV
     if (type == 'live') return;
-    
+
     // Don't save if duration is too short (less than 60 seconds)
     if (_duration.inSeconds < 60) return;
-    
+
     // Don't save if position is less than 10 seconds (minimum threshold)
     if (_position.inSeconds < 10) return;
-    
+
     // Don't save if position is near the end (within 30 seconds of end)
     if (_position.inSeconds > _duration.inSeconds - 30) return;
-    
+
     // Calculate progress
-    final progress = _duration.inSeconds > 0 
-        ? _position.inSeconds / _duration.inSeconds 
+    final progress = _duration.inSeconds > 0
+        ? _position.inSeconds / _duration.inSeconds
         : 0.0;
-    
+
     // Save to continue watching
     StorageHelper.addToContinueWatching({
       'id': url,
@@ -1188,7 +1219,6 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
       'progress': progress,
       'lastWatched': DateTime.now().toIso8601String(),
     });
-    
   }
 
   void _startNextEpisodeUICountdown() {
@@ -1199,16 +1229,16 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
         timer.cancel();
         return;
       }
-      
+
       final timeRemaining = _duration - _position;
-      
+
       // Hide if episode ended or more than 1 minute remaining
       if (timeRemaining.inSeconds > 60 || timeRemaining.inSeconds <= 0) {
         _hideNextEpisodeUI();
         timer.cancel();
         return;
       }
-      
+
       // Update UI to refresh countdown
       if (mounted) {
         setState(() {
@@ -1239,7 +1269,8 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
     }
   }
 
-  Widget _buildNextEpisodeLoadingOverlay({bool isPortrait = false, bool isPhone = false}) {
+  Widget _buildNextEpisodeLoadingOverlay(
+      {bool isPortrait = false, bool isPhone = false}) {
     return Positioned.fill(
       child: Container(
         color: Colors.black.withValues(alpha: 0.9),
@@ -1256,12 +1287,13 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
                 ),
                 child: CircularProgressIndicator(
                   strokeWidth: isPhone ? 3 : 4,
-                  valueColor: AlwaysStoppedAnimation<Color>(AppTheme.primaryPurple),
+                  valueColor:
+                      AlwaysStoppedAnimation<Color>(AppTheme.primaryPurple),
                 ),
               ),
-              
+
               SizedBox(height: isPhone ? 20 : 24),
-              
+
               // Loading text
               Text(
                 'Loading next episode...',
@@ -1271,9 +1303,9 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
                   fontWeight: FontWeight.w500,
                 ),
               ),
-              
+
               SizedBox(height: isPhone ? 8 : 12),
-              
+
               // Episode info
               if (_nextEpisode != null && _seriesName != null)
                 Text(
@@ -1292,11 +1324,12 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
   }
 
   Widget _buildNextEpisodeUI({bool isPortrait = false, bool isPhone = false}) {
-    if (_nextEpisode == null || _seriesName == null) return const SizedBox.shrink();
-    
+    if (_nextEpisode == null || _seriesName == null)
+      return const SizedBox.shrink();
+
     final timeRemaining = _duration - _position;
     final countdownSeconds = timeRemaining.inSeconds.clamp(0, 60);
-    
+
     return Positioned(
       bottom: 0,
       left: 0,
@@ -1360,7 +1393,7 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
                       ],
                     ),
                   ),
-                  
+
                   // Skip button
                   TextButton.icon(
                     onPressed: _skipNextEpisode,
@@ -1386,9 +1419,9 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
                   ),
                 ],
               ),
-              
+
               SizedBox(height: isPhone ? 12 : 16),
-              
+
               // Next Episode Card
               Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -1430,9 +1463,9 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
                             ),
                     ),
                   ),
-                  
+
                   SizedBox(width: isPhone ? 12 : 16),
-                  
+
                   // Episode info
                   Expanded(
                     child: Column(
@@ -1450,9 +1483,9 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                         ),
-                        
+
                         SizedBox(height: isPhone ? 4 : 6),
-                        
+
                         // Episode title
                         Text(
                           'S${_nextEpisode!.season}E${_nextEpisode!.episodeNum}',
@@ -1464,8 +1497,9 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                         ),
-                        
-                        if (_nextEpisode!.title.isNotEmpty && _nextEpisode!.title != 'Episode') ...[
+
+                        if (_nextEpisode!.title.isNotEmpty &&
+                            _nextEpisode!.title != 'Episode') ...[
                           SizedBox(height: isPhone ? 2 : 4),
                           Text(
                             _nextEpisode!.title,
@@ -1480,9 +1514,9 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
                       ],
                     ),
                   ),
-                  
+
                   SizedBox(width: isPhone ? 8 : 12),
-                  
+
                   // Play button
                   Container(
                     width: isPhone ? (isPortrait ? 44 : 48) : 56,
@@ -1545,7 +1579,7 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
     }
     // Stop background audio service (async, but we can't await in dispose)
     _backgroundAudio.stop();
-    
+
     player.dispose();
     _adaptiveBitrate.dispose();
     SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
@@ -1563,7 +1597,7 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
   Widget build(BuildContext context) {
     final isPortrait = _isPortrait(context);
     final isPhone = _isPhone(context);
-    
+
     // Sync orientation state with current orientation
     final currentIsLandscape = !isPortrait;
     if (_isLandscape != currentIsLandscape) {
@@ -1575,7 +1609,7 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
         }
       });
     }
-    
+
     return Scaffold(
       backgroundColor: Colors.black,
       body: GestureDetector(
@@ -1591,7 +1625,8 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
             // Video Player
             Center(
               child: _isLoading || _errorMessage != null
-                  ? _buildLoadingOrError(isPortrait: isPortrait, isPhone: isPhone)
+                  ? _buildLoadingOrError(
+                      isPortrait: isPortrait, isPhone: isPhone)
                   : Video(
                       controller: controller,
                       controls: NoVideoControls,
@@ -1604,40 +1639,40 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
                             Shadow(
                               offset: Offset(1, 1),
                               blurRadius: 3,
-                              color: Colors.black.withOpacity(0.8),
+                              color: Colors.black.withValues(alpha: 0.8),
                             ),
                             Shadow(
                               offset: Offset(-1, -1),
                               blurRadius: 3,
-                              color: Colors.black.withOpacity(0.8),
+                              color: Colors.black.withValues(alpha: 0.8),
                             ),
                             Shadow(
                               offset: Offset(1, -1),
                               blurRadius: 3,
-                              color: Colors.black.withOpacity(0.8),
+                              color: Colors.black.withValues(alpha: 0.8),
                             ),
                             Shadow(
                               offset: Offset(-1, 1),
                               blurRadius: 3,
-                              color: Colors.black.withOpacity(0.8),
+                              color: Colors.black.withValues(alpha: 0.8),
                             ),
                           ],
                         ),
-                        textAlign: _subtitleAlignment == 'left' 
-                            ? TextAlign.left 
-                            : _subtitleAlignment == 'right' 
-                                ? TextAlign.right 
+                        textAlign: _subtitleAlignment == 'left'
+                            ? TextAlign.left
+                            : _subtitleAlignment == 'right'
+                                ? TextAlign.right
                                 : TextAlign.center,
                         padding: EdgeInsets.only(
                           left: 16,
                           right: 16,
-                          bottom: MediaQuery.of(context).size.height * (1.0 - _subtitlePosition),
+                          bottom: MediaQuery.of(context).size.height *
+                              (1.0 - _subtitlePosition),
                         ),
                       ),
-
                     ),
             ),
-            
+
             // Gradient Overlays
             if (_showControls) ...[
               // Top gradient
@@ -1645,34 +1680,36 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
                 top: 0,
                 left: 0,
                 right: 0,
-                height: isPortrait ? (isPhone ? 120 : 150) : (isPhone ? 150 : 200),
+                height:
+                    isPortrait ? (isPhone ? 120 : 150) : (isPhone ? 150 : 200),
                 child: Container(
                   decoration: BoxDecoration(
                     gradient: LinearGradient(
                       begin: Alignment.topCenter,
                       end: Alignment.bottomCenter,
                       colors: [
-                        Colors.black.withOpacity(0.7),
+                        Colors.black.withValues(alpha: 0.7),
                         Colors.transparent,
                       ],
                     ),
                   ),
                 ),
               ),
-              
+
               // Bottom gradient
               Positioned(
                 bottom: 0,
                 left: 0,
                 right: 0,
-                height: isPortrait ? (isPhone ? 180 : 220) : (isPhone ? 200 : 250),
+                height:
+                    isPortrait ? (isPhone ? 180 : 220) : (isPhone ? 200 : 250),
                 child: Container(
                   decoration: BoxDecoration(
                     gradient: LinearGradient(
                       begin: Alignment.bottomCenter,
                       end: Alignment.topCenter,
                       colors: [
-                        Colors.black.withOpacity(0.8),
+                        Colors.black.withValues(alpha: 0.8),
                         Colors.transparent,
                       ],
                     ),
@@ -1680,25 +1717,27 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
                 ),
               ),
             ],
-            
+
             // Controls Overlay
-            if (_showControls) _buildControlsOverlay(isPortrait: isPortrait, isPhone: isPhone),
-            
+            if (_showControls)
+              _buildControlsOverlay(isPortrait: isPortrait, isPhone: isPhone),
+
             // Next Episode UI (Netflix-style)
             if (_showNextEpisodeUI && type == 'series' && _nextEpisode != null)
               _buildNextEpisodeUI(isPortrait: isPortrait, isPhone: isPhone),
-            
+
             // Loading Indicator for Next Episode
             if (_isLoadingNextEpisode)
-              _buildNextEpisodeLoadingOverlay(isPortrait: isPortrait, isPhone: isPhone),
-            
+              _buildNextEpisodeLoadingOverlay(
+                  isPortrait: isPortrait, isPhone: isPhone),
+
             // Loading Indicator
             if (_isBuffering && !_isLoading)
               Center(
                 child: Container(
                   padding: EdgeInsets.all(isPhone ? 15 : 20),
                   decoration: BoxDecoration(
-                    color: Colors.black.withOpacity(0.7),
+                    color: Colors.black.withValues(alpha: 0.7),
                     shape: BoxShape.circle,
                   ),
                   child: CircularProgressIndicator(
@@ -1717,7 +1756,7 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
     if (_errorMessage != null) {
       final isRetryable = ConnectionHelper.isRetryableError(_errorMessage!);
       final showRetryInfo = _retryCount > 0 && _retryCount < _maxRetries;
-      
+
       return Padding(
         padding: EdgeInsets.all(isPhone ? 20 : 40),
         child: Column(
@@ -1745,9 +1784,9 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
                 borderRadius: BorderRadius.circular(8),
               ),
               child: Text(
-              _errorMessage!,
-              textAlign: TextAlign.center,
-              style: TextStyle(
+                _errorMessage!,
+                textAlign: TextAlign.center,
+                style: TextStyle(
                   color: Colors.white.withValues(alpha: 0.9),
                   fontSize: isPhone ? (isPortrait ? 11 : 13) : 15,
                 ),
@@ -1788,8 +1827,8 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
                         color: AppTheme.secondaryOrange,
                         fontSize: isPhone ? 11 : 13,
                         fontWeight: FontWeight.w500,
-              ),
-            ),
+                      ),
+                    ),
                   ],
                 ),
               ),
@@ -1798,19 +1837,19 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-            ElevatedButton.icon(
+                ElevatedButton.icon(
                   onPressed: _isRetrying ? null : _manualRetry,
-              icon: Icon(
-                FontAwesomeIcons.arrowsRotate,
-                size: isPhone ? 14 : 16,
-              ),
-              label: Text(
-                'Retry',
-                style: TextStyle(fontSize: isPhone ? 14 : 16),
-              ),
-              style: ElevatedButton.styleFrom(
+                  icon: Icon(
+                    FontAwesomeIcons.arrowsRotate,
+                    size: isPhone ? 14 : 16,
+                  ),
+                  label: Text(
+                    'Retry',
+                    style: TextStyle(fontSize: isPhone ? 14 : 16),
+                  ),
+                  style: ElevatedButton.styleFrom(
                     backgroundColor: AppTheme.primaryPurple,
-                foregroundColor: Colors.white,
+                    foregroundColor: Colors.white,
                     padding: EdgeInsets.symmetric(
                       horizontal: isPhone ? 20 : 24,
                       vertical: isPhone ? 12 : 16,
@@ -1832,13 +1871,14 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
                     ),
                     style: OutlinedButton.styleFrom(
                       foregroundColor: Colors.white,
-                      side: BorderSide(color: Colors.white.withValues(alpha: 0.5)),
-                padding: EdgeInsets.symmetric(
-                  horizontal: isPhone ? 20 : 24,
-                  vertical: isPhone ? 12 : 16,
-                ),
-              ),
-            ),
+                      side: BorderSide(
+                          color: Colors.white.withValues(alpha: 0.5)),
+                      padding: EdgeInsets.symmetric(
+                        horizontal: isPhone ? 20 : 24,
+                        vertical: isPhone ? 12 : 16,
+                      ),
+                    ),
+                  ),
                 ],
               ],
             ),
@@ -1857,7 +1897,7 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
         ),
       );
     }
-    
+
     return Column(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
@@ -1869,7 +1909,7 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
         Text(
           'Loading...',
           style: TextStyle(
-            color: Colors.white.withOpacity(0.7),
+            color: Colors.white.withValues(alpha: 0.7),
             fontSize: isPhone ? (isPortrait ? 14 : 15) : 16,
           ),
         ),
@@ -1877,20 +1917,21 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
     );
   }
 
-  Widget _buildControlsOverlay({bool isPortrait = false, bool isPhone = false}) {
+  Widget _buildControlsOverlay(
+      {bool isPortrait = false, bool isPhone = false}) {
     return SafeArea(
       child: Column(
         children: [
           // Top Bar
           _buildTopBar(isPortrait: isPortrait, isPhone: isPhone),
-          
+
           const Spacer(),
-          
+
           // Center Play Button
           _buildCenterPlayButton(isPortrait: isPortrait, isPhone: isPhone),
-          
+
           const Spacer(),
-          
+
           // Bottom Controls
           _buildBottomControls(isPortrait: isPortrait, isPhone: isPhone),
         ],
@@ -1901,7 +1942,7 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
   Widget _buildTopBar({bool isPortrait = false, bool isPhone = false}) {
     // Always show all controls - don't hide in portrait mode
     final showAllControls = true;
-    
+
     return Container(
       padding: EdgeInsets.symmetric(
         horizontal: isPhone ? (isPortrait ? 12 : 16) : 20,
@@ -1912,7 +1953,7 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
           // Back Button
           Container(
             decoration: BoxDecoration(
-              color: Colors.black.withOpacity(0.5),
+              color: Colors.black.withValues(alpha: 0.5),
               shape: BoxShape.circle,
             ),
             child: IconButton(
@@ -1929,13 +1970,13 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
               ),
             ),
           ),
-          
+
           SizedBox(width: isPhone ? 10 : 16),
-          
+
           // Rotate Button
           Container(
             decoration: BoxDecoration(
-              color: Colors.black.withOpacity(0.5),
+              color: Colors.black.withValues(alpha: 0.5),
               shape: BoxShape.circle,
             ),
             child: IconButton(
@@ -1952,9 +1993,9 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
               ),
             ),
           ),
-          
+
           SizedBox(width: isPhone ? 10 : 16),
-          
+
           // Title
           Expanded(
             child: Column(
@@ -1972,9 +2013,11 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
                 ),
                 if (_duration > Duration.zero && type != 'live')
                   Text(
-                    _formatDuration(_position) + ' / ' + _formatDuration(_duration),
+                    _formatDuration(_position) +
+                        ' / ' +
+                        _formatDuration(_duration),
                     style: TextStyle(
-                      color: Colors.white.withOpacity(0.7),
+                      color: Colors.white.withValues(alpha: 0.7),
                       fontSize: isPhone ? (isPortrait ? 11 : 12) : 14,
                     ),
                   )
@@ -2000,25 +2043,27 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
               ],
             ),
           ),
-          
+
           // Audio Track Button (not for live, hide in portrait on phones)
           if (type != 'live' && _audioTracks.length > 1 && showAllControls) ...[
             _buildAudioTrackButton(isPhone: isPhone),
             SizedBox(width: isPhone ? 8 : 12),
           ],
-          
+
           // Subtitle Button (not for live, hide in portrait on phones)
-          if (type != 'live' && _subtitleTracks.isNotEmpty && showAllControls) ...[
+          if (type != 'live' &&
+              _subtitleTracks.isNotEmpty &&
+              showAllControls) ...[
             _buildSubtitleButton(isPhone: isPhone),
             SizedBox(width: isPhone ? 8 : 12),
           ],
-          
+
           // Speed Control (not for live, hide in portrait on phones)
           if (type != 'live' && showAllControls) ...[
             _buildSpeedButton(isPhone: isPhone),
             SizedBox(width: isPhone ? 8 : 12),
           ],
-          
+
           // Settings/More Options (always show)
           _buildMoreOptionsButton(isPhone: isPhone),
         ],
@@ -2026,20 +2071,21 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
     );
   }
 
-  Widget _buildCenterPlayButton({bool isPortrait = false, bool isPhone = false}) {
+  Widget _buildCenterPlayButton(
+      {bool isPortrait = false, bool isPhone = false}) {
     final iconSize = isPhone ? (isPortrait ? 20.0 : 24.0) : 32.0;
     final padding = isPhone ? (isPortrait ? 12.0 : 16.0) : 20.0;
     final borderWidth = isPhone ? 1.5 : 2.0;
-    
+
     return GestureDetector(
       onTap: _togglePlayPause,
       child: Container(
         padding: EdgeInsets.all(padding),
         decoration: BoxDecoration(
-          color: Colors.black.withOpacity(0.6),
+          color: Colors.black.withValues(alpha: 0.6),
           shape: BoxShape.circle,
           border: Border.all(
-            color: Colors.white.withOpacity(0.3),
+            color: Colors.white.withValues(alpha: 0.3),
             width: borderWidth,
           ),
         ),
@@ -2062,34 +2108,37 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
         children: [
           // Progress Bar (only for non-live)
           if (type != 'live') _buildProgressBar(isPhone: isPhone),
-          
+
           if (type != 'live') SizedBox(height: isPhone ? 12 : 16),
-          
+
           // Controls Row
           Row(
             children: [
               // Play/Pause
               _buildControlButton(
-                icon: _isPlaying ? FontAwesomeIcons.pause : FontAwesomeIcons.play,
+                icon:
+                    _isPlaying ? FontAwesomeIcons.pause : FontAwesomeIcons.play,
                 onTap: _togglePlayPause,
                 isPhone: isPhone,
               ),
-              
+
               SizedBox(width: isPhone ? 8 : 12),
-              
+
               // Rewind 10s (only for non-live)
               if (type != 'live')
                 _buildControlButton(
                   icon: FontAwesomeIcons.rotateLeft,
                   onTap: () {
                     final newPosition = _position - const Duration(seconds: 10);
-                    _seekTo(newPosition > Duration.zero ? newPosition : Duration.zero);
+                    _seekTo(newPosition > Duration.zero
+                        ? newPosition
+                        : Duration.zero);
                   },
                   isPhone: isPhone,
                 ),
-              
+
               if (type != 'live') SizedBox(width: isPhone ? 8 : 12),
-              
+
               // Forward 10s (only for non-live)
               if (type != 'live')
                 _buildControlButton(
@@ -2100,14 +2149,14 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
                   },
                   isPhone: isPhone,
                 ),
-              
+
               SizedBox(width: isPhone ? 8 : 12),
-              
+
               // Volume Control
               _buildVolumeControl(isPhone: isPhone),
-              
+
               const Spacer(),
-              
+
               // Next Episode button (only for series with next episode available)
               if (type == 'series' && _nextEpisode != null)
                 _isLoadingNextEpisode
@@ -2118,7 +2167,8 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
                           height: isPhone ? 16 : 20,
                           child: CircularProgressIndicator(
                             strokeWidth: 2,
-                            valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
+                            valueColor:
+                                AlwaysStoppedAnimation<Color>(Colors.white),
                           ),
                         ),
                       )
@@ -2127,22 +2177,25 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
                         onTap: _playNextEpisode,
                         isPhone: isPhone,
                       ),
-              
-              if (type == 'series' && _nextEpisode != null) SizedBox(width: isPhone ? 8 : 12),
-              
+
+              if (type == 'series' && _nextEpisode != null)
+                SizedBox(width: isPhone ? 8 : 12),
+
               // Picture-in-Picture button
               _buildControlButton(
                 icon: FontAwesomeIcons.windowRestore,
                 onTap: _togglePiP,
                 isPhone: isPhone,
               ),
-              
+
               SizedBox(width: isPhone ? 8 : 12),
-              
+
               // Fullscreen (hide in portrait on phones to save space)
               if (!isPortrait || !isPhone)
                 _buildControlButton(
-                  icon: _isFullscreen ? FontAwesomeIcons.compress : FontAwesomeIcons.expand,
+                  icon: _isFullscreen
+                      ? FontAwesomeIcons.compress
+                      : FontAwesomeIcons.expand,
                   onTap: _toggleFullscreen,
                   isPhone: isPhone,
                 ),
@@ -2154,10 +2207,10 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
   }
 
   Widget _buildProgressBar({bool isPhone = false}) {
-    final progress = _duration > Duration.zero 
-        ? _position.inMilliseconds / _duration.inMilliseconds 
+    final progress = _duration > Duration.zero
+        ? _position.inMilliseconds / _duration.inMilliseconds
         : 0.0;
-    
+
     return Column(
       children: [
         SliderTheme(
@@ -2170,9 +2223,9 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
               overlayRadius: isPhone ? 12 : 16,
             ),
             activeTrackColor: AppTheme.primaryGreen,
-            inactiveTrackColor: Colors.white.withOpacity(0.2),
+            inactiveTrackColor: Colors.white.withValues(alpha: 0.2),
             thumbColor: AppTheme.primaryGreen,
-            overlayColor: AppTheme.primaryGreen.withOpacity(0.2),
+            overlayColor: AppTheme.primaryGreen.withValues(alpha: 0.2),
           ),
           child: Slider(
             value: progress.clamp(0.0, 1.0),
@@ -2190,14 +2243,14 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
             Text(
               _formatDuration(_position),
               style: TextStyle(
-                color: Colors.white.withOpacity(0.8),
+                color: Colors.white.withValues(alpha: 0.8),
                 fontSize: isPhone ? 10 : 12,
               ),
             ),
             Text(
               _formatDuration(_duration),
               style: TextStyle(
-                color: Colors.white.withOpacity(0.8),
+                color: Colors.white.withValues(alpha: 0.8),
                 fontSize: isPhone ? 10 : 12,
               ),
             ),
@@ -2217,7 +2270,7 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
       child: Container(
         padding: EdgeInsets.all(isPhone ? 10 : 12),
         decoration: BoxDecoration(
-          color: Colors.black.withOpacity(0.5),
+          color: Colors.black.withValues(alpha: 0.5),
           shape: BoxShape.circle,
         ),
         child: Icon(
@@ -2231,11 +2284,13 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
 
   Widget _buildVolumeControl({bool isPhone = false}) {
     final volumeSliderWidth = isPhone ? 80 : 100;
-    
+
     return Row(
       children: [
         _buildControlButton(
-          icon: _isMuted ? FontAwesomeIcons.volumeXmark : FontAwesomeIcons.volumeHigh,
+          icon: _isMuted
+              ? FontAwesomeIcons.volumeXmark
+              : FontAwesomeIcons.volumeHigh,
           onTap: _toggleMute,
           isPhone: isPhone,
         ),
@@ -2249,7 +2304,7 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
                 enabledThumbRadius: isPhone ? 5 : 6,
               ),
               activeTrackColor: AppTheme.primaryGreen,
-              inactiveTrackColor: Colors.white.withOpacity(0.2),
+              inactiveTrackColor: Colors.white.withValues(alpha: 0.2),
               thumbColor: AppTheme.primaryGreen,
             ),
             child: Slider(
@@ -2267,7 +2322,7 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
       icon: Container(
         padding: EdgeInsets.all(isPhone ? 8 : 10),
         decoration: BoxDecoration(
-          color: Colors.black.withOpacity(0.5),
+          color: Colors.black.withValues(alpha: 0.5),
           shape: BoxShape.circle,
         ),
         child: Icon(
@@ -2292,7 +2347,8 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
                   _getAudioTrackLabel(track),
                   style: TextStyle(
                     color: isSelected ? AppTheme.primaryGreen : Colors.white,
-                    fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
+                    fontWeight:
+                        isSelected ? FontWeight.bold : FontWeight.normal,
                   ),
                 ),
               ),
@@ -2315,13 +2371,14 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
       icon: Container(
         padding: EdgeInsets.all(isPhone ? 8 : 10),
         decoration: BoxDecoration(
-          color: Colors.black.withOpacity(0.5),
+          color: Colors.black.withValues(alpha: 0.5),
           shape: BoxShape.circle,
         ),
         child: Icon(
           FontAwesomeIcons.closedCaptioning,
-          color: _selectedSubtitleTrack?.id == 'no' || _selectedSubtitleTrack == null
-              ? Colors.white.withOpacity(0.6)
+          color: _selectedSubtitleTrack?.id == 'no' ||
+                  _selectedSubtitleTrack == null
+              ? Colors.white.withValues(alpha: 0.6)
               : AppTheme.primaryGreen,
           size: isPhone ? 14 : 16,
         ),
@@ -2332,7 +2389,7 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
       ),
       itemBuilder: (context) {
         final items = <PopupMenuEntry<String>>[];
-        
+
         // Add "Off" option
         items.add(
           PopupMenuItem<String>(
@@ -2344,7 +2401,8 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
                   'Off',
                   style: TextStyle(color: Colors.white),
                 ),
-                if (_selectedSubtitleTrack?.id == 'no' || _selectedSubtitleTrack == null)
+                if (_selectedSubtitleTrack?.id == 'no' ||
+                    _selectedSubtitleTrack == null)
                   const Icon(
                     FontAwesomeIcons.check,
                     color: AppTheme.primaryGreen,
@@ -2354,7 +2412,7 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
             ),
           ),
         );
-        
+
         // Add subtitle tracks
         items.addAll(_subtitleTracks.map((track) {
           final isSelected = _selectedSubtitleTrack?.id == track.id;
@@ -2368,7 +2426,8 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
                     _getSubtitleTrackLabel(track),
                     style: TextStyle(
                       color: isSelected ? AppTheme.primaryGreen : Colors.white,
-                      fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
+                      fontWeight:
+                          isSelected ? FontWeight.bold : FontWeight.normal,
                     ),
                   ),
                 ),
@@ -2382,10 +2441,10 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
             ),
           );
         }));
-        
+
         // Add divider
         items.add(const PopupMenuDivider());
-        
+
         // Add Settings option
         items.add(
           PopupMenuItem<String>(
@@ -2406,7 +2465,7 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
             ),
           ),
         );
-        
+
         return items;
       },
       onSelected: (value) {
@@ -2430,7 +2489,7 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
           vertical: isPhone ? 6 : 8,
         ),
         decoration: BoxDecoration(
-          color: Colors.black.withOpacity(0.5),
+          color: Colors.black.withValues(alpha: 0.5),
           borderRadius: BorderRadius.circular(isPhone ? 6 : 8),
         ),
         child: Text(
@@ -2446,7 +2505,8 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(12),
       ),
-      itemBuilder: (context) => [0.25, 0.5, 0.75, 1.0, 1.25, 1.5, 1.75, 2.0].map((speed) {
+      itemBuilder: (context) =>
+          [0.25, 0.5, 0.75, 1.0, 1.25, 1.5, 1.75, 2.0].map((speed) {
         return PopupMenuItem<double>(
           value: speed,
           child: Row(
@@ -2455,8 +2515,12 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
               Text(
                 '${speed}x',
                 style: TextStyle(
-                  color: _playbackSpeed == speed ? AppTheme.primaryGreen : Colors.white,
-                  fontWeight: _playbackSpeed == speed ? FontWeight.bold : FontWeight.normal,
+                  color: _playbackSpeed == speed
+                      ? AppTheme.primaryGreen
+                      : Colors.white,
+                  fontWeight: _playbackSpeed == speed
+                      ? FontWeight.bold
+                      : FontWeight.normal,
                 ),
               ),
               if (_playbackSpeed == speed)
@@ -2478,7 +2542,7 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
       icon: Container(
         padding: EdgeInsets.all(isPhone ? 8 : 10),
         decoration: BoxDecoration(
-          color: Colors.black.withOpacity(0.5),
+          color: Colors.black.withValues(alpha: 0.5),
           shape: BoxShape.circle,
         ),
         child: Icon(
@@ -2561,7 +2625,7 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
 
   Future<void> _loadSeriesInfo() async {
     if (_seriesId == null) return;
-    
+
     try {
       final info = await _apiService.getSeriesInfo(_seriesId!);
       if (info != null && mounted) {
@@ -2570,12 +2634,13 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
         });
         _findNextEpisode();
       }
-    } catch (e) {
-    }
+    } catch (e) {}
   }
 
   void _findNextEpisode() {
-    if (_seriesInfo == null || _currentSeason == null || _currentEpisodeNum == null) {
+    if (_seriesInfo == null ||
+        _currentSeason == null ||
+        _currentEpisodeNum == null) {
       if (mounted) {
         setState(() {
           _nextEpisode = null;
@@ -2583,14 +2648,14 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
       }
       return;
     }
-    
+
     try {
       final currentEpisodeNum = int.parse(_currentEpisodeNum!);
       final currentSeasonStr = _currentSeason!;
-      
+
       // Get episodes for current season
       final seasonEpisodes = _seriesInfo!.episodes[currentSeasonStr] ?? [];
-      
+
       // Find next episode in current season
       Episode? next;
       for (var episode in seasonEpisodes) {
@@ -2600,22 +2665,25 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
           break;
         }
       }
-      
+
       // If no next episode in current season, check next season
       if (next == null) {
         final seasons = _seriesInfo!.seasons;
         final currentSeasonStr = _currentSeason!;
-        final currentSeasonIndex = seasons.indexWhere((s) => s.seasonNumber == currentSeasonStr);
-        
-        if (currentSeasonIndex >= 0 && currentSeasonIndex < seasons.length - 1) {
+        final currentSeasonIndex =
+            seasons.indexWhere((s) => s.seasonNumber == currentSeasonStr);
+
+        if (currentSeasonIndex >= 0 &&
+            currentSeasonIndex < seasons.length - 1) {
           final nextSeason = seasons[currentSeasonIndex + 1];
-          final nextSeasonEpisodes = _seriesInfo!.episodes[nextSeason.seasonNumber] ?? [];
+          final nextSeasonEpisodes =
+              _seriesInfo!.episodes[nextSeason.seasonNumber] ?? [];
           if (nextSeasonEpisodes.isNotEmpty) {
             next = nextSeasonEpisodes.first;
           }
         }
       }
-      
+
       if (mounted) {
         setState(() {
           _nextEpisode = next;
@@ -2627,19 +2695,20 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
   }
 
   Future<void> _playNextEpisode() async {
-    if (_nextEpisode == null || _seriesId == null || _seriesName == null) return;
-    
+    if (_nextEpisode == null || _seriesId == null || _seriesName == null)
+      return;
+
     if (!mounted) return;
-    
+
     // Hide next episode UI
     _hideNextEpisodeUI();
-    
+
     // Show loading state
     setState(() {
       _isLoadingNextEpisode = true;
       _isLoading = true;
     });
-    
+
     // Update current episode tracking
     await StorageHelper.setCurrentEpisode(
       seriesId: _seriesId!,
@@ -2647,19 +2716,20 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
       episodeNum: _nextEpisode!.episodeNum,
       episodeId: _nextEpisode!.id,
     );
-    
+
     // Build next episode URL
     final nextEpisodeUrl = _apiService.buildSeriesStreamUrl(
       _nextEpisode!.id,
       extension: _nextEpisode!.containerExtension,
     );
-    
+
     // Prepare new episode title
-    final nextEpisodeTitle = '$_seriesName - S${_nextEpisode!.season}E${_nextEpisode!.episodeNum}';
-    
+    final nextEpisodeTitle =
+        '$_seriesName - S${_nextEpisode!.season}E${_nextEpisode!.episodeNum}';
+
     // Background audio will continue playing during transition
     // It will be updated when the new episode starts playing
-    
+
     // Update state for next episode
     setState(() {
       title = nextEpisodeTitle;
@@ -2670,21 +2740,21 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
       _position = Duration.zero;
       _duration = Duration.zero;
     });
-    
+
     // Find next episode after this one
     _findNextEpisode();
-    
+
     // Load and play next episode
     try {
       // Set volume before opening
       await player.setVolume(_volume);
-      
+
       // Open media without auto-playing
       await player.open(
         Media(nextEpisodeUrl),
         play: false,
       );
-      
+
       // Wait for tracks and duration
       await player.stream.tracks.first.timeout(
         const Duration(seconds: 10),
@@ -2692,24 +2762,24 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
           throw TimeoutException('Timeout waiting for media tracks');
         },
       );
-      
+
       await player.stream.duration.first.timeout(
         const Duration(seconds: 10),
         onTimeout: () {
           throw TimeoutException('Timeout waiting for media duration');
         },
       );
-      
+
       // Start playing
       await player.play();
-      
+
       // Wait a bit for playback to stabilize
       await Future.delayed(const Duration(milliseconds: 500));
-      
+
       // Ensure volume and speed are set
       await player.setVolume(_volume);
       await player.setRate(_playbackSpeed);
-      
+
       // Update background audio service with new episode info
       await _backgroundAudio.startPlayback(
         player: player,
@@ -2718,7 +2788,7 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
         artist: 'Series',
         artUri: icon,
       );
-      
+
       // Save to recently watched
       await StorageHelper.addToRecentlyWatched({
         'id': nextEpisodeUrl,
@@ -2727,7 +2797,7 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
         'icon': icon,
         'timestamp': DateTime.now().toIso8601String(),
       });
-      
+
       if (mounted) {
         setState(() {
           _isLoading = false;
@@ -2735,14 +2805,13 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
           _isPlaying = true;
         });
       }
-      
     } catch (e) {
       if (mounted) {
         setState(() {
           _isLoadingNextEpisode = false;
           _isLoading = false;
         });
-        
+
         _handlePlaybackError(e);
       }
     }
@@ -2757,7 +2826,7 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
           child: Text(
             label,
             style: TextStyle(
-              color: Colors.white.withOpacity(0.6),
+              color: Colors.white.withValues(alpha: 0.6),
               fontSize: 14,
             ),
           ),
@@ -2783,16 +2852,15 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
       _initialBrightness = brightness ?? 0.5;
       final volume = await _volumeController.getVolume();
       _initialVolume = volume ?? 0.5;
-    } catch (e) {
-    }
+    } catch (e) {}
   }
 
   void _handleDoubleTap(TapDownDetails details) {
     if (type == 'live') return; // Skip not available for live TV
-    
+
     final screenWidth = MediaQuery.of(context).size.width;
     final tapX = details.globalPosition.dx;
-    
+
     // Left side: rewind 10s, Right side: forward 10s
     if (tapX < screenWidth / 2) {
       // Left side - rewind
@@ -2817,7 +2885,7 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
     final screenWidth = MediaQuery.of(context).size.width;
     final dragX = details.globalPosition.dx;
     final deltaY = details.delta.dy;
-    
+
     // Left side: brightness, Right side: volume
     if (dragX < screenWidth / 2) {
       // Left side - brightness control
@@ -2856,8 +2924,7 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
         Colors.yellow,
         icon: FontAwesomeIcons.sun,
       );
-    } catch (e) {
-    }
+    } catch (e) {}
   }
 
   Future<void> _adjustVolume(double delta) async {
@@ -2874,16 +2941,18 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
       _showGestureFeedback(
         'Volume: ${(newVolume * 100).toInt()}%',
         Colors.green,
-        icon: _isMuted ? FontAwesomeIcons.volumeXmark : FontAwesomeIcons.volumeHigh,
+        icon: _isMuted
+            ? FontAwesomeIcons.volumeXmark
+            : FontAwesomeIcons.volumeHigh,
       );
-    } catch (e) {
-    }
+    } catch (e) {}
   }
 
-  void _showGestureFeedback(String message, Color color, {IconData? icon, int? seekSeconds}) {
+  void _showGestureFeedback(String message, Color color,
+      {IconData? icon, int? seekSeconds}) {
     final overlay = Overlay.of(context);
     final isPhone = _isPhone(context);
-    
+
     // If it's a seek feedback, show circular arrow with number
     if (seekSeconds != null) {
       final isForward = seekSeconds > 0;
@@ -2905,7 +2974,9 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
                 children: [
                   // Circular arrow icon (refresh/reload style) - smaller size
                   Icon(
-                    isForward ? FontAwesomeIcons.arrowRotateRight : FontAwesomeIcons.arrowRotateLeft,
+                    isForward
+                        ? FontAwesomeIcons.arrowRotateRight
+                        : FontAwesomeIcons.arrowRotateLeft,
                     color: Colors.white,
                     size: isPhone ? 60 : 75,
                   ),
@@ -2937,9 +3008,9 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
           ),
         ),
       );
-      
+
       overlay.insert(overlayEntry);
-      
+
       Future.delayed(const Duration(milliseconds: 1500), () {
         overlayEntry.remove();
       });
@@ -2982,9 +3053,9 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
           ),
         ),
       );
-      
+
       overlay.insert(overlayEntry);
-      
+
       Future.delayed(const Duration(milliseconds: 1500), () {
         overlayEntry.remove();
       });
@@ -2994,7 +3065,7 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
   void _showSpeedControlDialog() {
     final isPhone = _isPhone(context);
     final speeds = [0.25, 0.5, 0.75, 1.0, 1.25, 1.5, 1.75, 2.0];
-    
+
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
@@ -3025,14 +3096,14 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
               child: Container(
                 padding: EdgeInsets.symmetric(horizontal: 16, vertical: 12),
                 decoration: BoxDecoration(
-                  color: isSelected 
-                      ? AppTheme.primaryGreen 
-                      : Colors.white.withOpacity(0.1),
+                  color: isSelected
+                      ? AppTheme.primaryGreen
+                      : Colors.white.withValues(alpha: 0.1),
                   borderRadius: BorderRadius.circular(8),
                   border: Border.all(
-                    color: isSelected 
-                        ? AppTheme.primaryGreen 
-                        : Colors.white.withOpacity(0.3),
+                    color: isSelected
+                        ? AppTheme.primaryGreen
+                        : Colors.white.withValues(alpha: 0.3),
                     width: isSelected ? 2 : 1,
                   ),
                 ),
@@ -3041,7 +3112,8 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
                   style: TextStyle(
                     color: isSelected ? Colors.white : Colors.white70,
                     fontSize: isPhone ? 14 : 16,
-                    fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
+                    fontWeight:
+                        isSelected ? FontWeight.bold : FontWeight.normal,
                   ),
                 ),
               ),
@@ -3051,7 +3123,8 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
         actions: [
           TextButton(
             onPressed: () => Navigator.of(context).pop(),
-            child: Text('Close', style: TextStyle(color: Colors.white.withOpacity(0.7))),
+            child: Text('Close',
+                style: TextStyle(color: Colors.white.withValues(alpha: 0.7))),
           ),
         ],
       ),
