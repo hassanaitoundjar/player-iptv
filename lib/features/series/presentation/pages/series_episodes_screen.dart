@@ -526,12 +526,15 @@ class _SeriesEpisodesScreenState extends State<SeriesEpisodesScreen> {
           SizedBox(height: isPhone ? 16 : 30),
         ],
 
-        // Loading State
+        // Loading State (only for episodes part)
         if (_isLoading)
           Center(
-            child: LoadingAnimationWidget.staggeredDotsWave(
-              color: AppTheme.primaryGreen,
-              size: isPhone ? 30 : 40,
+            child: Padding(
+              padding: EdgeInsets.only(top: isPhone ? 20 : 40),
+              child: LoadingAnimationWidget.staggeredDotsWave(
+                color: AppTheme.primaryGreen,
+                size: isPhone ? 30 : 40,
+              ),
             ),
           )
 

@@ -748,6 +748,13 @@
       ]
     },
     {
+      "name": "uri_parser",
+      "version": "3.0.2",
+      "dependencies": [
+        "path"
+      ]
+    },
+    {
       "name": "safe_local_storage",
       "version": "2.0.1",
       "dependencies": [
@@ -1310,13 +1317,6 @@
       "dependencies": [
         "meta",
         "vector_math"
-      ]
-    },
-    {
-      "name": "uri_parser",
-      "version": "3.0.2",
-      "dependencies": [
-        "path"
       ]
     }
   ],

@@ -11,9 +11,9 @@ set(CMAKE_MAKEFILE_DEPENDS
   "/home/laradev/backup/netiptv/build/linux/x64/debug/mimalloc/mimalloc-2.1.2/cmake/JoinPaths.cmake"
   "/home/laradev/backup/netiptv/build/linux/x64/debug/mimalloc/mimalloc-2.1.2/cmake/mimalloc-config-version.cmake"
   "/home/laradev/backup/netiptv/build/linux/x64/debug/mimalloc/mimalloc-2.1.2/mimalloc.pc.in"
-  "CMakeFiles/4.2.0/CMakeCCompiler.cmake"
-  "CMakeFiles/4.2.0/CMakeCXXCompiler.cmake"
-  "CMakeFiles/4.2.0/CMakeSystem.cmake"
+  "CMakeFiles/4.2.1/CMakeCCompiler.cmake"
+  "CMakeFiles/4.2.1/CMakeCXXCompiler.cmake"
+  "CMakeFiles/4.2.1/CMakeSystem.cmake"
   "/usr/share/cmake/Modules/CMakeCCompiler.cmake.in"
   "/usr/share/cmake/Modules/CMakeCCompilerABI.c"
   "/usr/share/cmake/Modules/CMakeCInformation.cmake"
@@ -136,13 +136,13 @@ set(CMAKE_MAKEFILE_OUTPUTS
 
 # Byproducts of CMake generate step:
 set(CMAKE_MAKEFILE_PRODUCTS
-  "CMakeFiles/4.2.0/CMakeSystem.cmake"
-  "CMakeFiles/4.2.0/CMakeCCompiler.cmake"
-  "CMakeFiles/4.2.0/CMakeCXXCompiler.cmake"
-  "CMakeFiles/4.2.0/CMakeCCompiler.cmake"
-  "CMakeFiles/4.2.0/CMakeCCompiler.cmake"
-  "CMakeFiles/4.2.0/CMakeCXXCompiler.cmake"
-  "CMakeFiles/4.2.0/CMakeCXXCompiler.cmake"
+  "CMakeFiles/4.2.1/CMakeSystem.cmake"
+  "CMakeFiles/4.2.1/CMakeCCompiler.cmake"
+  "CMakeFiles/4.2.1/CMakeCXXCompiler.cmake"
+  "CMakeFiles/4.2.1/CMakeCCompiler.cmake"
+  "CMakeFiles/4.2.1/CMakeCCompiler.cmake"
+  "CMakeFiles/4.2.1/CMakeCXXCompiler.cmake"
+  "CMakeFiles/4.2.1/CMakeCXXCompiler.cmake"
   "mimalloc.pc"
   "CMakeFiles/CMakeDirectoryInformation.cmake"
   )

@@ -25,7 +25,7 @@ CMAKE_AR:FILEPATH=/usr/bin/llvm-ar
 CMAKE_BUILD_TYPE:STRING=Debug
 
 //CXX compiler
-CMAKE_CXX_COMPILER:STRING=/usr/bin/clang++
+CMAKE_CXX_COMPILER:FILEPATH=/usr/bin/clang++
 
 //LLVM archiver
 CMAKE_CXX_COMPILER_AR:FILEPATH=/usr/bin/llvm-ar
@@ -493,7 +493,7 @@ GIO_STATIC_LIBS:INTERNAL=
 GIO_STATIC_LIBS_L:INTERNAL=
 GIO_STATIC_LIBS_OTHER:INTERNAL=
 GIO_STATIC_LIBS_PATHS:INTERNAL=
-GIO_VERSION:INTERNAL=2.86.2
+GIO_VERSION:INTERNAL=2.86.3
 GIO_gio-2.0_INCLUDEDIR:INTERNAL=
 GIO_gio-2.0_LIBDIR:INTERNAL=
 GIO_gio-2.0_PREFIX:INTERNAL=
@@ -528,7 +528,7 @@ GLIB_STATIC_LIBS:INTERNAL=
 GLIB_STATIC_LIBS_L:INTERNAL=
 GLIB_STATIC_LIBS_OTHER:INTERNAL=
 GLIB_STATIC_LIBS_PATHS:INTERNAL=
-GLIB_VERSION:INTERNAL=2.86.2
+GLIB_VERSION:INTERNAL=2.86.3
 GLIB_glib-2.0_INCLUDEDIR:INTERNAL=
 GLIB_glib-2.0_LIBDIR:INTERNAL=
 GLIB_glib-2.0_PREFIX:INTERNAL=
@@ -554,10 +554,10 @@ GTK_STATIC_CFLAGS:INTERNAL=-I/usr/include/gtk-3.0;-I/usr/include/pango-1.0;-I/us
 GTK_STATIC_CFLAGS_I:INTERNAL=
 GTK_STATIC_CFLAGS_OTHER:INTERNAL=-pthread;-DXML_STATIC
 GTK_STATIC_INCLUDE_DIRS:INTERNAL=/usr/include/gtk-3.0;/usr/include/pango-1.0;/usr/include;/usr/include/cloudproviders;/usr/include/cairo;/usr/include/gdk-pixbuf-2.0;/usr/include/glycin-2;/usr/include/at-spi2-atk/2.0;/usr/include/at-spi-2.0;/usr/include/atk-1.0;/usr/include/dbus-1.0;/usr/lib/dbus-1.0/include;/usr/include/fribidi;/usr/include/pixman-1;/usr/include/harfbuzz;/usr/include/freetype2;/usr/include/libpng16;/usr/include/gio-unix-2.0;/usr/include/glib-2.0;/usr/lib/glib-2.0/include;/usr/include/libmount;/usr/include/blkid;/usr/include/sysprof-6
-GTK_STATIC_LDFLAGS:INTERNAL=-L/usr/lib;-lgtk-3;-lgdk-3;-lz;-lpangocairo-1.0;-lm;-lXrandr;-lXcursor;-lXcomposite;-lXdamage;-lXinerama;-lcloudproviders;-lcairo-gobject;-lm;-ldl;-lgdk_pixbuf-2.0;-lm;-lglycin-2;-lseccomp;-llcms2;-lpthread;-latk-bridge-2.0;-latspi;-lXtst;-lXi;-lXfixes;-latk-1.0;-ldbus-1;-pthread;-lsystemd;-lcap;-Wl,--export-dynamic;-lxkbcommon;-lwayland-cursor;-lwayland-egl;-lwayland-client;-lm;-pthread;-lrt;-lepoxy;-ldl;-lGL;-lEGL;-lpangoft2-1.0;-lm;-lpango-1.0;-lm;-lfribidi;-lthai;-ldatrie;-lXft;-lcairo;-lm;-ldl;-lfontconfig;-pthread;-lm;-lexpat;-lm;-lXext;-lXrender;-lX11;-lpthread;-lxcb-render;-lxcb-shm;-lxcb;-lXau;-lXdmcp;-lpixman-1;-lm;-pthread;-lharfbuzz-gobject;-lharfbuzz;-lm;-lfreetype;-ldl;-lbz2;-lpng16;-lm;-lm;-lbrotlidec;-lbrotlicommon;-lgraphite2;-lgio-2.0;-lgobject-2.0;-lffi;-lgmodule-2.0;-pthread;-lglib-2.0;-latomic;-lm;-pthread;-lpcre2-8;-lpthread;-lz;-lmount;-lblkid;-lsysprof-capture-4;-Wl,-z,nodelete;-pthread
+GTK_STATIC_LDFLAGS:INTERNAL=-L/usr/lib;-lgtk-3;-lgdk-3;-lz;-lpangocairo-1.0;-lm;-lXrandr;-lXcursor;-lXcomposite;-lXdamage;-lXinerama;-lcloudproviders;-lcairo-gobject;-lm;-ldl;-lgdk_pixbuf-2.0;-lm;-lglycin-2;-lseccomp;-llcms2;-lpthread;-latk-bridge-2.0;-latspi;-lXtst;-lXi;-lXfixes;-latk-1.0;-ldbus-1;-pthread;-lsystemd;-Wl,--export-dynamic;-lxkbcommon;-lwayland-cursor;-lwayland-egl;-lwayland-client;-lm;-pthread;-lrt;-lepoxy;-ldl;-lGL;-lEGL;-lpangoft2-1.0;-lm;-lpango-1.0;-lm;-lfribidi;-lthai;-ldatrie;-lXft;-lcairo;-lm;-ldl;-lfontconfig;-pthread;-lm;-lexpat;-lm;-lXext;-lXrender;-lX11;-lpthread;-lxcb-render;-lxcb-shm;-lxcb;-lXau;-lXdmcp;-lpixman-1;-lm;-pthread;-lharfbuzz-gobject;-lharfbuzz;-lm;-lfreetype;-ldl;-lbz2;-lpng16;-lm;-lm;-lbrotlidec;-lbrotlicommon;-lgraphite2;-lgio-2.0;-lgobject-2.0;-lffi;-lgmodule-2.0;-pthread;-lglib-2.0;-latomic;-lm;-pthread;-lpcre2-8;-lpthread;-lz;-lmount;-lblkid;-lsysprof-capture-4;-Wl,-z,nodelete;-pthread
 GTK_STATIC_LDFLAGS_OTHER:INTERNAL=-pthread;-Wl,--export-dynamic;-pthread;-pthread;-pthread;-pthread;-pthread;-Wl,-z,nodelete;-pthread
 GTK_STATIC_LIBDIR:INTERNAL=
-GTK_STATIC_LIBRARIES:INTERNAL=gtk-3;gdk-3;z;pangocairo-1.0;m;Xrandr;Xcursor;Xcomposite;Xdamage;Xinerama;cloudproviders;cairo-gobject;m;dl;gdk_pixbuf-2.0;m;glycin-2;seccomp;lcms2;pthread;atk-bridge-2.0;atspi;Xtst;Xi;Xfixes;atk-1.0;dbus-1;systemd;cap;xkbcommon;wayland-cursor;wayland-egl;wayland-client;m;rt;epoxy;dl;GL;EGL;pangoft2-1.0;m;pango-1.0;m;fribidi;thai;datrie;Xft;cairo;m;dl;fontconfig;m;expat;m;Xext;Xrender;X11;pthread;xcb-render;xcb-shm;xcb;Xau;Xdmcp;pixman-1;m;harfbuzz-gobject;harfbuzz;m;freetype;dl;bz2;png16;m;m;brotlidec;brotlicommon;graphite2;gio-2.0;gobject-2.0;ffi;gmodule-2.0;glib-2.0;atomic;m;pcre2-8;pthread;z;mount;blkid;sysprof-capture-4
+GTK_STATIC_LIBRARIES:INTERNAL=gtk-3;gdk-3;z;pangocairo-1.0;m;Xrandr;Xcursor;Xcomposite;Xdamage;Xinerama;cloudproviders;cairo-gobject;m;dl;gdk_pixbuf-2.0;m;glycin-2;seccomp;lcms2;pthread;atk-bridge-2.0;atspi;Xtst;Xi;Xfixes;atk-1.0;dbus-1;systemd;xkbcommon;wayland-cursor;wayland-egl;wayland-client;m;rt;epoxy;dl;GL;EGL;pangoft2-1.0;m;pango-1.0;m;fribidi;thai;datrie;Xft;cairo;m;dl;fontconfig;m;expat;m;Xext;Xrender;X11;pthread;xcb-render;xcb-shm;xcb;Xau;Xdmcp;pixman-1;m;harfbuzz-gobject;harfbuzz;m;freetype;dl;bz2;png16;m;m;brotlidec;brotlicommon;graphite2;gio-2.0;gobject-2.0;ffi;gmodule-2.0;glib-2.0;atomic;m;pcre2-8;pthread;z;mount;blkid;sysprof-capture-4
 GTK_STATIC_LIBRARY_DIRS:INTERNAL=/usr/lib
 GTK_STATIC_LIBS:INTERNAL=
 GTK_STATIC_LIBS_L:INTERNAL=
