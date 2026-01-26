@@ -237,24 +237,7 @@ class _LiveTVScreenState extends State<LiveTVScreen> {
             .compareTo(b.categoryName.toLowerCase());
       });
 
-      // Show categories immediately (don't wait for channels to save)
-      if (mounted) {
-        setState(() {
-          _categories = visibleCategories;
-        });
-      }
-
-      // Save to cache in parallel
-      await Future.wait([
-        StorageHelper.saveLiveCategories(
-          categories.map((e) => e.toJson()).toList(),
-        ),
-        StorageHelper.saveLiveChannels(
-          channels.map((e) => e.toJson()).toList(),
-        ),
-      ]);
-
-      // Filter out channels from hidden categories (reuse hiddenCategoryIds from above)
+      // Filter out channels from hidden categories
       final visibleChannels = channels
           .where((channel) =>
               !hiddenCategoryIds.contains(channel.categoryId) &&
@@ -265,14 +248,29 @@ class _LiveTVScreenState extends State<LiveTVScreen> {
               ))
           .toList();
 
+      // Show categories immediately (don't wait for channels to save)
       if (mounted) {
         setState(() {
+          _categories = visibleCategories;
+          // Also update channels if we have them, don't wait for cache
           _channels = visibleChannels;
           _filteredChannels = visibleChannels;
           _isLoading = false;
           _connectionError = null;
         });
       }
+
+      // Save to cache in background (fire and forget/non-blocking)
+      Future.wait([
+        StorageHelper.saveLiveCategories(
+          categories.map((e) => e.toJson()).toList(),
+        ),
+        StorageHelper.saveLiveChannels(
+          channels.map((e) => e.toJson()).toList(),
+        ),
+      ]).catchError((e) {
+        // Ignore cache errors
+      });
     } catch (e) {
       // Only show error if we have no cached data
       if (_channels.isEmpty) {

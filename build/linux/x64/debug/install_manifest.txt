@@ -29,8 +29,8 @@
 /home/laradev/backup/netiptv/build/linux/x64/debug/bundle/data/flutter_assets/packages/awesome_snackbar_content/assets/types/failure.svg
 /home/laradev/backup/netiptv/build/linux/x64/debug/bundle/data/flutter_assets/packages/awesome_snackbar_content/assets/types/warning.svg
 /home/laradev/backup/netiptv/build/linux/x64/debug/bundle/data/flutter_assets/fonts/MaterialIcons-Regular.otf
-/home/laradev/backup/netiptv/build/linux/x64/debug/bundle/data/flutter_assets/shaders/stretch_effect.frag
 /home/laradev/backup/netiptv/build/linux/x64/debug/bundle/data/flutter_assets/shaders/ink_sparkle.frag
+/home/laradev/backup/netiptv/build/linux/x64/debug/bundle/data/flutter_assets/shaders/stretch_effect.frag
 /home/laradev/backup/netiptv/build/linux/x64/debug/bundle/data/flutter_assets/NativeAssetsManifest.json
 /home/laradev/backup/netiptv/build/linux/x64/debug/bundle/data/flutter_assets/AssetManifest.bin
 /home/laradev/backup/netiptv/build/linux/x64/debug/bundle/data/flutter_assets/FontManifest.json

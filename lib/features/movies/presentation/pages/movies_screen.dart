@@ -191,36 +191,34 @@ class _MoviesScreenState extends State<MoviesScreen> {
           .where((cat) => !hiddenCategoryIds.contains(cat.categoryId))
           .toList();
 
-      // Show categories immediately (don't wait for movies to save)
-      if (mounted) {
-        setState(() {
-          _categories = visibleCategories;
-        });
-      }
-
-      // Save to cache in parallel
-      await Future.wait([
-        StorageHelper.saveVodCategories(
-          categories.map((e) => e.toJson()).toList(),
-        ),
-        StorageHelper.saveMovies(
-          movies.map((e) => e.toJson()).toList(),
-        ),
-      ]);
-
-      // Filter out movies from hidden categories (reuse hiddenCategoryIds from above)
+      // Filter out movies from hidden categories
       final visibleMovies = movies
           .where((movie) => !hiddenCategoryIds.contains(movie.categoryId))
           .toList();
 
+      // Show categories immediately (don't wait for movies to save)
       if (mounted) {
         setState(() {
+          _categories = visibleCategories;
+          // Also update movies immediately if we have them
           _movies = visibleMovies;
           _filteredMovies = visibleMovies;
           _isLoading = false;
           _errorMessage = null;
         });
       }
+
+      // Save to cache in background (fire and forget)
+      Future.wait([
+        StorageHelper.saveVodCategories(
+          categories.map((e) => e.toJson()).toList(),
+        ),
+        StorageHelper.saveMovies(
+          movies.map((e) => e.toJson()).toList(),
+        ),
+      ]).catchError((e) {
+        // Ignore cache errors
+      });
     } catch (e) {
       String errorMsg = 'Failed to load movies';
 

@@ -522,11 +522,13 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
 
     final isRetryable = ConnectionHelper.isRetryableError(error);
 
-    setState(() {
-      _errorMessage = errorMsg;
-      _isLoading = false;
-      _isRetrying = false;
-    });
+    if (mounted) {
+      setState(() {
+        _errorMessage = errorMsg;
+        _isLoading = false;
+        _isRetrying = false;
+      });
+    }
 
     // Auto-retry if error is retryable and we haven't exceeded max retries
     if (isRetryable && _retryCount < _maxRetries) {
@@ -539,9 +541,11 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
     final delaySeconds =
         pow(2, _retryCount - 1).toInt(); // Exponential backoff: 1s, 2s, 4s
 
-    setState(() {
-      _isRetrying = true;
-    });
+    if (mounted) {
+      setState(() {
+        _isRetrying = true;
+      });
+    }
 
     _retryTimer?.cancel();
     _retryTimer = Timer(Duration(seconds: delaySeconds), () {

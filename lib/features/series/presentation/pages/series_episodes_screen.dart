@@ -109,7 +109,15 @@ class _SeriesEpisodesScreenState extends State<SeriesEpisodesScreen> {
       final info = await _apiService.getSeriesInfo(seriesId);
 
       if (info != null) {
-        // Save to cache - we need to convert back to the API format
+        // 1. Update UI immediately
+        if (mounted) {
+          setState(() {
+            _seriesInfo = info;
+            _isLoading = false;
+          });
+        }
+
+        // 2. Save to cache in background (don't await if we want it completely non-blocking, but async await here is fine as UI is already updated)
         try {
           // Build the JSON structure that matches the API response
           final cacheData = <String, dynamic>{
@@ -155,17 +163,15 @@ class _SeriesEpisodesScreenState extends State<SeriesEpisodesScreen> {
                     })
                 .toList(),
           };
-          await StorageHelper.saveSeriesInfo(seriesId, cacheData);
+          StorageHelper.saveSeriesInfo(seriesId, cacheData);
         } catch (e) {
           // Error saving series info to cache
         }
-      }
-
-      if (mounted) {
-        setState(() {
-          _seriesInfo = info;
-          _isLoading = false;
-        });
+      } else {
+        // Handle null case
+        if (mounted) {
+          setState(() => _isLoading = false);
+        }
       }
     } catch (e) {
       if (mounted) {
