@@ -21,6 +21,7 @@ class _HomeScreenState extends State<HomeScreen> {
   List<SeriesModel> _series = [];
   List<VodModel> _recentMovies = [];
   List<SeriesModel> _trendingSeries = [];
+  List<dynamic> _continueWatching = []; // Can involve movies or series
 
   // Featured content (random movie or series)
   dynamic _featuredContent; // Can be VodModel or SeriesModel
@@ -107,6 +108,12 @@ class _HomeScreenState extends State<HomeScreen> {
 
   int _getRowIndex(String rowTitle) {
     int index = 0;
+
+    // Continue Watching first
+    if (_continueWatching.isNotEmpty && rowTitle == 'Continue Watching')
+      return index;
+    if (_continueWatching.isNotEmpty) index++;
+
     if (_liveChannels.isNotEmpty && rowTitle == 'Live TV Channels')
       return index;
     if (_liveChannels.isNotEmpty) index++;
@@ -123,6 +130,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
   List<String> _getRowTitles() {
     final titles = <String>[];
+    if (_continueWatching.isNotEmpty) titles.add('Continue Watching');
     if (_liveChannels.isNotEmpty) titles.add('Live TV Channels');
     if (_movies.isNotEmpty) titles.add('Popular Movies');
     if (_trendingSeries.isNotEmpty) titles.add('Trending Series');
@@ -726,6 +734,7 @@ class _HomeScreenState extends State<HomeScreen> {
       if (cachedChannels != null ||
           cachedMovies != null ||
           cachedSeries != null) {
+        if (!mounted) return;
         setState(() {
           if (cachedChannels != null) {
             _liveChannels = cachedChannels
@@ -771,6 +780,15 @@ class _HomeScreenState extends State<HomeScreen> {
             // Select random featured content
             _selectRandomFeatured();
           }
+
+          // Load Continue Watching
+          StorageHelper.getContinueWatching().then((list) {
+            if (mounted) {
+              setState(() {
+                _continueWatching = list;
+              });
+            }
+          });
 
           _isLoading = false;
         });
@@ -1321,6 +1339,19 @@ class _HomeScreenState extends State<HomeScreen> {
             tooltip: 'Refresh',
           ),
 
+          const SizedBox(width: 8),
+
+          // Settings Button (New)
+          IconButton(
+            onPressed: () => Get.toNamed('/settings'),
+            icon: Icon(
+              FontAwesomeIcons.gear,
+              color: Colors.white,
+              size: isPhone ? 18 : 20,
+            ),
+            tooltip: 'Settings',
+          ),
+
           SizedBox(width: isPhone ? 8 : 20),
 
           // User Profile
@@ -1424,6 +1455,19 @@ class _HomeScreenState extends State<HomeScreen> {
           _buildHeroBanner(isPhone: isPhone),
 
           SizedBox(height: isPhone ? 24 : 40),
+
+          // Continue Watching Row (First)
+          if (_continueWatching.isNotEmpty) ...[
+            _buildContentRow(
+              'Continue Watching',
+              _continueWatching,
+              isPhone: isPhone,
+              isSeries: false, // Mixed content
+              isContinueWatching: true,
+              rowKey: _getRowKey('Continue Watching'),
+            ),
+            SizedBox(height: isPhone ? 24 : 40),
+          ],
 
           // Live TV Channels
           if (_liveChannels.isNotEmpty)
@@ -1909,8 +1953,14 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  Widget _buildContentRow(String title, List<Map<String, dynamic>> items,
-      {required bool isPhone, GlobalKey? rowKey}) {
+  Widget _buildContentRow(
+    String title,
+    List<dynamic> items, {
+    required bool isPhone,
+    bool isSeries = false,
+    bool isContinueWatching = false,
+    GlobalKey? rowKey,
+  }) {
     return Column(
       key: rowKey,
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -1928,27 +1978,28 @@ class _HomeScreenState extends State<HomeScreen> {
                 ),
               ),
               const Spacer(),
-              TextButton.icon(
-                onPressed: () {
-                  // Navigate to appropriate section
-                  if (title.toLowerCase().contains('live')) {
-                    Get.toNamed('/live-tv');
-                  } else if (title.toLowerCase().contains('movie')) {
-                    Get.toNamed('/movies');
-                  } else if (title.toLowerCase().contains('series')) {
-                    Get.toNamed('/series');
-                  }
-                },
-                icon: Text('See All',
-                    style: TextStyle(fontSize: isPhone ? 12 : 14)),
-                label: Icon(
-                  FontAwesomeIcons.chevronRight,
-                  size: isPhone ? 10 : 12,
+              if (!isContinueWatching)
+                TextButton.icon(
+                  onPressed: () {
+                    // Navigate to appropriate section
+                    if (title.toLowerCase().contains('live')) {
+                      Get.toNamed('/live-tv');
+                    } else if (title.toLowerCase().contains('movie')) {
+                      Get.toNamed('/movies');
+                    } else if (title.toLowerCase().contains('series')) {
+                      Get.toNamed('/series');
+                    }
+                  },
+                  icon: Text('See All',
+                      style: TextStyle(fontSize: isPhone ? 12 : 14)),
+                  label: Icon(
+                    FontAwesomeIcons.chevronRight,
+                    size: isPhone ? 10 : 12,
+                  ),
+                  style: TextButton.styleFrom(
+                    foregroundColor: AppTheme.primaryGreen,
+                  ),
                 ),
-                style: TextButton.styleFrom(
-                  foregroundColor: AppTheme.primaryGreen,
-                ),
-              ),
             ],
           ),
         ),

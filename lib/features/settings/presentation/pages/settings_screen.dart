@@ -32,18 +32,18 @@ class _SettingsScreenState extends State<SettingsScreen> {
   bool _isLoadingMaxConnections = false;
   bool _parentalControlEnabled = false;
   bool _hasParentalPin = false;
-  
+
   // Subtitle settings
   int _subtitleColor = 0xFFFFFFFF;
   double _subtitleSize = 24.0;
-  
+
   // Remote control navigation
   final FocusNode _keyboardFocusNode = FocusNode();
   final ScrollController _scrollController = ScrollController();
   int _focusedGridIndex = 0;
   bool _isBackButtonFocused = false;
   static const int _gridRows = 5; // Updated to 5 rows to accommodate 13 items
-  
+
   int _getGridColumns(BuildContext context) {
     return ResponsiveHelper.getGridColumns(
       context,
@@ -53,7 +53,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
       tv: 5,
     );
   }
-  
+
   int _getTotalGridItems(BuildContext context) {
     return _getGridColumns(context) * _gridRows;
   }
@@ -70,7 +70,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
   void _loadParentalControlState() {
     setState(() {
       _parentalControlEnabled = StorageHelper.getParentalControl();
-      _hasParentalPin = StorageHelper.getParentalPin() != null && StorageHelper.getParentalPin()!.isNotEmpty;
+      _hasParentalPin = StorageHelper.getParentalPin() != null &&
+          StorageHelper.getParentalPin()!.isNotEmpty;
     });
   }
 
@@ -80,14 +81,14 @@ class _SettingsScreenState extends State<SettingsScreen> {
       _subtitleSize = StorageHelper.getSubtitleSize();
     });
   }
-  
+
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
     // Set orientation after dependencies are available
     _setOrientation();
   }
-  
+
   void _setOrientation() {
     // On Linux desktop, don't force orientation - allow all orientations
     if (Platform.isLinux) {
@@ -99,11 +100,11 @@ class _SettingsScreenState extends State<SettingsScreen> {
       ]);
       return;
     }
-    
+
     final mediaQuery = MediaQuery.of(context);
     final shortestSide = mediaQuery.size.shortestSide;
     final isPhone = shortestSide < 600;
-    
+
     if (isPhone) {
       // Force portrait on phones
       SystemChrome.setPreferredOrientations([
@@ -118,11 +119,11 @@ class _SettingsScreenState extends State<SettingsScreen> {
       ]);
     }
   }
-  
+
   bool _isPhone(BuildContext context) {
     return ResponsiveHelper.isPhone(context);
   }
-  
+
   @override
   void dispose() {
     _keyboardFocusNode.dispose();
@@ -136,31 +137,34 @@ class _SettingsScreenState extends State<SettingsScreen> {
     ]);
     super.dispose();
   }
-  
+
   // Remote control navigation
   void _handleRemoteNavigation(RawKeyEvent event) {
     if (event is! RawKeyDownEvent) return;
-    
+
     final key = event.logicalKey;
-    
+
     if (_isBackButtonFocused) {
-      if (key == LogicalKeyboardKey.select || key == LogicalKeyboardKey.enter || key == LogicalKeyboardKey.arrowRight) {
+      if (key == LogicalKeyboardKey.select ||
+          key == LogicalKeyboardKey.enter ||
+          key == LogicalKeyboardKey.arrowRight) {
         Get.back();
       } else if (key == LogicalKeyboardKey.arrowDown) {
         setState(() {
           _isBackButtonFocused = false;
           _focusedGridIndex = 0;
         });
-      } else if (key == LogicalKeyboardKey.escape || key == LogicalKeyboardKey.goBack) {
+      } else if (key == LogicalKeyboardKey.escape ||
+          key == LogicalKeyboardKey.goBack) {
         Get.back();
       }
       return;
     }
-    
+
     // Navigation through grid items
     final columns = _getGridColumns(context);
     final totalItems = _getTotalGridItems(context);
-    
+
     if (key == LogicalKeyboardKey.arrowUp) {
       if (_focusedGridIndex < columns) {
         setState(() {
@@ -170,14 +174,16 @@ class _SettingsScreenState extends State<SettingsScreen> {
         setState(() {
           final columns = _getGridColumns(context);
           final totalItems = _getTotalGridItems(context);
-          _focusedGridIndex = (_focusedGridIndex - columns).clamp(0, totalItems - 1);
+          _focusedGridIndex =
+              (_focusedGridIndex - columns).clamp(0, totalItems - 1);
         });
       }
     } else if (key == LogicalKeyboardKey.arrowDown) {
       setState(() {
         final columns = _getGridColumns(context);
         final totalItems = _getTotalGridItems(context);
-        _focusedGridIndex = (_focusedGridIndex + columns).clamp(0, totalItems - 1);
+        _focusedGridIndex =
+            (_focusedGridIndex + columns).clamp(0, totalItems - 1);
       });
     } else if (key == LogicalKeyboardKey.arrowLeft) {
       final columns = _getGridColumns(context);
@@ -189,21 +195,24 @@ class _SettingsScreenState extends State<SettingsScreen> {
     } else if (key == LogicalKeyboardKey.arrowRight) {
       final columns = _getGridColumns(context);
       final totalItems = _getTotalGridItems(context);
-      if (_focusedGridIndex % columns < columns - 1 && _focusedGridIndex < totalItems - 1) {
+      if (_focusedGridIndex % columns < columns - 1 &&
+          _focusedGridIndex < totalItems - 1) {
         setState(() {
           _focusedGridIndex = _focusedGridIndex + 1;
-      });
+        });
       }
-    } else if (key == LogicalKeyboardKey.select || key == LogicalKeyboardKey.enter) {
+    } else if (key == LogicalKeyboardKey.select ||
+        key == LogicalKeyboardKey.enter) {
       final items = _getSettingsItems();
       if (_focusedGridIndex < items.length) {
         items[_focusedGridIndex].action();
       }
-    } else if (key == LogicalKeyboardKey.escape || key == LogicalKeyboardKey.goBack) {
+    } else if (key == LogicalKeyboardKey.escape ||
+        key == LogicalKeyboardKey.goBack) {
       Get.back();
     }
   }
-  
+
   void _handleButtonAction(int index) {
     switch (index) {
       case 0:
@@ -220,7 +229,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
         break;
     }
   }
-  
 
   void _loadUserInfo() {
     setState(() {
@@ -230,12 +238,12 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
   Future<void> _loadAccountInfo() async {
     if (_activeProfile == null) return;
-    
+
     setState(() {
       _isLoadingExpireDate = true;
       _isLoadingMaxConnections = true;
     });
-    
+
     try {
       final apiService = ApiService();
       final accountInfo = await apiService.authenticate(
@@ -243,11 +251,11 @@ class _SettingsScreenState extends State<SettingsScreen> {
         username: _activeProfile!.username,
         password: _activeProfile!.password,
       );
-      
+
       // Extract expiration date from account info
       // Check both top-level and nested user_info
       String? expireDateStr;
-      
+
       // Check top-level fields
       expireDateStr = _extractField(accountInfo, [
         'expires_at',
@@ -261,7 +269,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
         'expiration',
         'valid_to',
       ]);
-      
+
       // Check nested user_info if available
       if (expireDateStr == null && accountInfo['user_info'] != null) {
         final userInfo = accountInfo['user_info'] as Map<String, dynamic>?;
@@ -277,10 +285,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
           ]);
         }
       }
-      
+
       // Extract max connections from account info
       String? maxConnectionsStr;
-      
+
       // Check top-level fields
       maxConnectionsStr = _extractField(accountInfo, [
         'max_connections',
@@ -292,7 +300,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
         'num_connections',
         'allowed_connections',
       ]);
-      
+
       // Check nested user_info if available
       if (maxConnectionsStr == null && accountInfo['user_info'] != null) {
         final userInfo = accountInfo['user_info'] as Map<String, dynamic>?;
@@ -307,7 +315,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           ]);
         }
       }
-      
+
       setState(() {
         _expireDate = _formatExpireDate(expireDateStr);
         _isLoadingExpireDate = false;
@@ -328,7 +336,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
     for (var fieldName in fieldNames) {
       if (data[fieldName] != null) {
         final value = data[fieldName];
-        if (value != null && value.toString().isNotEmpty && value.toString() != 'null' && value.toString() != '0') {
+        if (value != null &&
+            value.toString().isNotEmpty &&
+            value.toString() != 'null' &&
+            value.toString() != '0') {
           return value.toString();
         }
       }
@@ -337,10 +348,13 @@ class _SettingsScreenState extends State<SettingsScreen> {
   }
 
   String _formatMaxConnections(String? maxConnStr) {
-    if (maxConnStr == null || maxConnStr.isEmpty || maxConnStr == '0' || maxConnStr == 'null') {
+    if (maxConnStr == null ||
+        maxConnStr.isEmpty ||
+        maxConnStr == '0' ||
+        maxConnStr == 'null') {
       return 'Not available';
     }
-    
+
     try {
       final maxConn = int.tryParse(maxConnStr);
       if (maxConn != null && maxConn > 0) {
@@ -353,10 +367,14 @@ class _SettingsScreenState extends State<SettingsScreen> {
   }
 
   String _formatExpireDate(String? dateStr) {
-    if (dateStr == null || dateStr.isEmpty || dateStr == '0' || dateStr == 'null' || dateStr == 'null') {
+    if (dateStr == null ||
+        dateStr.isEmpty ||
+        dateStr == '0' ||
+        dateStr == 'null' ||
+        dateStr == 'null') {
       return 'Not available';
     }
-    
+
     try {
       // Try parsing as Unix timestamp (seconds since epoch)
       final timestamp = int.tryParse(dateStr);
@@ -370,29 +388,29 @@ class _SettingsScreenState extends State<SettingsScreen> {
           // Likely milliseconds
           date = DateTime.fromMillisecondsSinceEpoch(timestamp);
         }
-        
+
         // Check if date is valid (not year 1970 which would indicate invalid timestamp)
         if (date.year > 1970) {
           return '${date.day.toString().padLeft(2, '0')}/${date.month.toString().padLeft(2, '0')}/${date.year}';
         }
       }
-      
+
       // Try parsing as ISO date string (YYYY-MM-DD or similar)
       if (dateStr.contains('-') || dateStr.contains('/')) {
         final date = DateTime.parse(dateStr);
         return '${date.day.toString().padLeft(2, '0')}/${date.month.toString().padLeft(2, '0')}/${date.year}';
       }
-      
+
       // If it's a numeric string that failed timestamp parsing, return as is
       if (RegExp(r'^\d+$').hasMatch(dateStr)) {
         return 'Not available';
       }
-      
+
       // Return formatted string if it looks like a date
       if (dateStr.length >= 8) {
         return dateStr.substring(0, dateStr.length > 10 ? 10 : dateStr.length);
       }
-      
+
       return dateStr;
     } catch (e) {
       // If parsing fails, return as is or formatted string
@@ -408,7 +426,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
     try {
       final apiService = ApiService();
-      
+
       // Refresh all content in parallel
       await Future.wait([
         apiService.getLiveStreams().then((channels) async {
@@ -462,7 +480,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
         // For example: Remove ads for 1 hour, unlock premium features, etc.
         final premiumUntil = DateTime.now().add(const Duration(hours: 1));
         StorageHelper.savePremiumUntil(premiumUntil);
-        
+
         _showSnackBar(
           title: 'Premium Unlocked!',
           message: 'You have premium features for 1 hour!',
@@ -532,6 +550,70 @@ class _SettingsScreenState extends State<SettingsScreen> {
     );
   }
 
+  Future<void> _clearCache() async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        backgroundColor: AppTheme.surfaceDark,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+        title: const Text(
+          'Clear Cache',
+          style: TextStyle(
+            color: Colors.white,
+            fontWeight: FontWeight.bold,
+          ),
+        ),
+        content: Text(
+          'This will clear all downloaded content lists (Channels, Movies, Series). You will need to reload them. Your login will be kept.\n\nContinue?',
+          style: TextStyle(
+            color: Colors.white.withValues(alpha: 0.9),
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: Text(
+              'Cancel',
+              style: TextStyle(
+                color: Colors.white.withValues(alpha: 0.7),
+              ),
+            ),
+          ),
+          ElevatedButton(
+            onPressed: () => Navigator.pop(context, true),
+            style: ElevatedButton.styleFrom(
+              backgroundColor: Colors.redAccent,
+            ),
+            child: const Text(
+              'Clear',
+              style: TextStyle(color: Colors.white),
+            ),
+          ),
+        ],
+      ),
+    );
+
+    if (confirmed == true) {
+      setState(() => _isRefreshing = true);
+      try {
+        await StorageHelper.clearContentCache();
+        _showSnackBar(
+          title: 'Cache Cleared',
+          message: 'All content cache has been cleared.',
+          contentType: ContentType.success,
+        );
+      } catch (e) {
+        _showSnackBar(
+          title: 'Error',
+          message: 'Failed to clear cache.',
+          contentType: ContentType.failure,
+        );
+      } finally {
+        setState(() => _isRefreshing = false);
+      }
+    }
+  }
+
   void _showSnackBar({
     required String title,
     required String message,
@@ -581,7 +663,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
             children: [
               // Animated background
               _buildAnimatedBackground(),
-              
+
               SafeArea(
                 child: Column(
                   children: [
@@ -626,13 +708,13 @@ class _SettingsScreenState extends State<SettingsScreen> {
         children: [
           Container(
             decoration: BoxDecoration(
-              color: _isBackButtonFocused 
+              color: _isBackButtonFocused
                   ? AppTheme.primaryGreen.withValues(alpha: 0.3)
                   : Colors.white.withValues(alpha: 0.1),
               borderRadius: BorderRadius.circular(isPhone ? 8 : 10),
               border: Border.all(
-                color: _isBackButtonFocused 
-                    ? AppTheme.primaryGreen 
+                color: _isBackButtonFocused
+                    ? AppTheme.primaryGreen
                     : Colors.white.withValues(alpha: 0.2),
                 width: _isBackButtonFocused ? 2.0 : 1.0,
               ),
@@ -649,9 +731,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
             child: IconButton(
               icon: Icon(
                 FontAwesomeIcons.arrowLeft,
-                color: _isBackButtonFocused 
-                    ? AppTheme.primaryGreen 
-                    : Colors.white,
+                color:
+                    _isBackButtonFocused ? AppTheme.primaryGreen : Colors.white,
                 size: isPhone ? 18 : 22,
               ),
               onPressed: () => Get.back(),
@@ -678,8 +759,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
     final columns = _getGridColumns(context);
     final totalItems = _getTotalGridItems(context);
     final padding = ResponsiveHelper.getPadding(context);
-    final spacing = ResponsiveHelper.getSpacing(context, phone: 8.0, tablet: 10.0, laptop: 12.0, tv: 16.0);
-    
+    final spacing = ResponsiveHelper.getSpacing(context,
+        phone: 8.0, tablet: 10.0, laptop: 12.0, tv: 16.0);
+
     return Padding(
       padding: padding,
       child: GridView.builder(
@@ -699,7 +781,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
         itemBuilder: (context, index) {
           if (index < settingsItems.length) {
             final item = settingsItems[index];
-            final isFocused = !_isBackButtonFocused && _focusedGridIndex == index;
+            final isFocused =
+                !_isBackButtonFocused && _focusedGridIndex == index;
             return _buildSettingsGridItem(
               item: item,
               isFocused: isFocused,
@@ -787,7 +870,12 @@ class _SettingsScreenState extends State<SettingsScreen> {
         color: Colors.blueAccent,
         action: () => _showNetworkTools(),
       ),
-      
+      SettingsGridItem(
+        title: 'Clear Cache',
+        icon: FontAwesomeIcons.broom,
+        color: Colors.pink,
+        action: () => _clearCache(),
+      ),
       SettingsGridItem(
         title: 'Logout',
         icon: FontAwesomeIcons.rightFromBracket,
@@ -819,9 +907,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           ),
           borderRadius: BorderRadius.circular(isPhone ? 12 : 16),
           border: Border.all(
-            color: isFocused 
-                ? item.color 
-                : Colors.white.withValues(alpha: 0.1),
+            color: isFocused ? item.color : Colors.white.withValues(alpha: 0.1),
             width: isFocused ? 2.5 : 1,
           ),
           boxShadow: isFocused
@@ -844,7 +930,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           borderRadius: BorderRadius.circular(isPhone ? 12 : 16),
           child: BackdropFilter(
             filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
-              child: Container(
+            child: Container(
               padding: EdgeInsets.symmetric(
                 horizontal: isPhone ? 12 : 16,
                 vertical: isPhone ? 10 : 14,
@@ -920,7 +1006,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
         actions: [
           TextButton(
             onPressed: () => Navigator.of(context).pop(),
-            child: Text('Close', style: TextStyle(color: AppTheme.primaryGreen)),
+            child:
+                Text('Close', style: TextStyle(color: AppTheme.primaryGreen)),
           ),
         ],
       ),
@@ -946,7 +1033,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
         actions: [
           TextButton(
             onPressed: () => Navigator.of(context).pop(),
-            child: Text('Close', style: TextStyle(color: AppTheme.primaryGreen)),
+            child:
+                Text('Close', style: TextStyle(color: AppTheme.primaryGreen)),
           ),
         ],
       ),
@@ -972,7 +1060,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
         actions: [
           TextButton(
             onPressed: () => Navigator.of(context).pop(),
-            child: Text('Close', style: TextStyle(color: AppTheme.primaryGreen)),
+            child:
+                Text('Close', style: TextStyle(color: AppTheme.primaryGreen)),
           ),
         ],
       ),
@@ -982,7 +1071,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
   void _showVideoQualitySettings() {
     final isPhone = _isPhone(context);
     final currentQuality = StorageHelper.getVideoQuality();
-    
+
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
@@ -1023,7 +1112,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
         actions: [
           TextButton(
             onPressed: () => Navigator.of(context).pop(),
-            child: Text('Cancel', style: TextStyle(color: Colors.white.withValues(alpha: 0.7))),
+            child: Text('Cancel',
+                style: TextStyle(color: Colors.white.withValues(alpha: 0.7))),
           ),
         ],
       ),
@@ -1033,7 +1123,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
   void _showLanguageSettings() {
     final isPhone = _isPhone(context);
     final currentLanguage = StorageHelper.getLanguage();
-    
+
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
@@ -1058,14 +1148,18 @@ class _SettingsScreenState extends State<SettingsScreen> {
               leading: Container(
                 padding: EdgeInsets.all(8),
                 decoration: BoxDecoration(
-                  color: isSelected 
+                  color: isSelected
                       ? AppTheme.primaryGreen.withValues(alpha: 0.2)
                       : Colors.white.withValues(alpha: 0.1),
                   borderRadius: BorderRadius.circular(8),
                 ),
                 child: Icon(
-                  isSelected ? FontAwesomeIcons.check : FontAwesomeIcons.circleDot,
-                  color: isSelected ? AppTheme.primaryGreen : Colors.white.withValues(alpha: 0.5),
+                  isSelected
+                      ? FontAwesomeIcons.check
+                      : FontAwesomeIcons.circleDot,
+                  color: isSelected
+                      ? AppTheme.primaryGreen
+                      : Colors.white.withValues(alpha: 0.5),
                   size: 16,
                 ),
               ),
@@ -1077,7 +1171,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 ),
               ),
               trailing: isSelected
-                  ? Icon(FontAwesomeIcons.check, color: AppTheme.primaryGreen, size: 20)
+                  ? Icon(FontAwesomeIcons.check,
+                      color: AppTheme.primaryGreen, size: 20)
                   : null,
               selected: isSelected,
               selectedTileColor: AppTheme.primaryGreen.withValues(alpha: 0.1),
@@ -1098,7 +1193,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
         actions: [
           TextButton(
             onPressed: () => Navigator.of(context).pop(),
-            child: Text('Cancel', style: TextStyle(color: Colors.white.withValues(alpha: 0.7))),
+            child: Text('Cancel',
+                style: TextStyle(color: Colors.white.withValues(alpha: 0.7))),
           ),
         ],
       ),
@@ -1119,11 +1215,11 @@ class _SettingsScreenState extends State<SettingsScreen> {
     final hardwareAccel = StorageHelper.getHardwareAcceleration();
     final minBuffer = StorageHelper.getMinBufferDuration();
     final maxBuffer = StorageHelper.getMaxBufferDuration();
-    
+
     bool tempHardwareAccel = hardwareAccel;
     int tempMinBuffer = minBuffer;
     int tempMaxBuffer = maxBuffer;
-    
+
     showDialog(
       context: context,
       builder: (context) => StatefulBuilder(
@@ -1173,13 +1269,14 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     ),
                     Switch(
                       value: tempHardwareAccel,
-                      onChanged: (value) => setDialogState(() => tempHardwareAccel = value),
+                      onChanged: (value) =>
+                          setDialogState(() => tempHardwareAccel = value),
                       activeColor: AppTheme.primaryGreen,
                     ),
                   ],
                 ),
                 SizedBox(height: isPhone ? 20 : 24),
-                
+
                 // Min Buffer Duration
                 Text(
                   'Min Buffer Duration',
@@ -1210,17 +1307,24 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   divisions: 9,
                   activeColor: AppTheme.primaryGreen,
                   inactiveColor: Colors.white.withValues(alpha: 0.3),
-                  onChanged: (value) => setDialogState(() => tempMinBuffer = value.toInt()),
+                  onChanged: (value) =>
+                      setDialogState(() => tempMinBuffer = value.toInt()),
                 ),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Text('1s', style: TextStyle(color: Colors.white.withValues(alpha: 0.6), fontSize: 11)),
-                    Text('10s', style: TextStyle(color: Colors.white.withValues(alpha: 0.6), fontSize: 11)),
+                    Text('1s',
+                        style: TextStyle(
+                            color: Colors.white.withValues(alpha: 0.6),
+                            fontSize: 11)),
+                    Text('10s',
+                        style: TextStyle(
+                            color: Colors.white.withValues(alpha: 0.6),
+                            fontSize: 11)),
                   ],
                 ),
                 SizedBox(height: isPhone ? 20 : 24),
-                
+
                 // Max Buffer Duration
                 Text(
                   'Max Buffer Duration',
@@ -1251,13 +1355,20 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   divisions: 50,
                   activeColor: AppTheme.primaryGreen,
                   inactiveColor: Colors.white.withValues(alpha: 0.3),
-                  onChanged: (value) => setDialogState(() => tempMaxBuffer = value.toInt()),
+                  onChanged: (value) =>
+                      setDialogState(() => tempMaxBuffer = value.toInt()),
                 ),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Text('10s', style: TextStyle(color: Colors.white.withValues(alpha: 0.6), fontSize: 11)),
-                    Text('60s', style: TextStyle(color: Colors.white.withValues(alpha: 0.6), fontSize: 11)),
+                    Text('10s',
+                        style: TextStyle(
+                            color: Colors.white.withValues(alpha: 0.6),
+                            fontSize: 11)),
+                    Text('60s',
+                        style: TextStyle(
+                            color: Colors.white.withValues(alpha: 0.6),
+                            fontSize: 11)),
                   ],
                 ),
               ],
@@ -1266,7 +1377,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
           actions: [
             TextButton(
               onPressed: () => Navigator.of(context).pop(),
-              child: Text('Cancel', style: TextStyle(color: Colors.white.withValues(alpha: 0.7))),
+              child: Text('Cancel',
+                  style: TextStyle(color: Colors.white.withValues(alpha: 0.7))),
             ),
             ElevatedButton(
               onPressed: () {
@@ -1376,7 +1488,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 ),
               ),
               SizedBox(height: isPhone ? 10 : 12),
-              
+
               // Name
               Text(
                 _activeProfile!.displayName,
@@ -1390,7 +1502,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 overflow: TextOverflow.ellipsis,
               ),
               SizedBox(height: isPhone ? 12 : 16),
-              
+
               // Info Rows
               _buildInfoRow(
                 icon: FontAwesomeIcons.user,
@@ -1399,7 +1511,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 isPhone: isPhone,
               ),
               SizedBox(height: isPhone ? 10 : 12),
-              
+
               // Password
               _buildInfoRow(
                 icon: FontAwesomeIcons.lock,
@@ -1408,7 +1520,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 isPhone: isPhone,
               ),
               SizedBox(height: isPhone ? 10 : 12),
-              
+
               // Login Type
               _buildInfoRow(
                 icon: FontAwesomeIcons.key,
@@ -1486,7 +1598,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 ],
               ),
               SizedBox(height: isPhone ? 12 : 16),
-              
+
               // Info Rows
               _buildSubscriptionInfoRow(
                 icon: FontAwesomeIcons.circleCheck,
@@ -1496,21 +1608,23 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 isPhone: isPhone,
               ),
               SizedBox(height: isPhone ? 10 : 12),
-              
+
               // Expire Date
               _buildSubscriptionInfoRow(
                 icon: FontAwesomeIcons.calendarDays,
                 label: 'Expire Date',
-                value: _isLoadingExpireDate 
-                    ? 'Loading...' 
+                value: _isLoadingExpireDate
+                    ? 'Loading...'
                     : (_expireDate ?? 'Not available'),
-                color: _isLoadingExpireDate || _expireDate == null || _expireDate == 'Not available'
+                color: _isLoadingExpireDate ||
+                        _expireDate == null ||
+                        _expireDate == 'Not available'
                     ? Colors.white.withValues(alpha: 0.7)
                     : (_isExpired() ? Colors.redAccent : AppTheme.primaryGreen),
                 isPhone: isPhone,
               ),
               SizedBox(height: isPhone ? 10 : 12),
-              
+
               // Server Status
               _buildSubscriptionInfoRow(
                 icon: FontAwesomeIcons.server,
@@ -1520,15 +1634,17 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 isPhone: isPhone,
               ),
               SizedBox(height: isPhone ? 10 : 12),
-              
+
               // Max Connections
               _buildSubscriptionInfoRow(
                 icon: FontAwesomeIcons.users,
                 label: 'Max Connections',
-                value: _isLoadingMaxConnections 
-                    ? 'Loading...' 
+                value: _isLoadingMaxConnections
+                    ? 'Loading...'
                     : (_maxConnections ?? 'Not available'),
-                color: _isLoadingMaxConnections || _maxConnections == null || _maxConnections == 'Not available'
+                color: _isLoadingMaxConnections ||
+                        _maxConnections == null ||
+                        _maxConnections == 'Not available'
                     ? Colors.white.withValues(alpha: 0.7)
                     : Colors.white,
                 isPhone: isPhone,
@@ -1646,7 +1762,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
+            children: [
               // Header
               Row(
                 children: [
@@ -1658,7 +1774,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     ),
                     child: Icon(
                       FontAwesomeIcons.shield,
-          color: AppTheme.primaryGreen,
+                      color: AppTheme.primaryGreen,
                       size: isPhone ? 18 : 22,
                     ),
                   ),
@@ -1687,9 +1803,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     ),
                   ),
                 ],
-        ),
+              ),
               SizedBox(height: isPhone ? 16 : 20),
-        
+
               // Enable/Disable Toggle
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -1734,7 +1850,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 ],
               ),
               SizedBox(height: isPhone ? 16 : 20),
-              
+
               // PIN Management
               if (_hasParentalPin) ...[
                 Divider(color: Colors.white.withValues(alpha: 0.1)),
@@ -1746,7 +1862,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       children: [
                         Icon(
                           FontAwesomeIcons.lock,
-          color: AppTheme.primaryGreen,
+                          color: AppTheme.primaryGreen,
                           size: isPhone ? 16 : 18,
                         ),
                         SizedBox(width: isPhone ? 8 : 12),
@@ -1777,7 +1893,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 ),
               ] else ...[
                 Divider(color: Colors.white.withValues(alpha: 0.1)),
-        SizedBox(height: isPhone ? 12 : 16),
+                SizedBox(height: isPhone ? 12 : 16),
                 ElevatedButton.icon(
                   onPressed: _showSetPinDialog,
                   icon: Icon(
@@ -1837,7 +1953,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     ),
                     child: Icon(
                       FontAwesomeIcons.closedCaptioning,
-          color: AppTheme.primaryGreen,
+                      color: AppTheme.primaryGreen,
                       size: isPhone ? 18 : 22,
                     ),
                   ),
@@ -1868,7 +1984,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 ],
               ),
               SizedBox(height: isPhone ? 16 : 20),
-              
+
               // Current Settings Display
               Container(
                 padding: EdgeInsets.all(isPhone ? 12 : 16),
@@ -1944,7 +2060,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 ),
               ),
               SizedBox(height: isPhone ? 16 : 20),
-              
+
               // Configure Button
               SizedBox(
                 width: double.infinity,
@@ -2008,7 +2124,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
     final isPhone = MediaQuery.of(context).size.shortestSide < 600;
     int tempColor = _subtitleColor;
     double tempSize = _subtitleSize;
-    
+
     await showDialog(
       context: context,
       barrierColor: Colors.black.withValues(alpha: 0.8),
@@ -2061,7 +2177,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       label: 'White',
                       isSelected: tempColor == 0xFFFFFFFF,
                       onTap: () => setDialogState(() => tempColor = 0xFFFFFFFF),
-          isPhone: isPhone,
+                      isPhone: isPhone,
                     ),
                     _buildSubtitleColorOption(
                       color: 0xFFFF0000,
@@ -2115,7 +2231,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   ],
                 ),
                 SizedBox(height: isPhone ? 24 : 32),
-                
+
                 // Subtitle Size
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -2137,8 +2253,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       ),
                     ),
                   ],
-        ),
-        SizedBox(height: isPhone ? 12 : 16),
+                ),
+                SizedBox(height: isPhone ? 12 : 16),
                 Slider(
                   value: tempSize,
                   min: 12.0,
@@ -2240,7 +2356,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
           color: AppTheme.surfaceDark,
           borderRadius: BorderRadius.circular(8),
           border: Border.all(
-            color: isSelected ? AppTheme.primaryGreen : Colors.white.withValues(alpha: 0.2),
+            color: isSelected
+                ? AppTheme.primaryGreen
+                : Colors.white.withValues(alpha: 0.2),
             width: isSelected ? 2 : 1,
           ),
         ),
@@ -2263,7 +2381,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
             Text(
               label,
               style: TextStyle(
-                color: isSelected ? AppTheme.primaryGreen : Colors.white.withValues(alpha: 0.7),
+                color: isSelected
+                    ? AppTheme.primaryGreen
+                    : Colors.white.withValues(alpha: 0.7),
                 fontSize: isPhone ? 10 : 11,
                 fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
               ),
@@ -2290,7 +2410,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
     });
 
     _showSnackBar(
-      title: enabled ? 'Parental Controls Enabled' : 'Parental Controls Disabled',
+      title:
+          enabled ? 'Parental Controls Enabled' : 'Parental Controls Disabled',
       message: enabled
           ? 'Content is now protected with a PIN.'
           : 'Content is no longer protected.',
@@ -2342,7 +2463,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
     }
   }
 
-
   Widget _buildActionButton({
     required IconData icon,
     required String title,
@@ -2362,14 +2482,12 @@ class _SettingsScreenState extends State<SettingsScreen> {
             color: AppTheme.surfaceDark.withValues(alpha: 0.9),
             borderRadius: BorderRadius.circular(isPhone ? 12 : 16),
             border: Border.all(
-              color: isFocused 
-                  ? color 
-                  : color.withValues(alpha: 0.3),
+              color: isFocused ? color : color.withValues(alpha: 0.3),
               width: isFocused ? 3.0 : 1.5,
             ),
             boxShadow: [
               BoxShadow(
-                color: isFocused 
+                color: isFocused
                     ? color.withValues(alpha: 0.5)
                     : color.withValues(alpha: 0.2),
                 blurRadius: isFocused ? 25 : 20,
@@ -2390,14 +2508,13 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     Container(
                       padding: EdgeInsets.all(isPhone ? 10 : 14),
                       decoration: BoxDecoration(
-                        color: isFocused 
+                        color: isFocused
                             ? color.withValues(alpha: 0.25)
                             : color.withValues(alpha: 0.15),
                         borderRadius: BorderRadius.circular(isPhone ? 10 : 12),
                         border: Border.all(
-                          color: isFocused 
-                              ? color 
-                              : color.withValues(alpha: 0.4),
+                          color:
+                              isFocused ? color : color.withValues(alpha: 0.4),
                           width: isFocused ? 2.5 : 2,
                         ),
                       ),
@@ -2413,9 +2530,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                           : Icon(
                               icon,
                               size: isPhone ? 18 : 22,
-                              color: isFocused 
-                                  ? color 
-                                  : color,
+                              color: isFocused ? color : color,
                             ),
                     ),
                     SizedBox(width: isPhone ? 12 : 16),
@@ -2426,9 +2541,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                           Text(
                             title,
                             style: TextStyle(
-                              color: isFocused 
-                                  ? color 
-                                  : Colors.white,
+                              color: isFocused ? color : Colors.white,
                               fontWeight: FontWeight.bold,
                               fontSize: isPhone ? 14 : 18,
                               letterSpacing: 0.3,
@@ -2438,7 +2551,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                           Text(
                             subtitle,
                             style: TextStyle(
-                              color: isFocused 
+                              color: isFocused
                                   ? color.withValues(alpha: 0.8)
                                   : Colors.white.withValues(alpha: 0.7),
                               fontSize: isPhone ? 12 : 15,
@@ -2451,8 +2564,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     Icon(
                       FontAwesomeIcons.chevronRight,
                       size: isPhone ? 14 : 18,
-                      color: isFocused 
-                          ? color 
+                      color: isFocused
+                          ? color
                           : Colors.white.withValues(alpha: 0.5),
                     ),
                   ],
@@ -2467,7 +2580,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
   bool _isExpired() {
     if (_expireDate == null || _expireDate == 'Not available') return false;
-    
+
     try {
       // Parse the date string (format: DD/MM/YYYY)
       final parts = _expireDate!.split('/');
@@ -2487,10 +2600,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
   void _showNetworkTools() {
     final isPhone = _isPhone(context);
     final networkMonitor = NetworkMonitor();
-    
+
     // Start monitoring to get current network status
     networkMonitor.startMonitoring();
-    
+
     // State variables for the dialog
     double currentSpeed = networkMonitor.getCurrentSpeed();
     NetworkQuality currentQuality = networkMonitor.getCurrentQuality();
@@ -2498,7 +2611,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
     bool _isRunningTest = false;
     bool _isLoadingInitial = true;
     SpeedTestResult? _lastTestResult;
-    
+
     showDialog(
       context: context,
       builder: (context) => StatefulBuilder(
@@ -2510,7 +2623,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
               final speed = result.downloadSpeed;
               final quality = networkMonitor.getCurrentQuality();
               final recommended = networkMonitor.getRecommendedQuality();
-              
+
               setDialogState(() {
                 currentSpeed = speed;
                 currentQuality = quality;
@@ -2525,167 +2638,176 @@ class _SettingsScreenState extends State<SettingsScreen> {
               });
             });
           }
-          
+
           return AlertDialog(
-          backgroundColor: AppTheme.surfaceDark,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(isPhone ? 16 : 20),
-          ),
-          title: Row(
-            children: [
-              Icon(FontAwesomeIcons.wifi, color: AppTheme.primaryGreen),
-              SizedBox(width: 12),
-              Text('Network Tools', style: TextStyle(color: Colors.white)),
-            ],
-          ),
-          content: SingleChildScrollView(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
+            backgroundColor: AppTheme.surfaceDark,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(isPhone ? 16 : 20),
+            ),
+            title: Row(
               children: [
-                // Current Network Status
-                if (_isLoadingInitial)
-                  Center(
-                    child: Padding(
-                      padding: EdgeInsets.all(20),
-                      child: Column(
-                        children: [
-                          CircularProgressIndicator(color: AppTheme.primaryGreen),
-                          SizedBox(height: 16),
-                          Text(
-                            'Testing network...',
-                            style: TextStyle(
-                              color: Colors.white.withValues(alpha: 0.7),
-                              fontSize: isPhone ? 12 : 14,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  )
-                else ...[
-                  _buildNetworkInfoCard(
-                    'Current Speed',
-                    '${currentSpeed.toStringAsFixed(2)} Mbps',
-                    currentQuality.color,
-                    isPhone: isPhone,
-                  ),
-                  SizedBox(height: isPhone ? 12 : 16),
-                  
-                  _buildNetworkInfoCard(
-                    'Connection Quality',
-                    currentQuality.displayName,
-                    currentQuality.color,
-                    isPhone: isPhone,
-                  ),
-                  SizedBox(height: isPhone ? 12 : 16),
-                  
-                  _buildNetworkInfoCard(
-                    'Recommended Quality',
-                    recommendedQuality,
-                    AppTheme.primaryGreen,
-                    isPhone: isPhone,
-                  ),
-                ],
-                if (!_isLoadingInitial) ...[
-                  SizedBox(height: isPhone ? 16 : 20),
-                  
-                  // Speed Test Button
-                  SizedBox(
-                    width: double.infinity,
-                    child: ElevatedButton.icon(
-                      onPressed: _isRunningTest ? null : () async {
-                        setDialogState(() => _isRunningTest = true);
-                        
-                        final result = await networkMonitor.runSpeedTest();
-                        
-                        // Update current values with test results
-                        final updatedSpeed = result.downloadSpeed;
-                        final updatedQuality = networkMonitor.getCurrentQuality();
-                        final updatedRecommended = networkMonitor.getRecommendedQuality();
-                        
-                        setDialogState(() {
-                          _isRunningTest = false;
-                          _lastTestResult = result;
-                          currentSpeed = updatedSpeed;
-                          currentQuality = updatedQuality;
-                          recommendedQuality = updatedRecommended;
-                        });
-                      },
-                    icon: _isRunningTest
-                        ? SizedBox(
-                            width: 16,
-                            height: 16,
-                            child: CircularProgressIndicator(
-                              strokeWidth: 2,
-                              valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
-                            ),
-                          )
-                        : Icon(FontAwesomeIcons.gaugeHigh),
-                    label: Text(_isRunningTest ? 'Testing...' : 'Run Speed Test'),
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: AppTheme.primaryGreen,
-                      foregroundColor: Colors.white,
-                      padding: EdgeInsets.symmetric(vertical: isPhone ? 12 : 16),
-                    ),
-                    ),
-                  ),
-                ],
-                
-                // Last Test Results
-                if (_lastTestResult != null && !_isLoadingInitial) ...[
-                  SizedBox(height: isPhone ? 16 : 20),
-                  Divider(color: Colors.white.withValues(alpha: 0.2)),
-                  SizedBox(height: isPhone ? 12 : 16),
-                  Text(
-                    'Last Test Results',
-                    style: TextStyle(
-                      color: Colors.white,
-                      fontSize: isPhone ? 14 : 16,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                  SizedBox(height: isPhone ? 12 : 16),
-                  _buildNetworkInfoCard(
-                    'Download Speed',
-                    '${_lastTestResult!.downloadSpeed.toStringAsFixed(2)} Mbps',
-                    Colors.green,
-                    isPhone: isPhone,
-                  ),
-                  SizedBox(height: isPhone ? 8 : 12),
-                  _buildNetworkInfoCard(
-                    'Upload Speed',
-                    '${_lastTestResult!.uploadSpeed.toStringAsFixed(2)} Mbps',
-                    Colors.blue,
-                    isPhone: isPhone,
-                  ),
-                  SizedBox(height: isPhone ? 8 : 12),
-                  _buildNetworkInfoCard(
-                    'Ping',
-                    '${_lastTestResult!.ping.toStringAsFixed(0)} ms',
-                    Colors.orange,
-                    isPhone: isPhone,
-                  ),
-                ],
+                Icon(FontAwesomeIcons.wifi, color: AppTheme.primaryGreen),
+                SizedBox(width: 12),
+                Text('Network Tools', style: TextStyle(color: Colors.white)),
               ],
             ),
-          ),
-          actions: [
-            TextButton(
-              onPressed: () {
-                networkMonitor.stopMonitoring();
-                Navigator.of(context).pop();
-              },
-              child: Text('Close', style: TextStyle(color: AppTheme.primaryGreen)),
+            content: SingleChildScrollView(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  // Current Network Status
+                  if (_isLoadingInitial)
+                    Center(
+                      child: Padding(
+                        padding: EdgeInsets.all(20),
+                        child: Column(
+                          children: [
+                            CircularProgressIndicator(
+                                color: AppTheme.primaryGreen),
+                            SizedBox(height: 16),
+                            Text(
+                              'Testing network...',
+                              style: TextStyle(
+                                color: Colors.white.withValues(alpha: 0.7),
+                                fontSize: isPhone ? 12 : 14,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    )
+                  else ...[
+                    _buildNetworkInfoCard(
+                      'Current Speed',
+                      '${currentSpeed.toStringAsFixed(2)} Mbps',
+                      currentQuality.color,
+                      isPhone: isPhone,
+                    ),
+                    SizedBox(height: isPhone ? 12 : 16),
+                    _buildNetworkInfoCard(
+                      'Connection Quality',
+                      currentQuality.displayName,
+                      currentQuality.color,
+                      isPhone: isPhone,
+                    ),
+                    SizedBox(height: isPhone ? 12 : 16),
+                    _buildNetworkInfoCard(
+                      'Recommended Quality',
+                      recommendedQuality,
+                      AppTheme.primaryGreen,
+                      isPhone: isPhone,
+                    ),
+                  ],
+                  if (!_isLoadingInitial) ...[
+                    SizedBox(height: isPhone ? 16 : 20),
+
+                    // Speed Test Button
+                    SizedBox(
+                      width: double.infinity,
+                      child: ElevatedButton.icon(
+                        onPressed: _isRunningTest
+                            ? null
+                            : () async {
+                                setDialogState(() => _isRunningTest = true);
+
+                                final result =
+                                    await networkMonitor.runSpeedTest();
+
+                                // Update current values with test results
+                                final updatedSpeed = result.downloadSpeed;
+                                final updatedQuality =
+                                    networkMonitor.getCurrentQuality();
+                                final updatedRecommended =
+                                    networkMonitor.getRecommendedQuality();
+
+                                setDialogState(() {
+                                  _isRunningTest = false;
+                                  _lastTestResult = result;
+                                  currentSpeed = updatedSpeed;
+                                  currentQuality = updatedQuality;
+                                  recommendedQuality = updatedRecommended;
+                                });
+                              },
+                        icon: _isRunningTest
+                            ? SizedBox(
+                                width: 16,
+                                height: 16,
+                                child: CircularProgressIndicator(
+                                  strokeWidth: 2,
+                                  valueColor: AlwaysStoppedAnimation<Color>(
+                                      Colors.white),
+                                ),
+                              )
+                            : Icon(FontAwesomeIcons.gaugeHigh),
+                        label: Text(
+                            _isRunningTest ? 'Testing...' : 'Run Speed Test'),
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: AppTheme.primaryGreen,
+                          foregroundColor: Colors.white,
+                          padding:
+                              EdgeInsets.symmetric(vertical: isPhone ? 12 : 16),
+                        ),
+                      ),
+                    ),
+                  ],
+
+                  // Last Test Results
+                  if (_lastTestResult != null && !_isLoadingInitial) ...[
+                    SizedBox(height: isPhone ? 16 : 20),
+                    Divider(color: Colors.white.withValues(alpha: 0.2)),
+                    SizedBox(height: isPhone ? 12 : 16),
+                    Text(
+                      'Last Test Results',
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontSize: isPhone ? 14 : 16,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                    SizedBox(height: isPhone ? 12 : 16),
+                    _buildNetworkInfoCard(
+                      'Download Speed',
+                      '${_lastTestResult!.downloadSpeed.toStringAsFixed(2)} Mbps',
+                      Colors.green,
+                      isPhone: isPhone,
+                    ),
+                    SizedBox(height: isPhone ? 8 : 12),
+                    _buildNetworkInfoCard(
+                      'Upload Speed',
+                      '${_lastTestResult!.uploadSpeed.toStringAsFixed(2)} Mbps',
+                      Colors.blue,
+                      isPhone: isPhone,
+                    ),
+                    SizedBox(height: isPhone ? 8 : 12),
+                    _buildNetworkInfoCard(
+                      'Ping',
+                      '${_lastTestResult!.ping.toStringAsFixed(0)} ms',
+                      Colors.orange,
+                      isPhone: isPhone,
+                    ),
+                  ],
+                ],
+              ),
             ),
-          ],
+            actions: [
+              TextButton(
+                onPressed: () {
+                  networkMonitor.stopMonitoring();
+                  Navigator.of(context).pop();
+                },
+                child: Text('Close',
+                    style: TextStyle(color: AppTheme.primaryGreen)),
+              ),
+            ],
           );
         },
       ),
     );
   }
 
-  Widget _buildNetworkInfoCard(String label, String value, Color color, {bool isPhone = false}) {
+  Widget _buildNetworkInfoCard(String label, String value, Color color,
+      {bool isPhone = false}) {
     return Container(
       padding: EdgeInsets.all(isPhone ? 12 : 16),
       decoration: BoxDecoration(
@@ -2715,6 +2837,4 @@ class _SettingsScreenState extends State<SettingsScreen> {
       ),
     );
   }
-
-
 }

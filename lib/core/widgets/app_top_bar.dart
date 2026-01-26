@@ -158,7 +158,20 @@ class AppTopBar extends StatelessWidget {
               tooltip: 'Refresh',
             ),
 
-          if (showRefresh && onRefresh != null) const SizedBox(width: 16),
+          if (showRefresh && onRefresh != null) const SizedBox(width: 8),
+
+          // Settings Button
+          IconButton(
+            onPressed: () => Get.toNamed('/settings'),
+            icon: const Icon(
+              FontAwesomeIcons.gear,
+              color: Colors.white,
+              size: 18,
+            ),
+            tooltip: 'Settings',
+          ),
+
+          const SizedBox(width: 16),
 
           // User Profile
           InkWell(

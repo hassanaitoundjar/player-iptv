@@ -230,6 +230,25 @@ class StorageHelper {
     await _storage.erase();
   }
 
+  // Clear only content cache (keep login)
+  static Future<void> clearContentCache() async {
+    await _storage.remove('cached_live_channels');
+    await _storage.remove('cached_live_channels_time');
+    await _storage.remove('cached_live_categories');
+
+    await _storage.remove('cached_movies');
+    await _storage.remove('cached_movies_time');
+    await _storage.remove('cached_vod_categories');
+
+    await _storage.remove('cached_series');
+    await _storage.remove('cached_series_time');
+    await _storage.remove('cached_series_categories');
+
+    // Also clear individual series info (this is a bit harder as keys are dynamic,
+    // but usually handled by maxAge anyway. We can try to clear if we tracked keys,
+    // but for now main lists are most important).
+  }
+
   // Cache Content
   static Future<void> saveLiveChannels(
       List<Map<String, dynamic>> channels) async {
